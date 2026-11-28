@@ -74,7 +74,7 @@ because the user asked for the review paths to run on Astra:
   pass is advisory and its output is filtered by the worker.
 
 Both are allowlisted per key like the personal one, with the `ocr-review` key
-carrying a weekly $100 pool so a heavy week cannot strand it for a month. The
+carrying a weekly $250 pool so a heavy week cannot strand it for a month. The
 subscription's own usage windows remain the hard ceiling: if either path
 starts returning quota errors, move that key back to the metered pool rather
 than widening anything here.

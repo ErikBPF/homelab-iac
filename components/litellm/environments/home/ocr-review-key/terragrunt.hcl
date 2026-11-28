@@ -13,7 +13,7 @@ terraform {
 inputs = {
   key_alias             = "svc-homelab-iac-ocr-review-model-inference"
   models                = ["codex-gpt-6.2-astra"]
-  max_budget            = 100
+  max_budget            = 250
   budget_duration       = "7d"
   max_parallel_requests = 8
   rpm_limit             = 240
