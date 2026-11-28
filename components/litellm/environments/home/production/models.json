@@ -144,6 +144,131 @@
       "supports_vision": true,
       "output_limit": 128000
     },
+    "codex-gpt-6-luna": {
+      "custom_llm_provider": "chatgpt",
+      "base_model": "gpt-6-luna",
+      "model_api_key": "",
+      "model_api_base": "",
+      "mode": "chat",
+      "additional_litellm_params": {
+        "timeout": "600"
+      },
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_reasoning": true,
+      "supports_tools": true,
+      "probe_skip": true,
+      "privacy_tier": "non-confidential",
+      "lifecycle": "manual",
+      "context_limit": 272000,
+      "supports_vision": true,
+      "output_limit": 128000
+    },
+    "codex-gpt-6.1-terra": {
+      "custom_llm_provider": "chatgpt",
+      "base_model": "gpt-6.1-terra",
+      "model_api_key": "",
+      "model_api_base": "",
+      "mode": "chat",
+      "additional_litellm_params": {
+        "timeout": "600"
+      },
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_reasoning": true,
+      "supports_tools": true,
+      "probe_skip": true,
+      "privacy_tier": "non-confidential",
+      "lifecycle": "manual",
+      "context_limit": 272000,
+      "supports_vision": true,
+      "output_limit": 128000
+    },
+    "codex-gpt-6.2-astra": {
+      "custom_llm_provider": "chatgpt",
+      "base_model": "gpt-6.2-astra",
+      "model_api_key": "",
+      "model_api_base": "",
+      "mode": "responses",
+      "additional_litellm_params": {
+        "timeout": "600",
+        "allowed_openai_params": "[\"reasoning_effort\"]"
+      },
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_reasoning": true,
+      "supports_tools": true,
+      "probe_skip": true,
+      "privacy_tier": "non-confidential",
+      "lifecycle": "manual",
+      "context_limit": 272000,
+      "supports_vision": true,
+      "output_limit": 128000
+    },
+    "codex-gpt-6.2-sol": {
+      "custom_llm_provider": "chatgpt",
+      "base_model": "gpt-6.2-sol",
+      "model_api_key": "",
+      "model_api_base": "",
+      "mode": "chat",
+      "additional_litellm_params": {
+        "timeout": "600"
+      },
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_reasoning": true,
+      "supports_tools": true,
+      "probe_skip": true,
+      "privacy_tier": "non-confidential",
+      "lifecycle": "manual",
+      "context_limit": 272000,
+      "supports_vision": true,
+      "output_limit": 128000
+    },
+    "deepseek-flash-local": {
+      "custom_llm_provider": "openai",
+      "base_model": "deepseek-v4.1-flash",
+      "model_api_key": "sk-no-key-required",
+      "model_api_base": "http://100.77.14.27:11542/v1",
+      "mode": "chat",
+      "input_cost_per_million_tokens": 0,
+      "output_cost_per_million_tokens": 0,
+      "additional_litellm_params": {
+        "timeout": "600"
+      },
+      "context_limit": 262144,
+      "output_limit": 8192,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_reasoning": true,
+      "supports_tools": true,
+      "privacy_tier": "confidential",
+      "lifecycle": "production"
+    },
     "deepseek-v4.1-flash": {
       "custom_llm_provider": "openai",
       "base_model": "deepseek-v4.1-flash",

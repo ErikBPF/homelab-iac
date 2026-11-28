@@ -58,7 +58,7 @@
   jq -e '
     .models as $models |
     $models["deepseek-v4.1-flash"] as $route |
-    ([$models[] | select(.base_model | startswith("deepseek"))] | length == 1) and
+    ([$models[] | select((.base_model | startswith("deepseek")) and (.model_api_base | startswith("https://")))] | length == 1) and
     ($route.base_model == "deepseek-v4.1-flash") and
     ($route.model_api_base == "https://opencode.ai/zen/go/v1") and
     ($route.model_api_key == "os.environ/OPENCODE_GO_KEY") and
