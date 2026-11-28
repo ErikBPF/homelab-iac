@@ -342,7 +342,7 @@ check_s05() {
   jq -e --slurpfile aliases "$aliases" '
     (.models | type == "object") and
     ((.models | keys) == $aliases[0]) and
-    ([.models[].mode] | unique) == ["audio_transcription", "chat", "decision", "embedding", "rerank", "responses"] and
+    ([.models[].mode] | unique) == ["audio_transcription", "chat", "embedding", "rerank", "responses"] and
     ([.models[] | select(.model_api_base | test("kepler|100\\.90\\.113\\.117"; "i"))] | map(.mode) | sort | unique) == ["audio_transcription", "chat", "embedding", "rerank"]
     and .models["bge-m3"].model_api_base == "http://100.90.113.117:8085/v1"
     and .models["bge-reranker-v2-m3"].model_api_base == "http://100.90.113.117:8087"
