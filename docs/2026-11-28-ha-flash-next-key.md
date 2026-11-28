@@ -1,0 +1,13 @@
+# HA harness access to Qwen Flash Next
+
+**Status:** source validated; scoped plan and application pending.
+
+The selected household split is `ha-pqnld` for typed decisions over the 4B model and `qwen3.8-flash-next` for answers and gated tool generation, both through LiteLLM. The human selection is preserved verbatim: “use qwen flash next on litellm”. The existing HA runtime key returns HTTP 403 for that answer alias. The production catalog already declares the alias; this slice adds it to the existing HA harness key allowlist.
+
+The change adds one model grant and increments the named OpenBao handoff write version to 2. Existing allowed aliases, request limits, budget settings, key identity and OpenBao destination remain as declared. The legacy `litellm_key.this` resource ignores changes; the module's sensitive output comes from the managed `litellm_key.rotation` resource. A fresh scoped plan must therefore confirm which managed key the runtime will use. No credential is requested or emitted in this record.
+
+The existing key contract failed after expecting the new alias, and the handoff contract failed before the write-version increment. Both passed after the corresponding source changes. All nine key and household-route Bats contracts pass. Terragrunt HCL formatting and whitespace checks pass. These are offline source checks; no provider plan, key change, secret write or live access grant occurred.
+
+After source review and merge, use the existing operator credential environment to plan only `components/litellm/environments/home/ha-harness-key`. Save the encrypted plan outside Git with mode 0600, inspect a value-free address/action summary, and apply only that reviewed saved plan. Reject unrelated resources or legacy-key destruction. The handoff uses write-only ephemeral data, so the version increment explicitly republishes the managed key without storing its value in this source change. Separately plan and apply only `components/openbao/environments/home/ha-harness-litellm`, preserving the `secret/home/ha-harness-litellm` destination. Follow the existing Vault render and targeted harness recreation procedures in desktop-nixos; never print or paste the sensitive output.
+
+Before activating the consumer, prove its deployed key can call `qwen3.8-flash-next` and that `ha-pqnld` still returns a real typed decision. Neither catalog listing nor process health proves this. Workload activation and physical satellite checks remain separate gates. Recovery removes the added grant through a reviewed source reversal and the same scoped saved-plan procedure; retain the other household routes and the existing secret delivery chain.
