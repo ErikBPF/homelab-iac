@@ -19,6 +19,7 @@
     "deepseek-flash-local",
     "deepseek-v4.1-flash",
     "glm-5.3",
+    "jev-1.14",
     "qwen3.8-flash-next"
   ],
   "opencode": [
@@ -29,6 +30,7 @@
     "deepseek-flash-local",
     "deepseek-v4.1-flash",
     "glm-5.3",
+    "jev-1.14",
     "qwen3.8-flash-next"
   ]
 }
