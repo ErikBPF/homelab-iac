@@ -273,7 +273,7 @@
       "base_model": "jev-1.14",
       "model_api_key": "os.environ/OPENCODE_GO_KEY",
       "model_api_base": "https://opencode.ai/inference/go/systemone/v1",
-      "mode": "decision",
+      "mode": "chat",
       "input_cost_per_million_tokens": 0.042,
       "output_cost_per_million_tokens": 0,
       "additional_litellm_params": {
