@@ -12,7 +12,7 @@ terraform {
 
 inputs = {
   key_alias             = "cognee"
-  models                = ["bge-m3", "bge-reranker-v2-m3", "parakeet-tdt-v3", "qwen-chat", "whisper-pt-br"]
+  models                = ["bge-m3", "bge-reranker-v2-m3", "deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"]
   max_parallel_requests = 4
   rpm_limit             = 60
   tpm_limit             = 500000

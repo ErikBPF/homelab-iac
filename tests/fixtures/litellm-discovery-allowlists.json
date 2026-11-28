@@ -2,42 +2,33 @@
   "cognee": [
     "bge-m3",
     "bge-reranker-v2-m3",
+    "deepseek-v4.1-flash",
     "parakeet-tdt-v3",
-    "qwen-chat",
     "whisper-pt-br"
   ],
   "deepseek-harness": [
     "deepseek-v4.1-flash",
     "parakeet-tdt-v3",
-    "qwen-chat",
     "whisper-pt-br"
   ],
   "hermes": [
+    "codex-gpt-6-luna",
+    "codex-gpt-6.1-terra",
+    "codex-gpt-6.2-astra",
+    "codex-gpt-6.2-sol",
+    "deepseek-flash-local",
     "deepseek-v4.1-flash",
-    "glm-5.3-flash",
-    "kimi-k2-code",
-    "mimo",
-    "mimo-pro",
-    "minimax-m2",
-    "qwen-chat",
-    "qwen3-max",
-    "qwen3.8-27b",
-    "qwen3.8-flash",
+    "glm-5.3",
     "qwen3.8-flash-next"
   ],
   "opencode": [
+    "codex-gpt-6-luna",
+    "codex-gpt-6.1-terra",
+    "codex-gpt-6.2-astra",
+    "codex-gpt-6.2-sol",
+    "deepseek-flash-local",
     "deepseek-v4.1-flash",
     "glm-5.3",
-    "glm-5.3-flash",
-    "kimi-k2-code",
-    "mimo",
-    "mimo-pro",
-    "minimax-m2",
-    "qwen-chat",
-    "qwen3-max",
-    "qwen3.8-27b",
-    "qwen3.8-flash",
-    "qwen3.8-flash-next",
-    "zen-free-pickle"
+    "qwen3.8-flash-next"
   ]
 }

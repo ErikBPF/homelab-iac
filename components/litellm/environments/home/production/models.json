@@ -43,107 +43,6 @@
       "lifecycle": "production",
       "probe_skip": true
     },
-    "codex-gpt-5.6-luna": {
-      "custom_llm_provider": "chatgpt",
-      "base_model": "gpt-5.6-luna",
-      "model_api_key": "",
-      "model_api_base": "",
-      "mode": "chat",
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_reasoning": true,
-      "supports_tools": true,
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "manual",
-      "context_limit": 272000,
-      "supports_vision": true,
-      "output_limit": 128000
-    },
-    "codex-gpt-5.6-sol": {
-      "custom_llm_provider": "chatgpt",
-      "base_model": "gpt-5.6-sol",
-      "model_api_key": "",
-      "model_api_base": "",
-      "mode": "chat",
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_reasoning": true,
-      "supports_tools": true,
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "manual",
-      "context_limit": 272000,
-      "supports_vision": true,
-      "output_limit": 128000
-    },
-    "codex-gpt-5.6-terra": {
-      "custom_llm_provider": "chatgpt",
-      "base_model": "gpt-5.6-terra",
-      "model_api_key": "",
-      "model_api_base": "",
-      "mode": "chat",
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_reasoning": true,
-      "supports_tools": true,
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "manual",
-      "context_limit": 272000,
-      "supports_vision": true,
-      "output_limit": 128000
-    },
-    "codex-gpt-6-astra": {
-      "custom_llm_provider": "chatgpt",
-      "base_model": "gpt-6-astra",
-      "model_api_key": "",
-      "model_api_base": "",
-      "mode": "responses",
-      "additional_litellm_params": {
-        "timeout": "600",
-        "allowed_openai_params": "[\"reasoning_effort\"]"
-      },
-      "input_modalities": [
-        "text",
-        "image"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_reasoning": true,
-      "supports_tools": true,
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "manual",
-      "context_limit": 272000,
-      "supports_vision": true,
-      "output_limit": 128000
-    },
     "codex-gpt-6-luna": {
       "custom_llm_provider": "chatgpt",
       "base_model": "gpt-6-luna",
@@ -323,31 +222,6 @@
       "lifecycle": "production",
       "cache_read_input_cost_per_million_tokens": 0.26
     },
-    "glm-5.3-flash": {
-      "custom_llm_provider": "openai",
-      "base_model": "glm-5.3-flash",
-      "model_api_key": "os.environ/OPENCODE_GO_KEY",
-      "model_api_base": "https://opencode.ai/zen/go/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0.075,
-      "output_cost_per_million_tokens": 0.25,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "context_limit": 1000000,
-      "output_limit": 131072,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_reasoning": true,
-      "supports_tools": true,
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "production"
-    },
     "ha-agent-qwen4b": {
       "custom_llm_provider": "openai",
       "base_model": "qwen4b-v8-onpolicy-dpo-v9",
@@ -394,96 +268,6 @@
       "lifecycle": "production",
       "probe_skip": true
     },
-    "kimi-k2-code": {
-      "custom_llm_provider": "openai",
-      "base_model": "kimi-k2.7-code",
-      "model_api_key": "os.environ/OPENCODE_GO_KEY",
-      "model_api_base": "https://opencode.ai/zen/go/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0.95,
-      "output_cost_per_million_tokens": 4,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "context_limit": 262144,
-      "output_limit": 262144,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "production"
-    },
-    "mimo": {
-      "custom_llm_provider": "openai",
-      "base_model": "mimo-v2.5",
-      "model_api_key": "os.environ/OPENCODE_GO_KEY",
-      "model_api_base": "https://opencode.ai/zen/go/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
-      "additional_litellm_params": {
-        "timeout": "300"
-      },
-      "max_tokens": 204800,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "manual"
-    },
-    "mimo-pro": {
-      "custom_llm_provider": "openai",
-      "base_model": "mimo-v2.5-pro",
-      "model_api_key": "os.environ/OPENCODE_GO_KEY",
-      "model_api_base": "https://opencode.ai/zen/go/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0.435,
-      "output_cost_per_million_tokens": 0.87,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "max_tokens": 204800,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "manual"
-    },
-    "minimax-m2": {
-      "custom_llm_provider": "openai",
-      "base_model": "minimax-m2.7",
-      "model_api_key": "os.environ/OPENCODE_GO_KEY",
-      "model_api_base": "https://opencode.ai/zen/go/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0.3,
-      "output_cost_per_million_tokens": 1.2,
-      "additional_litellm_params": {
-        "timeout": "300"
-      },
-      "context_limit": 204800,
-      "output_limit": 131072,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "production"
-    },
     "parakeet-tdt-v3": {
       "custom_llm_provider": "openai",
       "base_model": "parakeet-tdt-0.6b-v3",
@@ -501,52 +285,6 @@
       "probe_language": "pt",
       "privacy_tier": "confidential",
       "lifecycle": "production",
-      "probe_skip": true
-    },
-    "qwen-chat": {
-      "custom_llm_provider": "openai",
-      "base_model": "qwen38-27b-nvfp4",
-      "pricing_base_model": "qwen-chat",
-      "model_api_key": "sk-no-key-required",
-      "model_api_base": "http://100.77.14.27:11542/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0.15,
-      "output_cost_per_million_tokens": 0.47,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "max_tokens": 98304,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "privacy_tier": "confidential",
-      "lifecycle": "production",
-      "context_limit": 105000,
-      "output_limit": 105000
-    },
-    "qwen-jev": {
-      "custom_llm_provider": "openai",
-      "base_model": "qwen-jev",
-      "model_api_key": "sk-no-key-required",
-      "model_api_base": "http://100.77.14.27:11560/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0.25,
-      "output_cost_per_million_tokens": 0.75,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "max_tokens": 98304,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "privacy_tier": "confidential",
-      "lifecycle": "manual",
       "probe_skip": true
     },
     "qwen-pqnld": {
@@ -568,77 +306,6 @@
         "text"
       ],
       "privacy_tier": "confidential",
-      "lifecycle": "production"
-    },
-    "qwen3-max": {
-      "custom_llm_provider": "openai",
-      "base_model": "qwen3.7-max",
-      "model_api_key": "os.environ/OPENCODE_GO_KEY",
-      "model_api_base": "https://opencode.ai/zen/go/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 2.5,
-      "output_cost_per_million_tokens": 7.5,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "max_tokens": 262144,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "manual"
-    },
-    "qwen3.8-27b": {
-      "custom_llm_provider": "openai",
-      "base_model": "qwen38-27b-nvfp4",
-      "pricing_base_model": "qwen-chat",
-      "model_api_key": "sk-no-key-required",
-      "model_api_base": "http://100.77.14.27:11542/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0.15,
-      "output_cost_per_million_tokens": 0.47,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "max_tokens": 98304,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "privacy_tier": "confidential",
-      "lifecycle": "production",
-      "context_limit": 105000,
-      "output_limit": 105000
-    },
-    "qwen3.8-flash": {
-      "custom_llm_provider": "openai",
-      "base_model": "qwen3.8-flash",
-      "model_api_key": "os.environ/OPENCODE_GO_KEY",
-      "model_api_base": "https://opencode.ai/zen/go/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0.15,
-      "output_cost_per_million_tokens": 0.47,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "context_limit": 1000000,
-      "output_limit": 131072,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_reasoning": true,
-      "supports_tools": true,
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
       "lifecycle": "production"
     },
     "qwen3.8-flash-next": {
@@ -667,28 +334,6 @@
       "privacy_tier": "confidential",
       "lifecycle": "production"
     },
-    "voice-transcribe": {
-      "custom_llm_provider": "openai",
-      "base_model": "openai/aTrain-core/faster-whisper-large-v3-turbo",
-      "model_api_key": "sk-no-key-required",
-      "model_api_base": "http://kepler:9000/v1",
-      "mode": "audio_transcription",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
-      "additional_litellm_params": {
-        "timeout": "30",
-        "no-log": "true"
-      },
-      "input_modalities": [
-        "audio"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "privacy_tier": "confidential",
-      "lifecycle": "production",
-      "probe_skip": true
-    },
     "whisper-pt-br": {
       "custom_llm_provider": "openai",
       "base_model": "whisper-large-v3-turbo",
@@ -708,29 +353,6 @@
       "privacy_tier": "confidential",
       "lifecycle": "production",
       "probe_skip": true
-    },
-    "zen-free-pickle": {
-      "custom_llm_provider": "openai",
-      "base_model": "big-pickle",
-      "model_api_key": "os.environ/OPENCODE_ZEN_KEY",
-      "model_api_base": "https://opencode.ai/zen/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "context_limit": 200000,
-      "output_limit": 32000,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "probe_skip": true,
-      "privacy_tier": "non-confidential",
-      "lifecycle": "production"
     }
   }
 }
