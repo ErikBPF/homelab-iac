@@ -360,7 +360,7 @@ check_s05() {
   jq -e '.models["deepseek-flash-local"].context_limit == 262144' "$manifest" >/dev/null \
     || fail "S05 RED: local DeepSeek route must keep Apollo's 262144-token context"
 
-  for mode in completion embedding image_generation chat responses moderation audio_transcription audio_speech rerank; do
+  for mode in completion embedding image_generation chat responses decision moderation audio_transcription audio_speech rerank; do
     assert_file_contains "$variables" "\"${mode}\"" \
       "S05 RED: model module does not accept provider mode ${mode}"
   done
