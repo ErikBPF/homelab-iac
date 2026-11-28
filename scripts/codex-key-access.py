@@ -80,12 +80,17 @@ def main(action, fingerprint, scope='codex'):
             raise ValueError('grant and revoke only apply to ' + PERSONAL)
         after = proposed(info['models'], action, scope)
     if info['models'] != after:
-        if request(path)['info']['models'] != info['models']:
+        if not unchanged(request(path)['info'], alias, info['models']):
             raise ValueError('Key grants changed during review')
         request('/key/update', {'key': fingerprint, 'models': after})
-    if request(path)['info']['models'] != after:
+    if not unchanged(request(path)['info'], alias, after):
         raise ValueError('Key grant verification failed')
     print(json.dumps({'action': action, 'key_alias': alias, 'models': after}))
+
+
+def unchanged(info, alias, models):
+    """True only while the key still has the alias and grants we reviewed."""
+    return info['key_alias'] == alias and info['models'] == models
 
 
 if __name__ == '__main__':

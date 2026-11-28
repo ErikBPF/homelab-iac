@@ -9,6 +9,7 @@ script = runpy.run_path(str(root / 'scripts/codex-key-access.py'))
 models = json.loads((root / 'components/litellm/environments/home/production/models.json').read_text())['models']
 names, proposed = script['MODELS'], script['proposed']
 desired, DESIRED, PERSONAL = script['desired'], script['DESIRED'], script['PERSONAL']
+unchanged = script['unchanged']
 for name in names:
     model = models[name]
     assert model['custom_llm_provider'] == 'chatgpt'
@@ -57,4 +58,10 @@ except ValueError:
     pass
 else:
     raise AssertionError('unknown alias accepted')
-print('PASS: four native OAuth routes; per-key subscription allowlists; bounded personal grants and rollback')
+
+# A rename between the review read and the write must stop the update, even
+# when the grant list is byte-identical.
+assert unchanged({'key_alias': PERSONAL, 'models': names}, PERSONAL, names)
+assert not unchanged({'key_alias': 'renamed', 'models': names}, PERSONAL, names)
+assert not unchanged({'key_alias': PERSONAL, 'models': names + ['extra']}, PERSONAL, names)
+print('PASS: four native OAuth routes; per-key subscription allowlists; alias-checked grants and rollback')
