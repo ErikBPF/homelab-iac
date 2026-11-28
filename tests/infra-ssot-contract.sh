@@ -319,8 +319,8 @@ check_s05() {
 
   jq -e '
     type == "array" and
-    length == 26 and
-    (unique | length) == 26 and
+    length == 31 and
+    (unique | length) == 31 and
     . == (sort)
   ' "$aliases" >/dev/null \
     || fail "S05 RED: Discovery alias fixture must contain exactly 26 unique sorted aliases"
