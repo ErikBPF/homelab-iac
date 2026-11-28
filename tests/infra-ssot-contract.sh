@@ -137,7 +137,7 @@ check_s02() {
     "S02 RED: input price validation is missing"
   assert_file_contains "$variables" 'output_cost_per_million_tokens[[:space:]]*>=[[:space:]]*0' \
     "S02 RED: output price validation is missing"
-  assert_file_contains "$variables" 'contains\(\["chat",[[:space:]]*"completion",[[:space:]]*"responses",[[:space:]]*"embedding"\],[[:space:]]*model\.mode\)' \
+  assert_file_contains "$variables" 'contains\(\["chat",[[:space:]]*"completion",[[:space:]]*"responses",[[:space:]]*"embedding",[[:space:]]*"decision"\],[[:space:]]*model\.mode\)' \
     "S02 RED: model mode closed-set validation is missing"
   assert_file_excludes "$main" 'each\.value\.(privacy_tier|lifecycle)' \
     "S02 RED: governance-only metadata is passed to provider fields"
@@ -360,7 +360,7 @@ check_s05() {
   jq -e '.models["deepseek-flash-local"].context_limit == 262144' "$manifest" >/dev/null \
     || fail "S05 RED: local DeepSeek route must keep Apollo's 262144-token context"
 
-  for mode in completion embedding image_generation chat responses moderation audio_transcription audio_speech rerank; do
+  for mode in completion embedding image_generation chat responses decision moderation audio_transcription audio_speech rerank; do
     assert_file_contains "$variables" "\"${mode}\"" \
       "S05 RED: model module does not accept provider mode ${mode}"
   done

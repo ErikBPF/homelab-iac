@@ -61,7 +61,7 @@ variable "models" {
   validation {
     condition = alltrue([
       for model in values(var.models) :
-      contains(["chat", "completion", "responses", "embedding"], model.mode) || contains([
+      contains(["chat", "completion", "responses", "embedding", "decision"], model.mode) || contains([
         "image_generation",
         "moderation",
         "audio_transcription",
