@@ -19,10 +19,10 @@ assert model['output_cost_per_million_tokens'] == 4.4
 assert model['cache_read_input_cost_per_million_tokens'] == 0.26
 assert model['supports_reasoning'] and model['supports_tools']
 assert model['probe_skip'] is True
-assert 'glm-5.3-flash' in models, 'Other clients retain the Flash route'
+assert 'glm-5.3-flash' not in models, 'The retired Flash route must not return'
 allowlists = json.loads((root / 'tests/fixtures/litellm-discovery-allowlists.json').read_text())
 assert 'glm-5.3' in allowlists['opencode']
-assert all('glm-5.3' not in value for key, value in allowlists.items() if key != 'opencode')
+assert 'glm-5.3' in allowlists['hermes']
 
 helper = runpy.run_path(str(root / 'scripts/codex-key-access.py'))
 proposed = helper['proposed']

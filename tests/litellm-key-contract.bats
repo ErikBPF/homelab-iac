@@ -26,7 +26,7 @@
   vault_unit=components/openbao/environments/home/cognee-litellm/terragrunt.hcl
   policy=components/openbao/modules/runtime-secret-foundation/main.tf
 
-  grep -Fq 'models                = ["bge-m3", "bge-reranker-v2-m3", "parakeet-tdt-v3", "qwen-chat", "whisper-pt-br"]' "$key_unit"
+  grep -Fq 'models                = ["bge-m3", "bge-reranker-v2-m3", "deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"]' "$key_unit"
   grep -Fq 'consumer = "cognee"' "$key_unit"
   grep -Fq 'dependency "cognee_key"' "$vault_unit"
   grep -Fq 'name          = "lab/cognee-litellm"' "$vault_unit"
@@ -42,7 +42,7 @@
 
   grep -Eq 'max_budget[[:space:]]*=[[:space:]]*25' "$key_unit"
   grep -Eq 'budget_duration[[:space:]]*=[[:space:]]*"30d"' "$key_unit"
-  grep -Eq 'models[[:space:]]*=[[:space:]]*\["deepseek-v4.1-flash", "parakeet-tdt-v3", "qwen-chat", "whisper-pt-br"\]' "$key_unit"
+  grep -Eq 'models[[:space:]]*=[[:space:]]*\["deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"\]' "$key_unit"
   grep -Eq 'key_alias[[:space:]]*=[[:space:]]*"svc-homelab-iac-deepseek-harness-model-inference"' "$key_unit"
   grep -Eq 'consumer[[:space:]]*=[[:space:]]*"deepseek-harness"' "$key_unit"
   grep -Fq 'modules//scoped-key' "$key_unit"
@@ -72,9 +72,9 @@
   ' components/litellm/environments/home/production/models.json
 }
 
-@test "HA harness key can call qwen-chat and qwen-pqnld" {
+@test "HA harness key can call the household aliases" {
   key_unit=components/litellm/environments/home/ha-harness-key/terragrunt.hcl
-  grep -Fq 'models                = ["ha-agent-qwen4b", "ha-pqnld", "parakeet-tdt-v3", "qwen-chat", "qwen-pqnld", "whisper-pt-br"]' "$key_unit"
+  grep -Fq 'models                = ["ha-agent-qwen4b", "ha-pqnld", "parakeet-tdt-v3", "qwen-pqnld", "whisper-pt-br"]' "$key_unit"
 }
 
 @test "Aster helper key is restricted to DeepSeek through OpenCode Go" {
@@ -92,7 +92,7 @@
   policy=components/openbao/modules/runtime-secret-foundation/main.tf
 
   grep -Eq 'key_alias[[:space:]]*=[[:space:]]*"svc-homelab-iac-voice-dictation-model-inference"$' "$key_unit"
-  grep -Eq 'models[[:space:]]*=[[:space:]]*\["voice-transcribe", "qwen3.8-flash-next"\]$' "$key_unit"
+  grep -Eq 'models[[:space:]]*=[[:space:]]*\["whisper-pt-br", "qwen3.8-flash-next"\]$' "$key_unit"
   grep -Eq 'max_budget[[:space:]]*=[[:space:]]*25$' "$key_unit"
   grep -Eq 'budget_duration[[:space:]]*=[[:space:]]*"30d"$' "$key_unit"
   grep -Eq 'max_parallel_requests[[:space:]]*=[[:space:]]*2$' "$key_unit"
@@ -120,7 +120,7 @@
 
   grep -Fq 'modules//scoped-key' "$key_unit"
   grep -Eq 'key_alias[[:space:]]*=[[:space:]]*"svc-homelab-iac-ocr-review-model-inference"' "$key_unit"
-  grep -Eq 'models[[:space:]]*=[[:space:]]*\["codex-gpt-6-astra", "deepseek-v4.1-flash", "glm-5.3-flash", "parakeet-tdt-v3", "whisper-pt-br"\]' "$key_unit"
+  grep -Eq 'models[[:space:]]*=[[:space:]]*\["codex-gpt-6.2-astra"\]' "$key_unit"
   grep -Eq 'max_budget[[:space:]]*=[[:space:]]*100$' "$key_unit"
   grep -Eq 'budget_duration[[:space:]]*=[[:space:]]*"7d"' "$key_unit"
   grep -Eq 'consumer[[:space:]]*=[[:space:]]*"ocr-review"' "$key_unit"

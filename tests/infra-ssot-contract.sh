@@ -319,8 +319,8 @@ check_s05() {
 
   jq -e '
     type == "array" and
-    length == 31 and
-    (unique | length) == 31 and
+    length == 15 and
+    (unique | length) == 15 and
     . == (sort)
   ' "$aliases" >/dev/null \
     || fail "S05 RED: Discovery alias fixture must contain exactly 26 unique sorted aliases"
@@ -357,25 +357,8 @@ check_s05() {
   ' "$manifest" >/dev/null \
     || fail "S05 RED: Discovery manifest aliases, modes, optional limits, or API-key references are invalid"
 
-  jq -e --slurpfile catalog "$catalog" '
-    .models as $models |
-    [
-      {alias: "kimi-k2-code", source_id: "kimi-k2.7-code"},
-      {alias: "minimax-m2", source_id: "minimax-m2.7"},
-      {alias: "zen-free-pickle", source_id: "big-pickle"}
-    ] |
-    all(.[];
-      . as $route |
-      (first($catalog[0].models[] | select(.source_id == $route.source_id))) as $benchmark |
-      ($models[$route.alias].context_limit == $benchmark.context_limit) and
-      ($models[$route.alias].output_limit == $benchmark.output_limit) and
-      ($models[$route.alias].input_cost_per_million_tokens == $benchmark.input_price_per_million) and
-      ($models[$route.alias].output_cost_per_million_tokens == $benchmark.output_price_per_million))
-  ' "$manifest" >/dev/null \
-    || fail "S05 RED: reviewed Zen routes diverge from the normalized context or pricing benchmark"
-
-  jq -e '.models["qwen-chat"].max_tokens == 98304' "$manifest" >/dev/null \
-    || fail "S05 RED: qwen-chat metadata must match Orion's 98304-token context"
+  jq -e '.models["deepseek-flash-local"].context_limit == 262144' "$manifest" >/dev/null \
+    || fail "S05 RED: local DeepSeek route must keep Apollo's 262144-token context"
 
   for mode in completion embedding image_generation chat responses moderation audio_transcription audio_speech rerank; do
     assert_file_contains "$variables" "\"${mode}\"" \
@@ -411,7 +394,7 @@ check_s05() {
   [[ -f "$exceptions" ]] \
     || fail "S05 RED: reviewed manual route exception catalog missing"
   jq -e '
-    (keys | sort) == (["deepseek-v4.1-flash", "glm-5.3", "glm-5.3-flash", "mimo", "mimo-pro", "qwen3-max", "qwen3.8-flash"] | sort) and
+    (keys | sort) == (["deepseek-v4.1-flash", "glm-5.3"] | sort) and
     all(.[];
       (.reason | type == "string" and length > 0) and
       (.reviewed_on | type == "string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")))
@@ -420,8 +403,8 @@ check_s05() {
 
   jq -e --slurpfile aliases "$aliases" '
     (keys == ["cognee", "deepseek-harness", "hermes", "opencode"]) and
-    (.cognee == ["bge-m3", "bge-reranker-v2-m3", "parakeet-tdt-v3", "qwen-chat", "whisper-pt-br"]) and
-    (."deepseek-harness" == ["deepseek-v4.1-flash", "parakeet-tdt-v3", "qwen-chat", "whisper-pt-br"]) and
+    (.cognee == ["bge-m3", "bge-reranker-v2-m3", "deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"]) and
+    (."deepseek-harness" == ["deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"]) and
     (.hermes | index("deepseek-v4.1-flash") != null) and
     (.opencode | index("deepseek-v4.1-flash") != null) and
     ([to_entries[].value[]] |

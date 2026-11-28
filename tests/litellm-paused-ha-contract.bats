@@ -1,11 +1,11 @@
 #!/usr/bin/env bats
 
-@test "household HA routes use qwen-chat, qwen-pqnld, and the 4B tool route" {
+@test "household HA routes use the local 4B tool route and both pqnld aliases" {
   jq -e '
     (.models["ha-agent-qwen4b"].mode == "chat") and
     (.models["ha-agent-qwen4b"].model_api_base == "http://100.90.113.117:8088/v1") and
-    (.models["qwen-chat"].mode == "chat") and
-    (.models["qwen-chat"].model_api_base | length > 0) and
+    (.models["deepseek-flash-local"].mode == "chat") and
+    (.models["deepseek-flash-local"].model_api_base == "http://100.77.14.27:11542/v1") and
     (.models["ha-pqnld"].mode == "chat") and
     (.models["ha-pqnld"].model_api_base == "http://kepler:11560/v1") and
     (.models["qwen-pqnld"].mode == "chat") and

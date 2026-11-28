@@ -6,25 +6,5 @@
   "glm-5.3": {
     "reason": "OpenCode Go publishes full GLM 5.3 at https://opencode.ai/inference/go/v1/models. Reviewed metadata: 1000000 context, 131072 output, text input, reasoning/tools, input/output/cache-read prices 1.40/4.40/0.26 USD per million. The Zen catalog snapshot does not include this route.",
     "reviewed_on": "2026-11-24"
-  },
-  "glm-5.3-flash": {
-    "reason": "GLM-5.3 Flash is absent from the reviewed Zen catalog; preserve the deployed OpenCode Go route and reviewed proxy price pending catalog parity.",
-    "reviewed_on": "2026-09-04"
-  },
-  "mimo": {
-    "reason": "OpenCode Go exposes MiMo V2.5 under an account route not represented by the reviewed Zen catalog; preserve the deployed free-beta route and zero proxy price until catalog parity exists.",
-    "reviewed_on": "2026-07-13"
-  },
-  "mimo-pro": {
-    "reason": "MiMo V2.5 Pro has no reviewed Zen catalog entry; preserve the deployed route and explicit DeepSeek V4 Pro proxy price pending provider-published pricing.",
-    "reviewed_on": "2026-07-13"
-  },
-  "qwen3-max": {
-    "reason": "The deployed OpenCode Go qwen3.7-max identifier is absent from the reviewed Zen catalog; preserve its existing spelling and manually reviewed proxy price.",
-    "reviewed_on": "2026-07-13"
-  },
-  "qwen3.8-flash": {
-    "reason": "Qwen3.8 Flash is absent from the reviewed Zen catalog; preserve the deployed OpenCode Go route and reviewed proxy price pending catalog parity.",
-    "reviewed_on": "2026-09-04"
   }
 }
