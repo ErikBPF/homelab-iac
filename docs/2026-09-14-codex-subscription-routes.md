@@ -40,19 +40,28 @@ inspect any unrelated drift before applying the saved plan. Do not reconcile
 unmanaged experimental rows. Validate chat, streaming and tool use through the
 personal OpenCode key before claiming activation.
 
-Grant the four models to the existing `opencode-20260713` key using its SHA256
-fingerprint, never its secret value:
+Each subscription key is reconciled from its SHA256 fingerprint, never its
+secret value. `apply` writes the list the consumer actually uses, so retired
+aliases disappear in the same run instead of lingering as dead grants:
 
 ```sh
 ssh -o Hostname=192.168.10.210 discovery \
-  'docker exec -i litellm python - grant <key-sha256>' \
+  'docker exec -i litellm python - apply <key-sha256>' \
   < scripts/codex-key-access.py
 ```
 
-The script preserves other models, budgets and credentials, verifies the key
-alias and refuses unrestricted/empty allowlists. Rollback uses `revoke` through
-the same entry point before removing the four routes through Terraform. It does
-not remove the saved login.
+| Key | Allowlist |
+| --- | --- |
+| `opencode-20260713` | four Codex routes, `deepseek-flash-local`, `deepseek-v4.1-flash`, `glm-5.3` |
+| `svc-homelab-iac-hermes-agent-model-inference` | `deepseek-v4.1-flash`, `codex-gpt-6.2-astra` |
+| `svc-homelab-iac-ocr-review-model-inference` | `codex-gpt-6.2-astra` |
+
+The script never rotates credentials or changes budgets, verifies the alias
+before writing and re-reads the key afterwards. It refuses an unknown alias, an
+empty list and `all-proxy-models`, because LiteLLM treats an empty allowlist as
+unrestricted. On the personal key only, `grant` and `revoke` remain for
+additive/rollback changes to the Codex and `glm-5.3` scopes. Neither action
+removes the saved device login.
 
 Scope change (2026-11-25): two automated keys now draw on the subscription too,
 because the user asked for the review paths to run on Astra:

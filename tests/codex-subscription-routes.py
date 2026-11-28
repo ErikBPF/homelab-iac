@@ -8,6 +8,7 @@ root = Path(__file__).resolve().parents[1]
 script = runpy.run_path(str(root / 'scripts/codex-key-access.py'))
 models = json.loads((root / 'components/litellm/environments/home/production/models.json').read_text())['models']
 names, proposed = script['MODELS'], script['proposed']
+desired, DESIRED, PERSONAL = script['desired'], script['DESIRED'], script['PERSONAL']
 for name in names:
     model = models[name]
     assert model['custom_llm_provider'] == 'chatgpt'
@@ -33,4 +34,27 @@ for initial, action in [([], 'grant'), (['all-proxy-models'], 'grant'), (names, 
         pass
     else:
         raise AssertionError('Unsafe allowlist accepted')
-print('PASS: four native OAuth routes; bounded, idempotent personal grants and rollback')
+
+# The three subscription keys each get the list their consumer actually uses,
+# and every entry must exist in the declared catalogue.
+assert set(DESIRED) == {
+    PERSONAL,
+    'svc-homelab-iac-hermes-agent-model-inference',
+    'svc-homelab-iac-ocr-review-model-inference',
+}
+assert desired(PERSONAL) == names + ['deepseek-flash-local', 'deepseek-v4.1-flash', 'glm-5.3']
+assert desired('svc-homelab-iac-hermes-agent-model-inference') == ['deepseek-v4.1-flash', 'codex-gpt-6.2-astra']
+assert desired('svc-homelab-iac-ocr-review-model-inference') == ['codex-gpt-6.2-astra']
+for alias in DESIRED:
+    for name in DESIRED[alias]:
+        assert name in models, f'{alias} grants undeclared model {name}'
+    assert desired(alias) == desired(alias)
+    desired(alias).append('mutated')
+    assert 'mutated' not in desired(alias), 'desired() must return a copy'
+try:
+    desired('something-else')
+except ValueError:
+    pass
+else:
+    raise AssertionError('unknown alias accepted')
+print('PASS: four native OAuth routes; per-key subscription allowlists; bounded personal grants and rollback')
