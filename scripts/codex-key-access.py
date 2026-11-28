@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Grant/revoke approved personal routes inside LiteLLM; never rotate credentials."""
+"""Reconcile, grant or revoke subscription routes inside LiteLLM.
+
+`apply` writes the allowlist a key's consumer actually uses. `grant`/`revoke`
+stay for the personal profile, whose list also carries the metered GLM route.
+No action rotates credentials or changes budgets.
+"""
 import json
 import os
 import re
@@ -9,6 +14,29 @@ import urllib.request
 MODELS = ['codex-' + base for base in (
     'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna',
 )]
+
+PERSONAL = 'opencode-20260713'
+
+# Every key that may draw on the subscription, with the list its consumer
+# uses. `apply` sets exactly this: retired aliases disappear instead of
+# lingering as dead grants after the catalogue drops them.
+DESIRED = {
+    PERSONAL: MODELS + ['deepseek-flash-local', 'deepseek-v4.1-flash', 'glm-5.3'],
+    # Daedalus reviews on Astra and keeps DeepSeek as its container default.
+    'svc-homelab-iac-hermes-agent-model-inference': ['deepseek-v4.1-flash', 'codex-gpt-6.2-astra'],
+    # The OCR candidate pass is advisory and astra-only by decision.
+    'svc-homelab-iac-ocr-review-model-inference': ['codex-gpt-6.2-astra'],
+}
+
+
+def desired(alias):
+    try:
+        allowed = DESIRED[alias]
+    except KeyError:
+        raise ValueError('Unexpected key alias: ' + alias)
+    if not allowed or 'all-proxy-models' in allowed:
+        raise ValueError('Refusing empty or unrestricted allowlist')
+    return list(allowed)
 
 
 def proposed(models, action, scope='codex'):
@@ -36,21 +64,33 @@ def request(path, payload=None):
 
 
 def main(action, fingerprint, scope='codex'):
+    if action not in ('apply', 'grant', 'revoke'):
+        raise ValueError('Expected apply, grant or revoke')
     if not re.fullmatch('[0-9a-f]{64}', fingerprint):
         raise ValueError('Expected SHA256 key fingerprint')
     path = '/key/info?key=' + fingerprint
     info = request(path)['info']
-    if info['key_alias'] != 'opencode-20260713':
-        raise ValueError('Unexpected personal key')
-    before = info['models']
-    after = proposed(before, action, scope)
-    if before != after:
-        if request(path)['info']['models'] != before:
+    alias = info['key_alias']
+    if alias not in DESIRED:
+        raise ValueError('Unexpected key alias: ' + alias)
+    if action == 'apply':
+        after = desired(alias)
+    else:
+        if alias != PERSONAL:
+            raise ValueError('grant and revoke only apply to ' + PERSONAL)
+        after = proposed(info['models'], action, scope)
+    if info['models'] != after:
+        if not unchanged(request(path)['info'], alias, info['models']):
             raise ValueError('Key grants changed during review')
         request('/key/update', {'key': fingerprint, 'models': after})
-    if request(path)['info']['models'] != after:
+    if not unchanged(request(path)['info'], alias, after):
         raise ValueError('Key grant verification failed')
-    print(json.dumps({'action': action, 'key_alias': info['key_alias'], 'models': after}))
+    print(json.dumps({'action': action, 'key_alias': alias, 'models': after}))
+
+
+def unchanged(info, alias, models):
+    """True only while the key still has the alias and grants we reviewed."""
+    return info['key_alias'] == alias and info['models'] == models
 
 
 if __name__ == '__main__':
