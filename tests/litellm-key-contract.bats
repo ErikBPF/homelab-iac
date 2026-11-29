@@ -15,6 +15,7 @@
 @test "OpenBao handoff owns only the LiteLLM key path" {
   grep -q 'dependency "ha_harness_key"' components/openbao/environments/home/ha-harness-litellm/terragrunt.hcl
   grep -Eq 'name[[:space:]]*=[[:space:]]*"home/ha-harness-litellm"' components/openbao/environments/home/ha-harness-litellm/terragrunt.hcl
+  grep -Eq 'write_version[[:space:]]*=[[:space:]]*2$' components/openbao/environments/home/ha-harness-litellm/terragrunt.hcl
   grep -q 'variable "write_version"' components/openbao/modules/kv-secret/variables.tf
   ! grep -q 'variable "version"' components/openbao/modules/kv-secret/variables.tf
   ! grep -R -q 'HA_HARNESS_TOKEN' components/openbao
@@ -72,9 +73,9 @@
   ' components/litellm/environments/home/production/models.json
 }
 
-@test "HA harness key can call the household aliases" {
+@test "HA harness key can call Flash Next and the 4B router" {
   key_unit=components/litellm/environments/home/ha-harness-key/terragrunt.hcl
-  grep -Fq 'models                = ["ha-agent-qwen4b", "ha-pqnld", "parakeet-tdt-v3", "qwen-pqnld", "whisper-pt-br"]' "$key_unit"
+  grep -Fq 'models                = ["ha-agent-qwen4b", "ha-pqnld", "parakeet-tdt-v3", "qwen-pqnld", "qwen3.8-flash-next", "whisper-pt-br"]' "$key_unit"
 }
 
 @test "Aster helper key is restricted to DeepSeek through OpenCode Go" {
