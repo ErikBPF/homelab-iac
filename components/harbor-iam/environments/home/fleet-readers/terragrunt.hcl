@@ -15,7 +15,8 @@ terraform {
 }
 
 inputs = {
-  fleet_hosts         = toset(keys(local.fleet.hosts))
-  disabled_hosts      = toset([])
-  rotation_generation = 1
+  fleet_hosts                              = toset(keys(local.fleet.hosts))
+  disabled_hosts                           = toset([])
+  rotation_generation                      = 1
+  ha_harness_publisher_rotation_generation = 2
 }
