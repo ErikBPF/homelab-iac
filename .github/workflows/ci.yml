@@ -177,6 +177,13 @@ jobs:
           tofu -chdir=components/grafana/modules/argus-reader validate
           tofu -chdir=components/grafana/modules/argus-reader test -no-color
 
+      - name: UniFi provider pin and module validation
+        run: |
+          for m in unifi/modules/*; do
+            tofu -chdir="$m" init -backend=false -input=false >/dev/null
+            tofu -chdir="$m" validate
+          done
+
       - name: tofu fmt
         run: git ls-files -z '*.tf' '*.tfvars' | xargs -0 -r tofu fmt -check
 

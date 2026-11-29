@@ -39,8 +39,9 @@ Run a whole environment at once with `terragrunt run-all plan` from
 
 Unit state records the provider address under which resources were created.
 Switching the source from `filipowm/unifi` to
-`registry.terraform.io/ErikBPF/unifi` needs one state rewrite per existing
-unit, before any plan:
+`registry.terraform.io/erikbpf/unifi` needs one state rewrite per existing
+unit, before any plan. Run `unifi/scripts/replace-provider.sh`, which is
+idempotent, or the manual form:
 
 ```
 cd environments/home/<stack>

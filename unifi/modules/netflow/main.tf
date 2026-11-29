@@ -4,15 +4,16 @@ data "unifi_network" "this" {
 
 # The netflow setting is a site singleton: create and update both issue the
 # same update call, so a first apply adopts the live settings without an
-# import step.
+# import step. Deleting the resource is a no-op; set enabled = false to stop
+# export, which is why the policy below is fixed rather than variable.
 resource "unifi_setting_netflow" "this" {
-  enabled                = var.enabled
+  enabled                = true
   server                 = var.server
-  port                   = var.port
-  version                = var.export_version
+  port                   = 2055
+  version                = 10
   network_ids            = [data.unifi_network.this.id]
-  export_frequency       = var.export_frequency
-  refresh_rate           = var.refresh_rate
-  sampling_mode          = var.sampling_mode
+  export_frequency       = 5
+  refresh_rate           = 20
+  sampling_mode          = "off"
   auto_engine_id_enabled = true
 }

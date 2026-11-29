@@ -12,7 +12,7 @@
 Declarative, git-versioned **homelab infrastructure-as-code** (OpenTofu +
 Terragrunt). Components, each under its own top-level dir:
 
-- **`unifi/`** — the UniFi network layer (`filipowm/unifi`): networks/VLANs,
+- **`unifi/`** — the UniFi network layer (`ErikBPF/unifi`, a signed fork): networks/VLANs,
   WLANs, DNS, DHCP reservations. The substrate the fleet sits on.
   Environment: `home` (UDM Pro/SE at `https://192.168.10.1`).
 - **`tailscale/`** — the Tailscale tailnet (`tailscale/tailscale`): ACL policy
@@ -77,7 +77,7 @@ static DNS) · **tailnet** (Tailscale MagicDNS) · **filtering** (AdGuard).
 > Servarr/Vault/SOPS-owned. `AdGuardHome.yaml` remains runtime persistence, not
 > the authority for provider-supported fields.
 
-**Not manageable with the `filipowm/unifi` provider — stays UI-managed:**
+**Not manageable with the `ErikBPF/unifi` fork — stays UI-managed:**
 
 - **OpenVPN-client network `OpenVPN USA`** (NordVPN). The `network` resource
   supports only `purpose = corporate|guest|wan|vlan-only` — there is no
@@ -227,9 +227,10 @@ do not repeat imports for resources already managed.
 
 ## Notes
 
-- The `filipowm/unifi` provider drives the controller's **internal** API and can
-  drift across Network-app upgrades — pin the provider (`default_flags.hcl`) and
-  re-`plan` after each controller update before trusting `apply`.
+- The `ErikBPF/unifi` fork drives the controller's **internal** API and can
+  drift across Network-app upgrades — the pin lives in each
+  `unifi/modules/*/versions.tf` and its lock files; re-`plan` after each
+  controller update before trusting `apply`.
 - UniFi uses the shared **S3 backend** from `backend.hcl`, with OpenTofu
   AES-GCM + PBKDF2 encryption configured in `unifi/root.hcl`. Follow
   [disaster recovery](docs/disaster-recovery.md) for key custody and recovery;
