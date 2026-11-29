@@ -50,10 +50,26 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "drift check initializes the excluded dependency units" {
-  run grep -F -- "--filter 'components/openbao/environments/home/ha-tts'" bin/drift-check.sh
+@test "drift check initializes the excluded dependency units before planning" {
+  log="$BATS_TEST_TMPDIR/calls"
+  cat > "$BATS_TEST_TMPDIR/terragrunt" <<SH
+#!/usr/bin/env bash
+printf '%s\n' "\$*" >> "$log"
+exit 0
+SH
+  chmod 700 "$BATS_TEST_TMPDIR/terragrunt"
+  : > "$log"
+
+  run env PATH="$BATS_TEST_TMPDIR:$PATH" bash bin/drift-check.sh
 
   [ "$status" -eq 0 ]
+  first=$(sed -n 1p "$log")
+  main=$(grep -F 'run --all' "$log" | tail -1)
+  [[ "$first" == *"--filter components/openbao/environments/home/ha-tts"* ]]
+  [[ "$first" == *"init"* ]]
+  [[ "$first" != *"plan"* ]]
+  [[ "$main" == *"plan"* ]]
+  [[ "$main" == *"!components/openbao/environments/home/ha-tts"* ]]
 }
 
 @test "drift check excludes the disposable LiteLLM lifecycle canary" {
