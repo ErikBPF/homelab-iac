@@ -4,10 +4,10 @@ resource "random_password" "backend" {
 }
 
 resource "vault_kv_secret_v2" "backend" {
-  mount                = "secret"
-  name                 = "home-services/ha-tts"
-  data_json_wo         = jsonencode({ TTS_API_KEY = random_password.backend.result })
-  data_json_wo_version = 1
+  mount = "secret"
+  name  = "home-services/ha-tts"
+  # The generated password already lives in encrypted state; detect every rotation.
+  data_json = jsonencode({ TTS_API_KEY = random_password.backend.result })
 }
 
 output "backend_key" {

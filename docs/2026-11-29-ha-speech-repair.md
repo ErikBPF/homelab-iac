@@ -52,7 +52,7 @@ uv CLI flag, which was removed before deployment. A nonroot, read-only container
 then installed the frozen dependencies and imported the runtime successfully.
 
 The saved HA-key plan updates its allowlist in place without changing the key.
-The backend-secret plan creates one random credential and one write-only KV entry.
+The backend-secret plan creates one random credential and one KV entry.
 The scoped writer-policy plan is additive; it also includes the already-declared
 voice-secret paths missing from the live policy. No deletion is planned. Full
 owner checks and final independent review are recorded with the delivery evidence.
