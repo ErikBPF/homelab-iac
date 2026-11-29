@@ -3,8 +3,8 @@ terraform {
 
   required_providers {
     unifi = {
-      source  = "filipowm/unifi"
-      version = ">= 1.0, < 2.0"
+      source  = "registry.terraform.io/ErikBPF/unifi"
+      version = "1.2.2"
     }
   }
 }

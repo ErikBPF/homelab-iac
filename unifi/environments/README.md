@@ -10,7 +10,7 @@ environments/<env>/
 ```
 
 Stacks mirror `../modules/`: `network`, `wlan`, `firewall`, `port-forward`,
-`dns`, `reservations`.
+`dns`, `reservations`, `netflow`.
 
 ## Adding a stack to an environment
 
@@ -34,3 +34,20 @@ terragrunt apply
 
 Run a whole environment at once with `terragrunt run-all plan` from
 `environments/home/`.
+
+## Provider address migration
+
+Unit state records the provider address under which resources were created.
+Switching the source from `filipowm/unifi` to
+`registry.terraform.io/ErikBPF/unifi` needs one state rewrite per existing
+unit, before any plan:
+
+```
+cd environments/home/<stack>
+terragrunt state replace-provider \
+  registry.opentofu.org/filipowm/unifi \
+  registry.terraform.io/erikbpf/unifi
+```
+
+Swap the arguments to roll the source change back. `home/netflow` is new and
+has no state, so it needs no migration.
