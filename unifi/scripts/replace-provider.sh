@@ -13,7 +13,12 @@ for unit in dns network reservations wlan netflow; do
   [ -d "$dir" ] || continue
   (
     cd "$dir"
-    if terragrunt state pull 2>/dev/null | grep -q "$from"; then
+    # A failed or empty pull must not look like "already migrated".
+    state=$(terragrunt state pull 2>/dev/null) ||
+      { echo ":: $unit: cannot read state" >&2; exit 1; }
+    [ -n "$state" ] ||
+      { echo ":: $unit: state is empty" >&2; exit 1; }
+    if [[ $state == *"$from"* ]]; then
       echo ":: migrating $unit"
       terragrunt state replace-provider -auto-approve "$from" "$to"
     else
