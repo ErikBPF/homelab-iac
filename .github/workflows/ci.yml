@@ -165,7 +165,6 @@ jobs:
         run: |
           bats tests/*.bats
           python3 tests/codex-subscription-routes.py
-          python3 -O tests/apollo-personal-route.py
           python3 tests/tailscale-discovery-routes-contract.py
           bash tests/tailscale-identity.sh
         env:

@@ -1,0 +1,192 @@
+{
+  "observed_at": "2026-11-29T01:14:20.335474+00:00",
+  "source_commit": "66c1045572d970f3628d2f4bd6152781c0c1ce35",
+  "model_count": 43,
+  "key_count": 23,
+  "keep_models": [
+    {
+      "id": "121bb1b6-d53c-4e44-861a-c392eb6f013c",
+      "alias": "bge-reranker-v2-m3"
+    },
+    {
+      "id": "e4f57a8e-55d0-48a9-8411-d970546b57f0",
+      "alias": "bge-m3"
+    },
+    {
+      "id": "9c21a7de-43dc-4de0-ad62-74fab5de8649",
+      "alias": "whisper-pt-br"
+    },
+    {
+      "id": "168bb3c6-192c-4930-a602-4e3e768ab458",
+      "alias": "qwen3.8-flash-next"
+    },
+    {
+      "id": "67c9bc6b-9bb1-4913-a4dc-f5d44ce4eec0",
+      "alias": "deepseek-v4.1-flash"
+    },
+    {
+      "id": "aa3e2e88-eb71-47a3-b3f0-4229e34c87ad",
+      "alias": "parakeet-tdt-v3"
+    },
+    {
+      "id": "a3f10079-30cf-4a2e-b8cd-e6b665fe9bf0",
+      "alias": "ha-agent-qwen4b"
+    },
+    {
+      "id": "22b96f15-f2ab-4203-8764-35d0aa33a8e0",
+      "alias": "glm-5.3"
+    },
+    {
+      "id": "a857e10b-1401-4fb5-95f4-351c6d4c9275",
+      "alias": "ha-pqnld"
+    },
+    {
+      "id": "28369541-3469-41e3-ab57-5f872e72491f",
+      "alias": "qwen-pqnld"
+    },
+    {
+      "id": "a0f8d0d7-e172-42db-bed1-dd471bbe5701",
+      "alias": "deepseek-flash-local"
+    },
+    {
+      "id": "2e97de83-909a-40d1-be80-1a363e92ca2b",
+      "alias": "codex-gpt-6.2-sol"
+    },
+    {
+      "id": "2b6710f4-6913-49c8-9c97-130cb55db4b0",
+      "alias": "codex-gpt-6.2-astra"
+    },
+    {
+      "id": "11a0fea5-422c-4216-87fc-260c86e61815",
+      "alias": "codex-gpt-6-luna"
+    },
+    {
+      "id": "251a5ba8-3c39-4d6a-ae1f-19b8ec721aa5",
+      "alias": "codex-gpt-6.1-terra"
+    },
+    {
+      "id": "519f4dd3-bcfa-4c3c-9357-c0a5cc3ce0cb",
+      "alias": "jev-1.14"
+    }
+  ],
+  "tracked_models": [
+    {
+      "id": "fd213e32-4345-4226-857f-2074eea516d6",
+      "alias": "codex-gpt-5.6-sol"
+    },
+    {
+      "id": "e1aff12e-0efc-46c5-85f6-23c873312387",
+      "alias": "mimo-pro"
+    },
+    {
+      "id": "68bc4fe4-9aa9-43c6-867d-7c06edf02809",
+      "alias": "zen-free-pickle"
+    },
+    {
+      "id": "2bcfff29-30af-41df-b639-52ca82d0efa3",
+      "alias": "minimax-m2"
+    },
+    {
+      "id": "af1569f8-1b30-49ec-b260-57252a260ebb",
+      "alias": "kimi-k2-code"
+    },
+    {
+      "id": "56ffe7e2-3918-4771-905b-9a26cb340fb6",
+      "alias": "mimo"
+    },
+    {
+      "id": "6bd45824-8c72-4d67-94d3-737d097cd363",
+      "alias": "qwen3-max"
+    },
+    {
+      "id": "5809234f-aa09-4a06-b34d-44da30e83998",
+      "alias": "glm-5.3-flash"
+    },
+    {
+      "id": "a87e0580-3c9f-4f3d-876b-d1301067c3d2",
+      "alias": "qwen3.8-flash"
+    },
+    {
+      "id": "50b4c032-d924-446f-b520-fa6646606b81",
+      "alias": "codex-gpt-5.6-luna"
+    },
+    {
+      "id": "1ac6aa7c-bf2e-4306-acc0-3073035767b5",
+      "alias": "codex-gpt-5.6-terra"
+    },
+    {
+      "id": "21ca282e-09f8-4f06-885c-9637d5abe195",
+      "alias": "codex-gpt-6-astra"
+    },
+    {
+      "id": "3fb10f02-b068-4398-90f2-60038b8da14a",
+      "alias": "qwen3.8-27b"
+    },
+    {
+      "id": "e43be9c6-4f91-4eef-8430-99e8661f0739",
+      "alias": "qwen-chat"
+    },
+    {
+      "id": "a8a197a3-f9ac-4252-8b02-160f6c3b3843",
+      "alias": "voice-transcribe"
+    },
+    {
+      "id": "6819e1af-76a3-4d1b-94e1-4722b7a0d3bf",
+      "alias": "qwen-jev"
+    }
+  ],
+  "outside_state_models": [
+    {
+      "id": "7642b31a-e0d3-425d-91dc-1f4c1b46af2b",
+      "alias": "zen-free-pickle"
+    },
+    {
+      "id": "e231c7d5-d10b-43ba-b507-82ca24550ef2",
+      "alias": "mimo-pro"
+    },
+    {
+      "id": "7aa24401-3ae9-4d72-ae11-da4cfdd2a2c2",
+      "alias": "qwen3-max"
+    },
+    {
+      "id": "c2e94b3b-6d39-4fc9-a491-d84be71e4b3d",
+      "alias": "mimo"
+    },
+    {
+      "id": "75b1752c-3404-4c51-880e-97cc9d885210",
+      "alias": "minimax-m2"
+    },
+    {
+      "id": "2dcff92c-5591-4692-99b5-ef91b9375ec2",
+      "alias": "kimi-k2-code"
+    },
+    {
+      "id": "028b70d7-d0cc-46af-9685-70c54c2c6a64",
+      "alias": "whisper-pt-br"
+    },
+    {
+      "id": "391beb72-3d9f-4ad6-a723-26179b4d73a9",
+      "alias": "bge-reranker-v2-m3"
+    },
+    {
+      "id": "054567e3-fe12-48c6-a395-1c1388774f09",
+      "alias": "bge-m3"
+    },
+    {
+      "id": "0efc99cb-3547-5977-9efe-8b18eb13c7e3",
+      "alias": "apollo-qwen38-27b"
+    },
+    {
+      "id": "5233760c-cfa2-5242-bd28-a7f2044328a3",
+      "alias": "apollo-deepseek-v41-flash"
+    }
+  ],
+  "retire_key_aliases": [
+    "ha-localize",
+    "home-assistant-20260713",
+    "karakeep-20260713",
+    "memory-v2",
+    "openwebui-20260713"
+  ],
+  "other_retained_key_dependencies": []
+}

@@ -1,6 +1,11 @@
 # Apollo dsx LiteLLM route
 
-The Apollo runtime now serves DeepSeek-V4.1-Flash through dsx on
+**Status:** Historical. The legacy creation helper and its tests were removed.
+The command examples below are retained as evidence and are no longer supported.
+The current IaC alias is `deepseek-flash-local`; see the
+[retirement record](2026-11-28-litellm-legacy-retirement.md).
+
+The Apollo runtime served DeepSeek-V4.1-Flash through dsx on
 `http://100.77.14.27:11542/v1` (desktop-nixos PR #477). This row replaces the
 vLLM-era `apollo-qwen38-27b` route.
 

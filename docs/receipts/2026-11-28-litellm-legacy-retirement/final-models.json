@@ -1,0 +1,69 @@
+{
+  "observed_at": "2026-11-29T01:19:14.549878+00:00",
+  "models": [
+    {
+      "id": "e4f57a8e-55d0-48a9-8411-d970546b57f0",
+      "alias": "bge-m3"
+    },
+    {
+      "id": "121bb1b6-d53c-4e44-861a-c392eb6f013c",
+      "alias": "bge-reranker-v2-m3"
+    },
+    {
+      "id": "11a0fea5-422c-4216-87fc-260c86e61815",
+      "alias": "codex-gpt-6-luna"
+    },
+    {
+      "id": "251a5ba8-3c39-4d6a-ae1f-19b8ec721aa5",
+      "alias": "codex-gpt-6.1-terra"
+    },
+    {
+      "id": "2b6710f4-6913-49c8-9c97-130cb55db4b0",
+      "alias": "codex-gpt-6.2-astra"
+    },
+    {
+      "id": "2e97de83-909a-40d1-be80-1a363e92ca2b",
+      "alias": "codex-gpt-6.2-sol"
+    },
+    {
+      "id": "a0f8d0d7-e172-42db-bed1-dd471bbe5701",
+      "alias": "deepseek-flash-local"
+    },
+    {
+      "id": "67c9bc6b-9bb1-4913-a4dc-f5d44ce4eec0",
+      "alias": "deepseek-v4.1-flash"
+    },
+    {
+      "id": "22b96f15-f2ab-4203-8764-35d0aa33a8e0",
+      "alias": "glm-5.3"
+    },
+    {
+      "id": "a3f10079-30cf-4a2e-b8cd-e6b665fe9bf0",
+      "alias": "ha-agent-qwen4b"
+    },
+    {
+      "id": "a857e10b-1401-4fb5-95f4-351c6d4c9275",
+      "alias": "ha-pqnld"
+    },
+    {
+      "id": "519f4dd3-bcfa-4c3c-9357-c0a5cc3ce0cb",
+      "alias": "jev-1.14"
+    },
+    {
+      "id": "aa3e2e88-eb71-47a3-b3f0-4229e34c87ad",
+      "alias": "parakeet-tdt-v3"
+    },
+    {
+      "id": "28369541-3469-41e3-ab57-5f872e72491f",
+      "alias": "qwen-pqnld"
+    },
+    {
+      "id": "168bb3c6-192c-4930-a602-4e3e768ab458",
+      "alias": "qwen3.8-flash-next"
+    },
+    {
+      "id": "9c21a7de-43dc-4de0-ad62-74fab5de8649",
+      "alias": "whisper-pt-br"
+    }
+  ]
+}

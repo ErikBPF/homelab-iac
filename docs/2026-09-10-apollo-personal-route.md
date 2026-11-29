@@ -1,6 +1,10 @@
 # Apollo personal LiteLLM route
 
-User-authorized running experiment. Alias `apollo-qwen38-27b` points to
+**Status:** Historical. The legacy creation helper and its tests were removed.
+The command examples below are retained as evidence and are no longer supported.
+See the [retirement record](2026-11-28-litellm-legacy-retirement.md) for current status.
+
+User-authorized experiment. Alias `apollo-qwen38-27b` pointed to
 `http://100.77.14.27:11542/v1`, served model `qwen38-27b-nvfp4`.
 Dedicated deployment ID `0efc99cb-3547-5977-9efe-8b18eb13c7e3`; no existing
 deployment changed. This API-created experimental row is not Terraform-managed.
