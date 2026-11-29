@@ -83,7 +83,7 @@ for alias in DESIRED:
     main.__globals__['request'] = request
     main('apply', 'a' * 64)
     assert len(writes) == 1, 'budget-only drift must trigger an update'
-    assert writes[0] == {'key': 'a' * 64, 'models': desired(alias),
+    assert writes[0] == {'key': 'a' * 64,
                          'max_budget': 250, 'budget_duration': '1d'}
     assert state['rpm_limit'] == 77
     main('apply', 'a' * 64)
@@ -105,6 +105,27 @@ except ValueError:
     pass
 else:
     raise AssertionError('concurrent budget change accepted')
+main.__globals__['request'] = original_request
+
+# A revocation after the last read must survive a budget-only write.
+state = {'key_alias': PERSONAL, 'models': desired(PERSONAL),
+         'max_budget': 200, 'budget_duration': '1d'}
+revoked = state['models'][-1]
+def revoke_during_write(path, payload=None):
+    if payload is None:
+        return {'info': dict(state)}
+    state['models'] = [name for name in state['models'] if name != revoked]
+    state.update({k: v for k, v in payload.items() if k != 'key'})
+    return {}
+main.__globals__['request'] = revoke_during_write
+try:
+    main('apply', 'a' * 64)
+except ValueError:
+    pass
+else:
+    raise AssertionError('concurrent model revocation was overwritten')
+assert revoked not in state['models']
+assert state['max_budget'] == 250
 main.__globals__['request'] = original_request
 
 # Personal additive grants must preserve a deliberately different budget.

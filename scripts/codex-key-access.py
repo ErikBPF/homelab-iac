@@ -84,12 +84,13 @@ def main(action, fingerprint, scope='codex'):
     if action == 'apply':
         updates.update(max_budget=250, budget_duration='1d')
     before = {field: info.get(field) for field in updates}
-    if before != updates:
+    changes = {field: value for field, value in updates.items() if before[field] != value}
+    if changes:
         current = request(path)['info']
         if (not unchanged(current, alias, info['models']) or
                 any(current.get(field) != value for field, value in before.items())):
             raise ValueError('Key grants changed during review')
-        request('/key/update', {'key': fingerprint, **updates})
+        request('/key/update', {'key': fingerprint, **changes})
     current = request(path)['info']
     if (not unchanged(current, alias, after) or
             any(current.get(field) != value for field, value in updates.items())):

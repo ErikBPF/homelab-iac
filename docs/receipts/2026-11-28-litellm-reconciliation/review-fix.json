@@ -1,0 +1,29 @@
+{
+  "review_url": "https://github.com/ErikBPF/homelab-iac/pull/215#issuecomment-7248415919",
+  "reviewed_head": "df9db10f9887cd56dc00ee374a8b86241fff6ab8",
+  "finding": "P2: budget-only writes resend unchanged grants and can restore a concurrent model revocation",
+  "disposition": "Confirmed and fixed: construct the write payload only from fields that differ; keep pre-write comparison and post-write verification",
+  "red_evidence": [
+    {
+      "command": "python3 tests/codex-subscription-routes.py",
+      "exit_code": 1,
+      "reason": "Budget-only payload unexpectedly included models"
+    },
+    {
+      "command": "isolated fake API revoking a model immediately before the update",
+      "exit_code": 1,
+      "assertion": "budget-only write restored a concurrently revoked model"
+    }
+  ],
+  "green_evidence": {
+    "command": "python3 tests/codex-subscription-routes.py",
+    "exit_code": 0,
+    "checks": [
+      "budget-only payload omits unchanged model grants",
+      "concurrent model revocation survives the write",
+      "post-write verification reports the concurrent conflict",
+      "all three daily budgets, idempotence and grant budget preservation still pass"
+    ]
+  },
+  "live_changes_during_repair": false
+}

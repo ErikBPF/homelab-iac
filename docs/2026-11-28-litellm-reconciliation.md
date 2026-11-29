@@ -7,17 +7,13 @@ contains 43 deployments across 34 aliases, while current IaC declares 16.
 
 ## Outcome and scope
 
-Work is based on `origin/main` at
-`13c6e37e07df975cfa8bdb70ba06bf807001eef4`, in branch
-`ops/litellm-reconcile-20261128`. The original checkout was behind main and has
-unrelated edits; those edits were preserved. Encrypted operator credentials were
-read in memory. Credentials, key fingerprints, raw state, and raw plan JSON are
-excluded from these receipts.
+Inspected revision: `13c6e37e07df975cfa8bdb70ba06bf807001eef4`, branch
+`ops/litellm-reconcile-20261128`. Unrelated checkout edits were preserved.
+Credentials, key fingerprints, raw state, and raw plan JSON are excluded from receipts.
 
-The PR was rebased onto subsequent main commit `6daca2d`, which adds HA access to
-Flash Next. That change is preserved; its [apply and handoff remain pending](2026-11-28-ha-flash-next-key.md).
-The earlier clean-plan receipts describe inspected revision `13c6e37`, not this
-later grant. The budget and key contract tests passed again after rebase.
+The PR preserves HA Flash Next access from subsequent main commit `6daca2d`;
+its [apply and handoff remain pending](2026-11-28-ha-flash-next-key.md).
+Clean-plan receipts bind to `13c6e37`, not that later grant. Rebased regressions passed.
 
 OpenCode (`opencode-20260713`), OCR, and Hermes each read back
 `max_budget = 250`, `budget_duration = "1d"`. Other key budgets are unchanged.
@@ -51,10 +47,16 @@ Completion review found that CI did not execute the Python budget regression.
 The existing infrastructure contract step now runs it; the local regression
 passed again after this wiring change.
 
-One verification pass stopped after the successful OCR apply because spend changed
-during the observation interval. Its configuration remained correct, and provider
-source omits spend from updates. Only the remaining voice plan was applied on
-continuation; all seven final key plans then returned exit 0.
+The [required review](https://github.com/ErikBPF/homelab-iac/pull/215#issuecomment-7248415919)
+identified a concurrent revocation race in budget-only writes. An assertion-failing
+reproduction confirmed it. Writes now contain only differing fields; the regression
+verifies that a concurrent model revocation survives and readback reports the
+conflict. [Repair evidence](receipts/2026-11-28-litellm-reconciliation/review-fix.json)
+records the finding and its disposition.
+
+Verification paused after OCR's successful apply because spend changed. Settings
+matched; provider payloads omit spend. Only the remaining voice plan was applied
+next, then all seven final key plans returned exit 0.
 
 No inference or application E2E was run. Graphify's canonical AST update completed,
 but its installed parser lacks Terraform/HCL support; source and actual plans are
@@ -76,10 +78,9 @@ routes. Grants are dependency indicators, not proof of recent traffic.
 `scripts/apollo-dsx-route.py` can recreate one supplemental route; settle its
 ownership before strict pruning. The automatic apply destroy guard remains intact.
 
-Budget and permission rollback values are in the key update receipt. Refresh and
-review a new production plan before any authorized deletion; the private encrypted
-plans are temporary evidence. Model recreation may change IDs and requires the
-owning configuration and credential references.
+Rollback values are in the key update receipt. Any authorized deletion requires
+a fresh reviewed production plan. Private encrypted plans are temporary evidence;
+model recreation may change IDs and requires owning configuration and credential references.
 
 ## Human seed and accepted steering
 
