@@ -47,6 +47,10 @@ with the verified live settings.
   passed budget drift, idempotence, concurrent-edit, and grant-preservation checks.
   All eight key contracts, HCL formatting, and diff whitespace checks passed.
 
+Completion review found that CI did not execute the Python budget regression.
+The existing infrastructure contract step now runs it; the local regression
+passed again after this wiring change.
+
 One verification pass stopped after the successful OCR apply because spend changed
 during the observation interval. Its configuration remained correct, and provider
 source omits spend from updates. Only the remaining voice plan was applied on
