@@ -43,6 +43,8 @@ resource "vault_policy" "github_app_management" {
 resource "vault_policy" "iac_writer" {
   name = "homelab-iac-ha-harness"
   policy = join("\n", [
+    "path \"secret/data/home-services/ha-tts\" { capabilities = [\"create\", \"update\", \"read\"] }",
+    "path \"secret/metadata/home-services/ha-tts\" { capabilities = [\"read\"] }",
     "path \"secret/data/home/ha-harness-litellm\" { capabilities = [\"create\", \"update\", \"read\"] }",
     "path \"secret/metadata/home/ha-harness-litellm\" { capabilities = [\"read\"] }",
     "path \"secret/data/home/voice-litellm\" { capabilities = [\"create\", \"update\", \"read\"] }",
