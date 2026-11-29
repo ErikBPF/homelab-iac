@@ -1,0 +1,31 @@
+{
+  "verified_at": "2026-11-29T00:01:18.173047+00:00",
+  "units": [
+    {
+      "unit": "cognee-key",
+      "applied_saved_plan": true,
+      "live_settings_preserved": true
+    },
+    {
+      "unit": "deepseek-harness-key",
+      "applied_saved_plan": true,
+      "live_settings_preserved": true
+    },
+    {
+      "unit": "ha-harness-key",
+      "applied_saved_plan": true,
+      "live_settings_preserved": true
+    },
+    {
+      "unit": "ocr-review-key",
+      "applied_saved_plan": true,
+      "live_settings_preserved": true
+    },
+    {
+      "unit": "voice-key",
+      "applied_saved_plan": true,
+      "live_settings_preserved": true
+    }
+  ],
+  "verification_note": "The first pass stopped after the successful OCR apply because spend changed during the read/apply/read interval. Configuration matched, and provider source omits spend from updates. Continued only the unapplied voice plan; no spend field or reset operation was requested."
+}

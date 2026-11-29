@@ -1,0 +1,320 @@
+{
+  "observed_at": "2026-11-28T23:52:13.993120+00:00",
+  "source_commit": "13c6e37e07df975cfa8bdb70ba06bf807001eef4",
+  "manifest_sha256": "e7a874d29a351a1d63066a4e5be33a35e8040194689acabd74698786144539d2",
+  "state_serial": 40,
+  "models": [
+    {
+      "alias": "apollo-deepseek-v41-flash",
+      "id": "5233760c-cfa2-5242-bd28-a7f2044328a3",
+      "base_model": "openai/deepseek-v4.1-flash",
+      "db_model": true,
+      "mode": "chat",
+      "classification": "supplemental_alias"
+    },
+    {
+      "alias": "apollo-qwen38-27b",
+      "id": "0efc99cb-3547-5977-9efe-8b18eb13c7e3",
+      "base_model": "openai/qwen38-27b-nvfp4",
+      "db_model": true,
+      "mode": "chat",
+      "classification": "supplemental_alias"
+    },
+    {
+      "alias": "bge-m3",
+      "id": "054567e3-fe12-48c6-a395-1c1388774f09",
+      "base_model": "openai/bge-m3",
+      "db_model": true,
+      "mode": "embedding",
+      "classification": "duplicate_desired_alias"
+    },
+    {
+      "alias": "bge-m3",
+      "id": "e4f57a8e-55d0-48a9-8411-d970546b57f0",
+      "base_model": "bge-m3",
+      "db_model": true,
+      "mode": "embedding"
+    },
+    {
+      "alias": "bge-reranker-v2-m3",
+      "id": "121bb1b6-d53c-4e44-861a-c392eb6f013c",
+      "base_model": "BAAI/bge-reranker-v2-m3",
+      "db_model": true,
+      "mode": "rerank"
+    },
+    {
+      "alias": "bge-reranker-v2-m3",
+      "id": "391beb72-3d9f-4ad6-a723-26179b4d73a9",
+      "base_model": "huggingface/BAAI/bge-reranker-v2-m3",
+      "db_model": true,
+      "mode": "rerank",
+      "classification": "duplicate_desired_alias"
+    },
+    {
+      "alias": "codex-gpt-5.6-luna",
+      "id": "50b4c032-d924-446f-b520-fa6646606b81",
+      "base_model": "chatgpt/gpt-5.6-luna",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "codex-gpt-5.6-sol",
+      "id": "fd213e32-4345-4226-857f-2074eea516d6",
+      "base_model": "chatgpt/gpt-5.6-sol",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "codex-gpt-5.6-terra",
+      "id": "1ac6aa7c-bf2e-4306-acc0-3073035767b5",
+      "base_model": "chatgpt/gpt-5.6-terra",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "codex-gpt-6-astra",
+      "id": "21ca282e-09f8-4f06-885c-9637d5abe195",
+      "base_model": "gpt-6-astra",
+      "db_model": true,
+      "mode": "responses"
+    },
+    {
+      "alias": "codex-gpt-6-luna",
+      "id": "11a0fea5-422c-4216-87fc-260c86e61815",
+      "base_model": "gpt-6-luna",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "codex-gpt-6.1-terra",
+      "id": "251a5ba8-3c39-4d6a-ae1f-19b8ec721aa5",
+      "base_model": "gpt-6.1-terra",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "codex-gpt-6.2-astra",
+      "id": "2b6710f4-6913-49c8-9c97-130cb55db4b0",
+      "base_model": "gpt-6.2-astra",
+      "db_model": true,
+      "mode": "responses"
+    },
+    {
+      "alias": "codex-gpt-6.2-sol",
+      "id": "2e97de83-909a-40d1-be80-1a363e92ca2b",
+      "base_model": "gpt-6.2-sol",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "deepseek-flash-local",
+      "id": "a0f8d0d7-e172-42db-bed1-dd471bbe5701",
+      "base_model": "deepseek-v4.1-flash",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "deepseek-v4.1-flash",
+      "id": "67c9bc6b-9bb1-4913-a4dc-f5d44ce4eec0",
+      "base_model": "deepseek-v4.1-flash",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "glm-5.3",
+      "id": "22b96f15-f2ab-4203-8764-35d0aa33a8e0",
+      "base_model": "glm-5.3",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "glm-5.3-flash",
+      "id": "5809234f-aa09-4a06-b34d-44da30e83998",
+      "base_model": "openai/glm-5.3-flash",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "ha-agent-qwen4b",
+      "id": "a3f10079-30cf-4a2e-b8cd-e6b665fe9bf0",
+      "base_model": "qwen4b-v8-onpolicy-dpo-v9",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "ha-pqnld",
+      "id": "a857e10b-1401-4fb5-95f4-351c6d4c9275",
+      "base_model": "qwen4b-v8-onpolicy-dpo-v9",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "jev-1.14",
+      "id": "519f4dd3-bcfa-4c3c-9357-c0a5cc3ce0cb",
+      "base_model": "jev-1.14",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "kimi-k2-code",
+      "id": "2dcff92c-5591-4692-99b5-ef91b9375ec2",
+      "base_model": "openai/kimi-k2.7-code",
+      "db_model": true,
+      "mode": "chat",
+      "classification": "duplicate_retired_alias"
+    },
+    {
+      "alias": "kimi-k2-code",
+      "id": "af1569f8-1b30-49ec-b260-57252a260ebb",
+      "base_model": "openai/kimi-k2.7-code",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "mimo",
+      "id": "56ffe7e2-3918-4771-905b-9a26cb340fb6",
+      "base_model": "openai/mimo-v2.5",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "mimo",
+      "id": "c2e94b3b-6d39-4fc9-a491-d84be71e4b3d",
+      "base_model": "openai/mimo-v2.5",
+      "db_model": true,
+      "mode": "chat",
+      "classification": "duplicate_retired_alias"
+    },
+    {
+      "alias": "mimo-pro",
+      "id": "e1aff12e-0efc-46c5-85f6-23c873312387",
+      "base_model": "openai/mimo-v2.5-pro",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "mimo-pro",
+      "id": "e231c7d5-d10b-43ba-b507-82ca24550ef2",
+      "base_model": "openai/mimo-v2.5-pro",
+      "db_model": true,
+      "mode": "chat",
+      "classification": "duplicate_retired_alias"
+    },
+    {
+      "alias": "minimax-m2",
+      "id": "2bcfff29-30af-41df-b639-52ca82d0efa3",
+      "base_model": "openai/minimax-m2.7",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "minimax-m2",
+      "id": "75b1752c-3404-4c51-880e-97cc9d885210",
+      "base_model": "openai/minimax-m2.7",
+      "db_model": true,
+      "mode": "chat",
+      "classification": "duplicate_retired_alias"
+    },
+    {
+      "alias": "parakeet-tdt-v3",
+      "id": "aa3e2e88-eb71-47a3-b3f0-4229e34c87ad",
+      "base_model": "parakeet-tdt-0.6b-v3",
+      "db_model": true,
+      "mode": "audio_transcription"
+    },
+    {
+      "alias": "qwen-chat",
+      "id": "e43be9c6-4f91-4eef-8430-99e8661f0739",
+      "base_model": "qwen38-27b-nvfp4",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "qwen-jev",
+      "id": "6819e1af-76a3-4d1b-94e1-4722b7a0d3bf",
+      "base_model": "qwen-jev",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "qwen-pqnld",
+      "id": "28369541-3469-41e3-ab57-5f872e72491f",
+      "base_model": "qwen-pqnld",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "qwen3-max",
+      "id": "6bd45824-8c72-4d67-94d3-737d097cd363",
+      "base_model": "openai/qwen3.7-max",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "qwen3-max",
+      "id": "7aa24401-3ae9-4d72-ae11-da4cfdd2a2c2",
+      "base_model": "openai/qwen3.7-max",
+      "db_model": true,
+      "mode": "chat",
+      "classification": "duplicate_retired_alias"
+    },
+    {
+      "alias": "qwen3.8-27b",
+      "id": "3fb10f02-b068-4398-90f2-60038b8da14a",
+      "base_model": "qwen38-27b-nvfp4",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "qwen3.8-flash",
+      "id": "a87e0580-3c9f-4f3d-876b-d1301067c3d2",
+      "base_model": "openai/qwen3.8-flash",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "qwen3.8-flash-next",
+      "id": "168bb3c6-192c-4930-a602-4e3e768ab458",
+      "base_model": "qwen3.8-flash-next",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "voice-transcribe",
+      "id": "a8a197a3-f9ac-4252-8b02-160f6c3b3843",
+      "base_model": "openai/aTrain-core/faster-whisper-large-v3-turbo",
+      "db_model": true,
+      "mode": "audio_transcription"
+    },
+    {
+      "alias": "whisper-pt-br",
+      "id": "028b70d7-d0cc-46af-9685-70c54c2c6a64",
+      "base_model": "openai/aTrain-core/faster-whisper-large-v3-turbo",
+      "db_model": true,
+      "mode": "audio_transcription",
+      "classification": "duplicate_desired_alias"
+    },
+    {
+      "alias": "whisper-pt-br",
+      "id": "9c21a7de-43dc-4de0-ad62-74fab5de8649",
+      "base_model": "whisper-large-v3-turbo",
+      "db_model": true,
+      "mode": "audio_transcription"
+    },
+    {
+      "alias": "zen-free-pickle",
+      "id": "68bc4fe4-9aa9-43c6-867d-7c06edf02809",
+      "base_model": "openai/big-pickle",
+      "db_model": true,
+      "mode": "chat"
+    },
+    {
+      "alias": "zen-free-pickle",
+      "id": "7642b31a-e0d3-425d-91dc-1f4c1b46af2b",
+      "base_model": "openai/big-pickle",
+      "db_model": true,
+      "mode": "chat",
+      "classification": "duplicate_retired_alias"
+    }
+  ]
+}

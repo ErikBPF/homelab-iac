@@ -1,0 +1,30 @@
+[
+  {
+    "unit": "aster-key",
+    "plan_exit": 0
+  },
+  {
+    "unit": "cognee-key",
+    "plan_exit": 0
+  },
+  {
+    "unit": "deepseek-harness-key",
+    "plan_exit": 0
+  },
+  {
+    "unit": "ha-harness-key",
+    "plan_exit": 0
+  },
+  {
+    "unit": "ocr-review-key",
+    "plan_exit": 0
+  },
+  {
+    "unit": "pala-note-asr-key",
+    "plan_exit": 0
+  },
+  {
+    "unit": "voice-key",
+    "plan_exit": 0
+  }
+]

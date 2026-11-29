@@ -3,7 +3,8 @@
 
 `apply` writes the allowlist a key's consumer actually uses. `grant`/`revoke`
 stay for the personal profile, whose list also carries the metered GLM route.
-No action rotates credentials or changes budgets.
+`apply` also sets the three subscription keys to a $250 daily budget.
+No action rotates credentials.
 """
 import json
 import os
@@ -79,13 +80,21 @@ def main(action, fingerprint, scope='codex'):
         if alias != PERSONAL:
             raise ValueError('grant and revoke only apply to ' + PERSONAL)
         after = proposed(info['models'], action, scope)
-    if info['models'] != after:
-        if not unchanged(request(path)['info'], alias, info['models']):
+    updates = {'models': after}
+    if action == 'apply':
+        updates.update(max_budget=250, budget_duration='1d')
+    before = {field: info.get(field) for field in updates}
+    if before != updates:
+        current = request(path)['info']
+        if (not unchanged(current, alias, info['models']) or
+                any(current.get(field) != value for field, value in before.items())):
             raise ValueError('Key grants changed during review')
-        request('/key/update', {'key': fingerprint, 'models': after})
-    if not unchanged(request(path)['info'], alias, after):
+        request('/key/update', {'key': fingerprint, **updates})
+    current = request(path)['info']
+    if (not unchanged(current, alias, after) or
+            any(current.get(field) != value for field, value in updates.items())):
         raise ValueError('Key grant verification failed')
-    print(json.dumps({'action': action, 'key_alias': alias, 'models': after}))
+    print(json.dumps({'action': action, 'key_alias': alias, **updates}))
 
 
 def unchanged(info, alias, models):

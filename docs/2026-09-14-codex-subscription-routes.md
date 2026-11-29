@@ -56,8 +56,10 @@ ssh -o Hostname=192.168.10.210 discovery \
 | `svc-homelab-iac-hermes-agent-model-inference` | `deepseek-v4.1-flash`, `codex-gpt-6.2-astra` |
 | `svc-homelab-iac-ocr-review-model-inference` | `codex-gpt-6.2-astra` |
 
-The script never rotates credentials or changes budgets, verifies the alias
-before writing and re-reads the key afterwards. It refuses an unknown alias, an
+The script's `apply` action sets these three keys to $250 per day as well as
+reconciling their model allowlists. `grant` and `revoke` preserve budgets.
+The script never rotates credentials, verifies the alias and reviewed settings
+before writing, and re-reads the key afterwards. It refuses an unknown alias, an
 empty list and `all-proxy-models`, because LiteLLM treats an empty allowlist as
 unrestricted. On the personal key only, `grant` and `revoke` remain for
 additive/rollback changes to the Codex and `glm-5.3` scopes. Neither action
@@ -73,8 +75,11 @@ because the user asked for the review paths to run on Astra:
 - `svc-homelab-iac-ocr-review-model-inference` (the OCR candidate pass) — the
   pass is advisory and its output is filtered by the worker.
 
-Both are allowlisted per key like the personal one, with the `ocr-review` key
-carrying a weekly $250 pool so a heavy week cannot strand it for a month. The
+Both are allowlisted per key like the personal one. As requested on 2026-11-28,
+OpenCode, OCR, and Hermes each have a $250 daily pool (`max_budget = 250`,
+`budget_duration = "1d"`). The OCR Terragrunt unit declares the same daily window.
+The [reconciliation receipt](2026-11-28-litellm-reconciliation.md) records the live
+readbacks and model retirement candidates. The
 subscription's own usage windows remain the hard ceiling: if either path
 starts returning quota errors, move that key back to the metered pool rather
 than widening anything here.

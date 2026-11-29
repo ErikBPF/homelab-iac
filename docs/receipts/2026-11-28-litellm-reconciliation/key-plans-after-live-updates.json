@@ -1,0 +1,1194 @@
+[
+  {
+    "unit": "aster-key",
+    "plan_exit": 0,
+    "changes": [
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget_before": 25,
+        "max_budget_after": 25,
+        "budget_duration_before": "30d",
+        "budget_duration_after": "30d"
+      }
+    ]
+  },
+  {
+    "unit": "cognee-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.rotation",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "models"
+        ],
+        "models_before": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": "30d",
+        "budget_duration_after": "30d"
+      },
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "qwen-chat"
+        ],
+        "models_after": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "qwen-chat"
+        ],
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      }
+    ]
+  },
+  {
+    "unit": "deepseek-harness-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "models"
+        ],
+        "models_before": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget_before": 25,
+        "max_budget_after": 25,
+        "budget_duration_before": "30d",
+        "budget_duration_after": "30d"
+      }
+    ]
+  },
+  {
+    "unit": "ha-harness-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.rotation",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "models"
+        ],
+        "models_before": [
+          "ha-agent-qwen4b",
+          "ha-pqnld",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "qwen-pqnld",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "ha-agent-qwen4b",
+          "ha-pqnld",
+          "parakeet-tdt-v3",
+          "qwen-pqnld",
+          "whisper-pt-br"
+        ],
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": "30d",
+        "budget_duration_after": "30d"
+      },
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      }
+    ]
+  },
+  {
+    "unit": "ocr-review-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "budget_duration"
+        ],
+        "models_before": [
+          "codex-gpt-6.2-astra"
+        ],
+        "models_after": [
+          "codex-gpt-6.2-astra"
+        ],
+        "max_budget_before": 250,
+        "max_budget_after": 250,
+        "budget_duration_before": "7d",
+        "budget_duration_after": "1d"
+      }
+    ]
+  },
+  {
+    "unit": "pala-note-asr-key",
+    "plan_exit": 0,
+    "changes": [
+      {
+        "address": "litellm_key.rotation",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": "30d",
+        "budget_duration_after": "30d"
+      },
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "parakeet-tdt-v3"
+        ],
+        "models_after": [
+          "parakeet-tdt-v3"
+        ],
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      }
+    ]
+  },
+  {
+    "unit": "voice-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "models"
+        ],
+        "models_before": [
+          "voice-transcribe",
+          "voice-rewrite"
+        ],
+        "models_after": [
+          "whisper-pt-br",
+          "qwen3.8-flash-next"
+        ],
+        "max_budget_before": 25,
+        "max_budget_after": 25,
+        "budget_duration_before": "30d",
+        "budget_duration_after": "30d"
+      }
+    ]
+  },
+  {
+    "unit": "production",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_model.this[\"bge-m3\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"bge-reranker-v2-m3\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"codex-gpt-5.6-luna\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "cache_read_input_cost_per_million_tokens",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "supports_vision",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"codex-gpt-5.6-sol\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "cache_read_input_cost_per_million_tokens",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "supports_vision",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"codex-gpt-5.6-terra\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "cache_read_input_cost_per_million_tokens",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "supports_vision",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"codex-gpt-6-astra\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "cache_read_input_cost_per_million_tokens",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "supports_vision",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"codex-gpt-6-luna\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"codex-gpt-6.1-terra\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"codex-gpt-6.2-astra\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"codex-gpt-6.2-sol\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"deepseek-flash-local\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"deepseek-v4.1-flash\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"glm-5.3\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"glm-5.3-flash\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"ha-agent-qwen4b\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"ha-pqnld\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"jev-1.14\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"kimi-k2-code\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"mimo\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"mimo-pro\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"minimax-m2\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"parakeet-tdt-v3\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"qwen-chat\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"qwen-jev\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"qwen-pqnld\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"qwen3-max\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"qwen3.8-27b\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "max_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"qwen3.8-flash\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"qwen3.8-flash-next\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"voice-transcribe\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"whisper-pt-br\"]",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      },
+      {
+        "address": "litellm_model.this[\"zen-free-pickle\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed_fields": [
+          "additional_litellm_params",
+          "api_version",
+          "aws_access_key_id",
+          "aws_region_name",
+          "aws_role_name",
+          "aws_secret_access_key",
+          "aws_session_name",
+          "base_model",
+          "custom_llm_provider",
+          "id",
+          "input_cost_per_million_tokens",
+          "input_modalities",
+          "litellm_credential_name",
+          "max_input_tokens",
+          "max_output_tokens",
+          "merge_reasoning_content_in_choices",
+          "mode",
+          "model_api_base",
+          "model_api_key",
+          "model_name",
+          "output_cost_per_million_tokens",
+          "output_modalities",
+          "pricing_base_model",
+          "probe_skip",
+          "rpm",
+          "supports_function_calling",
+          "supports_reasoning",
+          "team_id",
+          "thinking_enabled",
+          "tier",
+          "tpm"
+        ],
+        "models_before": null,
+        "models_after": null,
+        "max_budget_before": null,
+        "max_budget_after": null,
+        "budget_duration_before": null,
+        "budget_duration_after": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "budget_regression_red": {
+    "command": "python3 tests/codex-subscription-routes.py",
+    "exit_code": 1,
+    "assertion": "budget-only drift must trigger an update"
+  },
+  "budget_and_permission_green": {
+    "command": "python3 tests/codex-subscription-routes.py",
+    "exit_code": 0,
+    "coverage": [
+      "budget-only drift for all three aliases",
+      "idempotence",
+      "concurrent budget edit stops write",
+      "grant preserves budgets"
+    ]
+  },
+  "key_contracts": {
+    "command": "/home/erik/Documents/erik/homelab-iac/.devenv/profile/bin/bats tests/litellm-key-contract.bats",
+    "exit_code": 0,
+    "passed": 8
+  },
+  "ocr_hcl_format": {
+    "command": "terragrunt hcl format --check --diff",
+    "directory": "components/litellm/environments/home/ocr-review-key",
+    "exit_code": 0
+  },
+  "whitespace": {
+    "command": "git diff --check",
+    "exit_code": 0
+  },
+  "receipt_checks": {
+    "observed_pass": true,
+    "assertions": [
+      "43 IDs partition into 16 kept, 16 tracked retirements and 11 outside-state candidates",
+      "12 verified key policies, including 7 permission changes and 3 budget changes",
+      "all 7 final key plans exit 0",
+      "all receipt relative links resolve",
+      "receipt objects exclude credential-valued fields"
+    ]
+  },
+  "graphify": {
+    "command": "graphify update .",
+    "checkout": "canonical checkout",
+    "exit_code": 0,
+    "limits": "tree_sitter_hcl missing; Terraform/HCL source and observed plans were inspected directly"
+  },
+  "not_run": [
+    "inference E2E",
+    "model deletion",
+    "full infrastructure plan",
+    "commit or push"
+  ]
+}

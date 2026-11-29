@@ -1,0 +1,247 @@
+[
+  {
+    "unit": "aster-key",
+    "plan_exit": 0,
+    "changes": [
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ]
+      }
+    ],
+    "output_actions": {
+      "key": [
+        "no-op"
+      ]
+    }
+  },
+  {
+    "unit": "cognee-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.rotation",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "models"
+        ],
+        "models_before": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ]
+      },
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "qwen-chat"
+        ],
+        "models_after": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "qwen-chat"
+        ]
+      }
+    ],
+    "output_actions": {
+      "key": [
+        "no-op"
+      ]
+    }
+  },
+  {
+    "unit": "deepseek-harness-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "models"
+        ],
+        "models_before": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ]
+      }
+    ],
+    "output_actions": {
+      "key": [
+        "no-op"
+      ]
+    }
+  },
+  {
+    "unit": "ha-harness-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.rotation",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "models"
+        ],
+        "models_before": [
+          "ha-agent-qwen4b",
+          "ha-pqnld",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "qwen-pqnld",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "ha-agent-qwen4b",
+          "ha-pqnld",
+          "parakeet-tdt-v3",
+          "qwen-pqnld",
+          "whisper-pt-br"
+        ]
+      },
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": null,
+        "models_after": null
+      }
+    ],
+    "output_actions": {
+      "key": [
+        "no-op"
+      ]
+    }
+  },
+  {
+    "unit": "ocr-review-key",
+    "plan_exit": 0,
+    "changes": [
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "codex-gpt-6.2-astra"
+        ],
+        "models_after": [
+          "codex-gpt-6.2-astra"
+        ]
+      }
+    ],
+    "output_actions": {
+      "key": [
+        "no-op"
+      ]
+    }
+  },
+  {
+    "unit": "pala-note-asr-key",
+    "plan_exit": 0,
+    "changes": [
+      {
+        "address": "litellm_key.rotation",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "models_after": [
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ]
+      },
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "no-op"
+        ],
+        "changed_fields": [],
+        "models_before": [
+          "parakeet-tdt-v3"
+        ],
+        "models_after": [
+          "parakeet-tdt-v3"
+        ]
+      }
+    ],
+    "output_actions": {
+      "key": [
+        "no-op"
+      ]
+    }
+  },
+  {
+    "unit": "voice-key",
+    "plan_exit": 2,
+    "changes": [
+      {
+        "address": "litellm_key.this",
+        "actions": [
+          "update"
+        ],
+        "changed_fields": [
+          "models"
+        ],
+        "models_before": [
+          "voice-transcribe",
+          "voice-rewrite"
+        ],
+        "models_after": [
+          "whisper-pt-br",
+          "qwen3.8-flash-next"
+        ]
+      }
+    ],
+    "output_actions": {
+      "key": [
+        "no-op"
+      ]
+    }
+  }
+]
