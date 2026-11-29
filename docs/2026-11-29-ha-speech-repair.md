@@ -32,7 +32,8 @@ This repository owns a separate random backend credential in
 `secret/home-services/ha-tts`, its narrow writer policy, one `audio_speech` model
 route and the HA inference key's additional model grant. The backend credential
 is supplied through a sensitive map outside the public model catalog, preserving
-stable `for_each` addresses. Only offline `terragrunt render` uses a dummy output;
+stable `for_each` addresses. The new secret unit remains outside unattended drift
+and apply while this operator-driven voice rollout is verified. Only offline `terragrunt render` uses a dummy output;
 plan and apply must resolve real dependency state. No HA inference or actuation
 credential is projected into the speech namespace.
 
