@@ -1,3 +1,10 @@
+variable "model_api_keys" {
+  description = "Sensitive backend credentials, separate from the public model catalog."
+  type        = map(string)
+  default     = {}
+  sensitive   = true
+}
+
 variable "models" {
   description = "LiteLLM models keyed by stable logical alias."
   type = map(object({

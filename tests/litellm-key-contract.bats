@@ -1,5 +1,14 @@
 #!/usr/bin/env bats
 
+@test "HA Thalita route uses an authenticated purpose backend" {
+  jq -e '.models["tts-pt-br"] | .mode == "audio_speech" and .model_api_base == "https://ha-tts.k8s.pastelariadev.com/v1" and .privacy_tier == "non-confidential" and .default_voice == "pt-BR-ThalitaMultilingualNeural"' components/litellm/environments/home/production/models.json
+  grep -Fq '"tts-pt-br"' components/litellm/environments/home/ha-harness-key/terragrunt.hcl
+  grep -Fq 'lookup(var.model_api_keys, each.key, each.value.model_api_key)' components/litellm/modules/model/main.tf
+  grep -Fq 'variable "model_api_keys"' components/litellm/modules/model/variables.tf
+  grep -Fq '"tts-pt-br" = dependency.ha_tts.outputs.backend_key' components/litellm/environments/home/production/terragrunt.hcl
+  grep -Fq 'TTS_API_KEY = random_password.backend.result' components/openbao/modules/ha-tts/main.tf
+}
+
 @test "LiteLLM provider mints the HA harness key" {
   ! grep -q 'key *= *var\.key' components/litellm/modules/key/main.tf
   ! grep -q 'variable "key"' components/litellm/modules/key/variables.tf
@@ -75,7 +84,7 @@
 
 @test "HA harness key can call Flash Next and the 4B router" {
   key_unit=components/litellm/environments/home/ha-harness-key/terragrunt.hcl
-  grep -Fq 'models                = ["ha-agent-qwen4b", "ha-pqnld", "parakeet-tdt-v3", "qwen-pqnld", "qwen3.8-flash-next", "whisper-pt-br"]' "$key_unit"
+  grep -Fq 'models                = ["ha-agent-qwen4b", "ha-pqnld", "parakeet-tdt-v3", "qwen-pqnld", "qwen3.8-flash-next", "tts-pt-br", "whisper-pt-br"]' "$key_unit"
 }
 
 @test "Aster helper key is restricted to DeepSeek through OpenCode Go" {

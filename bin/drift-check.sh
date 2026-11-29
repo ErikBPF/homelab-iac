@@ -69,6 +69,7 @@ out=$(terragrunt run --all \
   --filter '!components/litellm/environments/home/canary' \
   --filter '!components/litellm/environments/home/voice-key' \
   --filter '!components/openbao/environments/home/voice-litellm' \
+  --filter '!components/openbao/environments/home/ha-tts' \
   --filter '!components/authentik/environments/home/aster-identity-reader' \
   --filter '!components/authentik/environments/home/iac-access' \
   --filter '!components/grafana/environments/home/argus-reader' \

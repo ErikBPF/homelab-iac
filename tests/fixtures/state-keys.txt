@@ -28,6 +28,7 @@ components/openbao/environments/home/authentik-runtime components/openbao/enviro
 components/openbao/environments/home/cognee-litellm components/openbao/environments/home/cognee-litellm/terraform.tfstate
 components/openbao/environments/home/deepseek-harness-litellm components/openbao/environments/home/deepseek-harness-litellm/terraform.tfstate
 components/openbao/environments/home/ha-harness-litellm components/openbao/environments/home/ha-harness-litellm/terraform.tfstate
+components/openbao/environments/home/ha-tts components/openbao/environments/home/ha-tts/terraform.tfstate
 components/openbao/environments/home/harbor-project-iam components/openbao/environments/home/harbor-project-iam/terraform.tfstate
 components/openbao/environments/home/ocr-review-litellm components/openbao/environments/home/ocr-review-litellm/terraform.tfstate
 components/openbao/environments/home/runtime-secret-foundation components/openbao/environments/home/runtime-secret-foundation/terraform.tfstate
