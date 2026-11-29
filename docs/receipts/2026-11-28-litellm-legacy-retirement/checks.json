@@ -1,0 +1,30 @@
+{
+  "key_and_model_contracts": {
+    "command": "bats tests/litellm-key-contract.bats tests/litellm-paused-ha-contract.bats",
+    "exit_code": 0,
+    "passed": 9
+  },
+  "subscription_regression": {
+    "command": "python3 tests/codex-subscription-routes.py",
+    "exit_code": 0
+  },
+  "receipt_validation": {
+    "exit_code": 0,
+    "checks": [
+      "5 retired key aliases",
+      "16 tracked deletions and 11 outside-state deletions",
+      "16 final model IDs, 16 aliases, 18 remaining keys",
+      "final production plan exit 0",
+      "relative documentation links resolve",
+      "no credential-valued receipt fields",
+      "obsolete writer files and CI invocation removed"
+    ]
+  },
+  "whitespace": {
+    "command": "git diff --check",
+    "exit_code": 0
+  },
+  "not_run": [
+    "inference E2E"
+  ]
+}

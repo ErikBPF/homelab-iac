@@ -1,9 +1,14 @@
 # LiteLLM keys updated and model reconciliation prepared
 
+**Status:** Legacy cleanup completed in the
+[retirement record](2026-11-28-litellm-legacy-retirement.md). The receipts below
+preserve preparation and key updates before that authorized cleanup.
+
 The three subscription keys now have $250 daily budgets, and twelve known keys
 match their inspected model permissions. All seven Terraform key units returned
-zero-change plans on the inspected revision. Model retirement is prepared only: the live catalog still
-contains 43 deployments across 34 aliases, while current IaC declares 16.
+zero-change plans on the inspected revision. The initial catalog contained 43
+deployments across 34 aliases against 16 declared models; retirement subsequently
+converged it to those 16 declared IDs.
 
 ## Outcome and scope
 
@@ -62,7 +67,7 @@ No inference or application E2E was run. Graphify's canonical AST update complet
 but its installed parser lacks Terraform/HCL support; source and actual plans are
 the evidence for those formats.
 
-## Continuing work and recovery
+## Historical retirement plan and recovery
 
 The [reconciliation manifest](receipts/2026-11-28-litellm-reconciliation/reconciliation.json)
 identifies 16 tracked retirements and 11 deployments outside production state:
@@ -71,12 +76,11 @@ supplemental aliases. Applying the production plan alone leaves 27 deployments
 across 24 aliases. Removing every candidate would leave exactly the 16 declared
 deployments. Delete by exact ID: three duplicates share aliases that must survive.
 
-Five legacy keys still grant undeclared models: `memory-v2`,
+Five legacy keys granted undeclared models: `memory-v2`,
 `karakeep-20260713`, `openwebui-20260713`, `home-assistant-20260713`, and
-`ha-localize`. Their consumer mappings need resolution before withdrawing those
-routes. Grants are dependency indicators, not proof of recent traffic.
-`scripts/apollo-dsx-route.py` can recreate one supplemental route; settle its
-ownership before strict pruning. The automatic apply destroy guard remains intact.
+`ha-localize`. The user subsequently chose to retire all five keys along with
+the legacy models. The two Apollo creation helpers were removed to prevent
+recreation. The automatic apply destroy guard remains intact.
 
 Rollback values are in the key update receipt. Any authorized deletion requires
 a fresh reviewed production plan. Private encrypted plans are temporary evidence;
