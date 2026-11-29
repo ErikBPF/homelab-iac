@@ -6,10 +6,11 @@ terraform {
   source = "${dirname(find_in_parent_folders("root.hcl"))}/modules//netflow"
 }
 
+locals {
+  fleet = jsondecode(file(find_in_parent_folders("fleet.json")))
+}
+
 inputs = {
-  enabled        = true
-  server         = "192.168.10.230" # kepler LAN address; goflow2 listens there
-  network_name   = "Main"
-  port           = 2055
-  export_version = 10
+  server       = local.fleet.hosts.kepler.ip # goflow2 listens there
+  network_name = "Main"
 }

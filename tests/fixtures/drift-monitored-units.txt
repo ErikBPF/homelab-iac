@@ -20,7 +20,7 @@ oracle/console-history-vanguard
 tailscale/acl
 tailscale/dns
 unifi/environments/home/dns
-unifi/environments/home/netflow
 unifi/environments/home/network
+unifi/environments/home/netflow
 unifi/environments/home/reservations
 unifi/environments/home/wlan
