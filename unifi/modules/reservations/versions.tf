@@ -4,7 +4,7 @@ terraform {
   required_providers {
     unifi = {
       source  = "registry.terraform.io/erikbpf/unifi"
-      version = "1.2.2"
+      version = "1.2.3"
     }
   }
 }
