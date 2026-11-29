@@ -64,3 +64,18 @@ question end to end. Physical satellite capture/playback still requires an
 observed human attempt. Recovery restores the previous HA selection before
 removing a consumed route; existing unrelated host and HA configuration must be
 preserved.
+
+## Backend model identity follow-up
+
+The restored route completed real HA speech. A post-inference plan then found
+that LiteLLM1.110.2 enriched its zero character price with the paid OpenAI tts-1
+rate. The provider serialized zero correctly, and the local speech hotpatch does
+not change pricing. This can produce false proxy budget charges for the free
+Edge backend.
+
+Use the backend-supported tts-pt-br model identity instead of tts-1. The public
+alias, endpoint, credential, voice and supported audio mode stay the same. This
+removes the borrowed paid-model identity from fallback lookup. The strengthened
+contract first failed against the old identity, then passed. Qualification must
+include one real gateway speech call and a post-inference no-change plan on the
+actual runtime; static source review alone cannot establish that result.

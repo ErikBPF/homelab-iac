@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 
 @test "HA Thalita route uses an authenticated purpose backend" {
-  jq -e '.models["tts-pt-br"] | .mode == "audio_speech" and .model_api_base == "https://ha-tts.k8s.pastelariadev.com/v1" and .privacy_tier == "non-confidential" and .default_voice == "pt-BR-ThalitaMultilingualNeural"' components/litellm/environments/home/production/models.json
+  jq -e '.models["tts-pt-br"] | .mode == "audio_speech" and .base_model == "tts-pt-br" and .input_cost_per_character == 0 and .model_api_base == "https://ha-tts.k8s.pastelariadev.com/v1" and .privacy_tier == "non-confidential" and .default_voice == "pt-BR-ThalitaMultilingualNeural"' components/litellm/environments/home/production/models.json
   grep -Fq '"tts-pt-br"' components/litellm/environments/home/ha-harness-key/terragrunt.hcl
   grep -Fq 'lookup(var.model_api_keys, each.key, each.value.model_api_key)' components/litellm/modules/model/main.tf
   grep -Fq 'variable "model_api_keys"' components/litellm/modules/model/variables.tf

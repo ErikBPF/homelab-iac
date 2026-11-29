@@ -359,7 +359,7 @@
     },
     "tts-pt-br": {
       "custom_llm_provider": "openai",
-      "base_model": "tts-1",
+      "base_model": "tts-pt-br",
       "model_api_key": "os.environ/HA_TTS_API_KEY",
       "model_api_base": "https://ha-tts.k8s.pastelariadev.com/v1",
       "mode": "audio_speech",
