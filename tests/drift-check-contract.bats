@@ -50,6 +50,12 @@ PY
   [ "$status" -eq 0 ]
 }
 
+@test "drift check initializes the excluded dependency units" {
+  run grep -F -- "--filter 'components/openbao/environments/home/ha-tts'" bin/drift-check.sh
+
+  [ "$status" -eq 0 ]
+}
+
 @test "drift check excludes the disposable LiteLLM lifecycle canary" {
   run grep -F -- "--filter '!components/litellm/environments/home/canary'" bin/drift-check.sh
 

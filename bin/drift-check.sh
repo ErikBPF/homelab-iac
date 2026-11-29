@@ -63,6 +63,15 @@ export TF_VAR_state_passphrase="${TF_VAR_state_passphrase:-${UNIFI_STATE_PASSPHR
 # still pending, so only those two are filtered below. The voice model manifest
 # in components/litellm/environments/home/production stays in the adopted scope
 # and is therefore planned and applied by the merged-main runner.
+# An excluded unit can still be a `dependency` target of an adopted one: the
+# LiteLLM catalog reads the ha-tts backend key. A fresh source tree has no
+# provider cache for that dependency, so `tofu output` fails before the plan
+# starts. Initialize dependency-only units without planning them.
+terragrunt run --all --non-interactive --parallelism 1 \
+  --filter 'components/openbao/environments/home/ha-tts' \
+  -- init -input=false >/dev/null 2>&1 ||
+  echo "homelab-iac: dependency init failed; the plan will report the unit" >&2
+
 out=$(terragrunt run --all \
   --parallelism 1 \
   --filter '!oracle/compute-telstar' \
