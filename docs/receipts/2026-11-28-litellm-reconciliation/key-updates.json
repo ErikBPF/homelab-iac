@@ -1,0 +1,377 @@
+{
+  "verified_at": "2026-11-28T23:57:51.659069+00:00",
+  "keys": [
+    {
+      "alias": "cognee",
+      "changed": true,
+      "before": {
+        "key_alias": "cognee",
+        "models": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "qwen-chat",
+          "apollo-deepseek-v41-flash"
+        ],
+        "max_budget": null,
+        "budget_duration": null,
+        "rpm_limit": 60,
+        "tpm_limit": 500000,
+        "max_parallel_requests": 4
+      },
+      "after": {
+        "key_alias": "cognee",
+        "models": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": null,
+        "rpm_limit": 60,
+        "tpm_limit": 500000,
+        "max_parallel_requests": 4
+      }
+    },
+    {
+      "alias": "cognee-green",
+      "changed": true,
+      "before": {
+        "key_alias": "cognee-green",
+        "models": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": "30d",
+        "rpm_limit": 60,
+        "tpm_limit": 500000,
+        "max_parallel_requests": 4
+      },
+      "after": {
+        "key_alias": "cognee-green",
+        "models": [
+          "bge-m3",
+          "bge-reranker-v2-m3",
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": "30d",
+        "rpm_limit": 60,
+        "tpm_limit": 500000,
+        "max_parallel_requests": 4
+      }
+    },
+    {
+      "alias": "ha-harness",
+      "changed": true,
+      "before": {
+        "key_alias": "ha-harness",
+        "models": [
+          "ha-agent-qwen4b",
+          "qwen-chat",
+          "qwen-pqnld",
+          "apollo-deepseek-v41-flash"
+        ],
+        "max_budget": null,
+        "budget_duration": null,
+        "rpm_limit": 30,
+        "tpm_limit": 120000,
+        "max_parallel_requests": 2
+      },
+      "after": {
+        "key_alias": "ha-harness",
+        "models": [
+          "ha-agent-qwen4b",
+          "ha-pqnld",
+          "parakeet-tdt-v3",
+          "qwen-pqnld",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": null,
+        "rpm_limit": 30,
+        "tpm_limit": 120000,
+        "max_parallel_requests": 2
+      }
+    },
+    {
+      "alias": "ha-harness-green",
+      "changed": true,
+      "before": {
+        "key_alias": "ha-harness-green",
+        "models": [
+          "ha-agent-qwen4b",
+          "ha-pqnld",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "qwen-pqnld",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": "30d",
+        "rpm_limit": 30,
+        "tpm_limit": 120000,
+        "max_parallel_requests": 2
+      },
+      "after": {
+        "key_alias": "ha-harness-green",
+        "models": [
+          "ha-agent-qwen4b",
+          "ha-pqnld",
+          "parakeet-tdt-v3",
+          "qwen-pqnld",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": "30d",
+        "rpm_limit": 30,
+        "tpm_limit": 120000,
+        "max_parallel_requests": 2
+      }
+    },
+    {
+      "alias": "opencode-20260713",
+      "changed": true,
+      "before": {
+        "key_alias": "opencode-20260713",
+        "models": [
+          "codex-gpt-6.2-astra",
+          "codex-gpt-6.2-sol",
+          "codex-gpt-6.1-terra",
+          "codex-gpt-6-luna",
+          "deepseek-flash-local",
+          "deepseek-v4.1-flash",
+          "glm-5.3"
+        ],
+        "max_budget": 200.0,
+        "budget_duration": "1d",
+        "rpm_limit": null,
+        "tpm_limit": null,
+        "max_parallel_requests": null
+      },
+      "after": {
+        "key_alias": "opencode-20260713",
+        "models": [
+          "codex-gpt-6.2-astra",
+          "codex-gpt-6.2-sol",
+          "codex-gpt-6.1-terra",
+          "codex-gpt-6-luna",
+          "deepseek-flash-local",
+          "deepseek-v4.1-flash",
+          "glm-5.3"
+        ],
+        "max_budget": 250.0,
+        "budget_duration": "1d",
+        "rpm_limit": null,
+        "tpm_limit": null,
+        "max_parallel_requests": null
+      }
+    },
+    {
+      "alias": "svc-homelab-iac-aster-model-inference",
+      "changed": false,
+      "before": {
+        "key_alias": "svc-homelab-iac-aster-model-inference",
+        "models": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget": 25.0,
+        "budget_duration": "30d",
+        "rpm_limit": 120,
+        "tpm_limit": 1000000,
+        "max_parallel_requests": 8
+      },
+      "after": {
+        "key_alias": "svc-homelab-iac-aster-model-inference",
+        "models": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget": 25.0,
+        "budget_duration": "30d",
+        "rpm_limit": 120,
+        "tpm_limit": 1000000,
+        "max_parallel_requests": 8
+      }
+    },
+    {
+      "alias": "svc-homelab-iac-deepseek-harness-model-inference",
+      "changed": true,
+      "before": {
+        "key_alias": "svc-homelab-iac-deepseek-harness-model-inference",
+        "models": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "qwen-chat",
+          "whisper-pt-br"
+        ],
+        "max_budget": 25.0,
+        "budget_duration": "30d",
+        "rpm_limit": 120,
+        "tpm_limit": 1000000,
+        "max_parallel_requests": 8
+      },
+      "after": {
+        "key_alias": "svc-homelab-iac-deepseek-harness-model-inference",
+        "models": [
+          "deepseek-v4.1-flash",
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget": 25.0,
+        "budget_duration": "30d",
+        "rpm_limit": 120,
+        "tpm_limit": 1000000,
+        "max_parallel_requests": 8
+      }
+    },
+    {
+      "alias": "svc-homelab-iac-hermes-agent-model-inference",
+      "changed": true,
+      "before": {
+        "key_alias": "svc-homelab-iac-hermes-agent-model-inference",
+        "models": [
+          "deepseek-v4.1-flash",
+          "codex-gpt-6.2-astra"
+        ],
+        "max_budget": 200.0,
+        "budget_duration": "1d",
+        "rpm_limit": null,
+        "tpm_limit": null,
+        "max_parallel_requests": null
+      },
+      "after": {
+        "key_alias": "svc-homelab-iac-hermes-agent-model-inference",
+        "models": [
+          "deepseek-v4.1-flash",
+          "codex-gpt-6.2-astra"
+        ],
+        "max_budget": 250.0,
+        "budget_duration": "1d",
+        "rpm_limit": null,
+        "tpm_limit": null,
+        "max_parallel_requests": null
+      }
+    },
+    {
+      "alias": "svc-homelab-iac-ocr-review-model-inference",
+      "changed": true,
+      "before": {
+        "key_alias": "svc-homelab-iac-ocr-review-model-inference",
+        "models": [
+          "codex-gpt-6.2-astra"
+        ],
+        "max_budget": 250.0,
+        "budget_duration": "7d",
+        "rpm_limit": 240,
+        "tpm_limit": 1000000,
+        "max_parallel_requests": 8
+      },
+      "after": {
+        "key_alias": "svc-homelab-iac-ocr-review-model-inference",
+        "models": [
+          "codex-gpt-6.2-astra"
+        ],
+        "max_budget": 250.0,
+        "budget_duration": "1d",
+        "rpm_limit": 240,
+        "tpm_limit": 1000000,
+        "max_parallel_requests": 8
+      }
+    },
+    {
+      "alias": "svc-homelab-iac-pala-note-asr",
+      "changed": true,
+      "before": {
+        "key_alias": "svc-homelab-iac-pala-note-asr",
+        "models": [
+          "parakeet-tdt-v3"
+        ],
+        "max_budget": null,
+        "budget_duration": null,
+        "rpm_limit": 60,
+        "tpm_limit": 60000,
+        "max_parallel_requests": 1
+      },
+      "after": {
+        "key_alias": "svc-homelab-iac-pala-note-asr",
+        "models": [
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": null,
+        "rpm_limit": 60,
+        "tpm_limit": 60000,
+        "max_parallel_requests": 1
+      }
+    },
+    {
+      "alias": "svc-homelab-iac-pala-note-asr-green",
+      "changed": false,
+      "before": {
+        "key_alias": "svc-homelab-iac-pala-note-asr-green",
+        "models": [
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": "30d",
+        "rpm_limit": 60,
+        "tpm_limit": 60000,
+        "max_parallel_requests": 1
+      },
+      "after": {
+        "key_alias": "svc-homelab-iac-pala-note-asr-green",
+        "models": [
+          "parakeet-tdt-v3",
+          "whisper-pt-br"
+        ],
+        "max_budget": null,
+        "budget_duration": "30d",
+        "rpm_limit": 60,
+        "tpm_limit": 60000,
+        "max_parallel_requests": 1
+      }
+    },
+    {
+      "alias": "svc-homelab-iac-voice-dictation-model-inference",
+      "changed": true,
+      "before": {
+        "key_alias": "svc-homelab-iac-voice-dictation-model-inference",
+        "models": [
+          "whisper-pt-br",
+          "parakeet-tdt-v3",
+          "qwen3.8-flash-next"
+        ],
+        "max_budget": 25.0,
+        "budget_duration": "30d",
+        "rpm_limit": 20,
+        "tpm_limit": 1000000,
+        "max_parallel_requests": 2
+      },
+      "after": {
+        "key_alias": "svc-homelab-iac-voice-dictation-model-inference",
+        "models": [
+          "whisper-pt-br",
+          "qwen3.8-flash-next"
+        ],
+        "max_budget": 25.0,
+        "budget_duration": "30d",
+        "rpm_limit": 20,
+        "tpm_limit": 1000000,
+        "max_parallel_requests": 2
+      }
+    }
+  ]
+}

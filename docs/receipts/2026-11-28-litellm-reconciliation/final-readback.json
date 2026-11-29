@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-11-29T00:02:22.768528+00:00",
+  "keys_listed": 23,
+  "key_identity_count_unchanged": true,
+  "all_12_known_keys_match_receipt": true,
+  "other_key_budgets_unchanged": true,
+  "model_alias_and_id_set_unchanged": true,
+  "budgets": {
+    "opencode-20260713": {
+      "max_budget": 250.0,
+      "budget_duration": "1d"
+    },
+    "svc-homelab-iac-hermes-agent-model-inference": {
+      "max_budget": 250.0,
+      "budget_duration": "1d"
+    },
+    "svc-homelab-iac-ocr-review-model-inference": {
+      "max_budget": 250.0,
+      "budget_duration": "1d"
+    }
+  }
+}
