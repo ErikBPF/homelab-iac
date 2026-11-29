@@ -41,6 +41,7 @@ oracle/console-history-vanguard oracle/console-history-vanguard/terraform.tfstat
 tailscale/acl tailscale/acl/terraform.tfstate
 tailscale/dns tailscale/dns/terraform.tfstate
 unifi/environments/home/dns unifi/environments/home/dns/terraform.tfstate
+unifi/environments/home/netflow unifi/environments/home/netflow/terraform.tfstate
 unifi/environments/home/network unifi/environments/home/network/terraform.tfstate
 unifi/environments/home/reservations unifi/environments/home/reservations/terraform.tfstate
 unifi/environments/home/wlan unifi/environments/home/wlan/terraform.tfstate
