@@ -13,7 +13,7 @@ import sys
 import urllib.request
 
 MODELS = ['codex-' + base for base in (
-    'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna',
+    'gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna',
 )]
 
 PERSONAL = 'opencode-20260713'
@@ -24,9 +24,9 @@ PERSONAL = 'opencode-20260713'
 DESIRED = {
     PERSONAL: MODELS + ['deepseek-flash-local', 'deepseek-v4.1-flash', 'glm-5.3'],
     # Daedalus reviews on Astra and keeps DeepSeek as its container default.
-    'svc-homelab-iac-hermes-agent-model-inference': ['deepseek-v4.1-flash', 'codex-gpt-6.2-astra'],
+    'svc-homelab-iac-hermes-agent-model-inference': ['deepseek-v4.1-flash', 'codex-gpt-6.3-astra'],
     # The OCR candidate pass is advisory and astra-only by decision.
-    'svc-homelab-iac-ocr-review-model-inference': ['codex-gpt-6.2-astra'],
+    'svc-homelab-iac-ocr-review-model-inference': ['codex-gpt-6.3-astra'],
 }
 
 

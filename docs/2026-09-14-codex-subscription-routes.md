@@ -53,8 +53,8 @@ ssh -o Hostname=192.168.10.210 discovery \
 | Key | Allowlist |
 | --- | --- |
 | `opencode-20260713` | four Codex routes, `deepseek-flash-local`, `deepseek-v4.1-flash`, `glm-5.3` |
-| `svc-homelab-iac-hermes-agent-model-inference` | `deepseek-v4.1-flash`, `codex-gpt-6.2-astra` |
-| `svc-homelab-iac-ocr-review-model-inference` | `codex-gpt-6.2-astra` |
+| `svc-homelab-iac-hermes-agent-model-inference` | `deepseek-v4.1-flash`, `codex-gpt-6.3-astra` |
+| `svc-homelab-iac-ocr-review-model-inference` | `codex-gpt-6.3-astra` |
 
 The script's `apply` action sets these three keys to $250 per day as well as
 reconciling their model allowlists. `grant` and `revoke` preserve budgets.

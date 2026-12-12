@@ -130,7 +130,7 @@
 
   grep -Fq 'modules//scoped-key' "$key_unit"
   grep -Eq 'key_alias[[:space:]]*=[[:space:]]*"svc-homelab-iac-ocr-review-model-inference"' "$key_unit"
-  grep -Eq 'models[[:space:]]*=[[:space:]]*\["codex-gpt-6.2-astra"\]' "$key_unit"
+  grep -Eq 'models[[:space:]]*=[[:space:]]*\["codex-gpt-6.3-astra"\]' "$key_unit"
   grep -Eq 'max_budget[[:space:]]*=[[:space:]]*250$' "$key_unit"
   grep -Eq 'budget_duration[[:space:]]*=[[:space:]]*"1d"' "$key_unit"
   grep -Eq 'consumer[[:space:]]*=[[:space:]]*"ocr-review"' "$key_unit"

@@ -93,15 +93,14 @@
       "supports_vision": true,
       "output_limit": 128000
     },
-    "codex-gpt-6.2-astra": {
+    "codex-gpt-6.2-sol": {
       "custom_llm_provider": "chatgpt",
-      "base_model": "gpt-6.2-astra",
+      "base_model": "gpt-6.2-sol",
       "model_api_key": "",
       "model_api_base": "",
-      "mode": "responses",
+      "mode": "chat",
       "additional_litellm_params": {
-        "timeout": "600",
-        "allowed_openai_params": "[\"reasoning_effort\"]"
+        "timeout": "600"
       },
       "input_modalities": [
         "text",
@@ -119,14 +118,15 @@
       "supports_vision": true,
       "output_limit": 128000
     },
-    "codex-gpt-6.2-sol": {
+    "codex-gpt-6.3-astra": {
       "custom_llm_provider": "chatgpt",
-      "base_model": "gpt-6.2-sol",
+      "base_model": "gpt-6.3-astra",
       "model_api_key": "",
       "model_api_base": "",
-      "mode": "chat",
+      "mode": "responses",
       "additional_litellm_params": {
-        "timeout": "600"
+        "timeout": "600",
+        "allowed_openai_params": "[\"reasoning_effort\"]"
       },
       "input_modalities": [
         "text",
