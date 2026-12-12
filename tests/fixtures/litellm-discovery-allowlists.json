@@ -14,8 +14,8 @@
   "hermes": [
     "codex-gpt-6-luna",
     "codex-gpt-6.1-terra",
-    "codex-gpt-6.2-astra",
     "codex-gpt-6.2-sol",
+    "codex-gpt-6.3-astra",
     "deepseek-flash-local",
     "deepseek-v4.1-flash",
     "glm-5.3",
@@ -25,8 +25,8 @@
   "opencode": [
     "codex-gpt-6-luna",
     "codex-gpt-6.1-terra",
-    "codex-gpt-6.2-astra",
     "codex-gpt-6.2-sol",
+    "codex-gpt-6.3-astra",
     "deepseek-flash-local",
     "deepseek-v4.1-flash",
     "glm-5.3",

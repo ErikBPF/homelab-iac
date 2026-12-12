@@ -17,7 +17,7 @@ for name in names:
     assert model['model_api_key'] == model['model_api_base'] == ''
     assert model['context_limit'] == 272000
     assert model['probe_skip'] is True
-    if name == 'codex-gpt-6.2-astra':
+    if name == 'codex-gpt-6.3-astra':
         assert model['mode'] == 'responses'
         assert json.loads(model['additional_litellm_params']['allowed_openai_params']) == ['reasoning_effort']
     else:
@@ -44,8 +44,8 @@ assert set(DESIRED) == {
     'svc-homelab-iac-ocr-review-model-inference',
 }
 assert desired(PERSONAL) == names + ['deepseek-flash-local', 'deepseek-v4.1-flash', 'glm-5.3']
-assert desired('svc-homelab-iac-hermes-agent-model-inference') == ['deepseek-v4.1-flash', 'codex-gpt-6.2-astra']
-assert desired('svc-homelab-iac-ocr-review-model-inference') == ['codex-gpt-6.2-astra']
+assert desired('svc-homelab-iac-hermes-agent-model-inference') == ['deepseek-v4.1-flash', 'codex-gpt-6.3-astra']
+assert desired('svc-homelab-iac-ocr-review-model-inference') == ['codex-gpt-6.3-astra']
 for alias in DESIRED:
     for name in DESIRED[alias]:
         assert name in models, f'{alias} grants undeclared model {name}'
