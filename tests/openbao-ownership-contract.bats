@@ -25,7 +25,8 @@
 }
 
 @test "S08 root-bootstrap unit is excluded from unattended AppRole drift" {
-  grep -Fq -- "--filter '!components/openbao/environments/home/runtime-secret-foundation'" bin/drift-check.sh
+  run grep -Fx components/openbao/environments/home/runtime-secret-foundation tests/fixtures/drift-monitored-units.txt
+  [ "$status" -eq 1 ]
 }
 
 @test "S08 preserves every live Vault Agent policy and TTL" {

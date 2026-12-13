@@ -158,17 +158,14 @@ jobs:
       - name: Install contract-test runner
         run: sudo apt-get update && sudo apt-get install -y bats just
 
-      - name: Provider bootstrap contract
-        run: python3 tests/litellm-provider-bootstrap.py
+      - name: Cache provider dependencies and Go build outputs
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: components/litellm/provider/go.mod
+          cache-dependency-path: components/litellm/provider/go.sum
 
       - name: Infrastructure SSOT contract
-        run: |
-          bats tests/*.bats
-          python3 tests/codex-subscription-routes.py
-          python3 tests/tailscale-discovery-routes-contract.py
-          bash tests/tailscale-identity.sh
-        env:
-          GOMODCACHE: ${{ runner.temp }}/go-mod
+        run: just test
 
       - name: Grafana reader offline plan
         run: |

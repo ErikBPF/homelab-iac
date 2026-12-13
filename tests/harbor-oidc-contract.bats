@@ -156,8 +156,8 @@ SH
   grep -Eq 'name[[:space:]]*=[[:space:]]*"rbac-homelab-iac-authentik-config-manager"' "$module"
   ! grep -Eq 'name[[:space:]]*=[[:space:]]*"homelab-iac"' "$module"
   grep -Eq 'operator_username[[:space:]]*=[[:space:]]*"erik"' "$unit"
-  grep -Fq -- "--filter '!components/authentik/environments/home/iac-access'" \
-    bin/drift-check.sh
+  run grep -Fx components/authentik/environments/home/iac-access tests/fixtures/drift-monitored-units.txt
+  [ "$status" -eq 1 ]
   ! grep -Fq 'check "service_account_boundary"' "$module"
   grep -Fq 'precondition {' "$module"
   grep -Fq 'contains(["service_account", "internal_service_account"], data.authentik_user.service_account.type)' "$module"

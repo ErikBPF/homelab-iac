@@ -28,11 +28,22 @@ Terragrunt). Components, each under its own top-level dir:
 
 Project scaffolding follows the `datafoundation-iac` devenv/Terragrunt pattern.
 
-## Active implementation plan
+## Local checks
+
+Use `just` to list recipes. Initialize the pinned LiteLLM provider once with
+`git submodule update --init components/litellm/provider`, then run `just test`
+for the same infrastructure contracts as CI. The suite needs Git, Bash, Bats,
+Go, Python 3, jq, OpenTofu and Terragrunt. Missing Go modules and locked
+providers may require network access. Tests use fixtures and require no live
+provider credentials. Use `bats tests/drift-check-contract.bats` for a focused
+scope check. CI also runs repository-wide formatting, linting, module validation
+and security scans.
+
+## Implementation records
 
 - [`docs/2026-11-22-argus-grafana-reader.md`](docs/2026-11-22-argus-grafana-reader.md) — manual Grafana Viewer identity bootstrap and bounded Vault token handoff; live approval pending.
 
-- [`docs/2026-09-07-paused-ha-route.md`](docs/2026-09-07-paused-ha-route.md) — pause record for the household HA route, superseded when the 4B route resumed on Kepler's Vulkan stack.
+- [`docs/2026-09-07-paused-ha-route.md`](docs/2026-09-07-paused-ha-route.md) — historical route pause and monitoring decisions.
 - [`docs/2026-10-13-discovery-route-approval.md`](docs/2026-10-13-discovery-route-approval.md) — restore Discovery's exact advertised host routes without broadening DNS or ACL policy.
 - [`docs/2026-10-13-tailnet-dns-hardening.md`](docs/2026-10-13-tailnet-dns-hardening.md) — adopt split DNS, guard Discovery identity, retain roaming checks and refresh the published drift-checker pin.
 - [`docs/2026-07-12-infrastructure-ssot-implementation-plan.md`](docs/2026-07-12-infrastructure-ssot-implementation-plan.md) — fleet-wide infrastructure-resource SSOT, LiteLLM Terraform control plane, runtime-secret cutover, DR, and bounded chaos engineering.
@@ -101,11 +112,18 @@ and the global `setting_*` (mgmt, ntp, country, …) are all stock. Import a
 **Empty — nothing to import:** static routes, port profiles, firewall
 rules/groups, port-forwards, dynamic DNS, RADIUS accounts.
 
-> **Drift detection is blind to the unmanaged surfaces above.** The scheduled
-> drift check (`bin/drift-check.sh`, run on discovery) only plans the *managed*
-> resources, so "no drift" means managed code matches reality — it says nothing
-> about the OpenVPN client, traffic routes, WLAN groups, or the swOS switches.
-> Changes there must be tracked by hand.
+### Unattended scope
+
+[The monitored unit list](tests/fixtures/drift-monitored-units.txt) selects
+the units for scheduled drift detection and merged-main apply. A clean result
+only covers those units. Add a unit after its unattended credentials and
+zero-diff plan have been verified. The apply guards below still govern changes.
+
+- Telstar's capacity loop owns its state lock. Monitor its service separately.
+- Cloudflare Access bootstrap needs additional token permissions.
+- The voice credential units remain manual pending qualification. The production
+  LiteLLM catalog stays monitored. Drift initializes the `ha-tts` dependency
+  for output reads without planning or applying it.
 
 ## State backend & recovery
 
@@ -118,30 +136,13 @@ age-encrypted).
 
 ## Layout
 
-```
-.
-├── devenv.nix / devenv.yaml / .envrc   # devenv: opentofu, terragrunt, tflint, jq
-├── .env.example                        # secrets template (copy -> .env, gitignored)
-├── unifi/
-│   ├── root.hcl                        # root: generates provider + encryption + backend
-│   ├── default_flags.hcl               # allow_insecure (self-signed UDM cert)
-│   ├── environments/<env>/
-│   │   ├── env.hcl                      # env name, api_url, site
-│   │   └── <stack>/terragrunt.hcl       # one live unit per stack
-│   └── modules/<stack>/                 # network, wlan, dns, reservations, …
-├── tailscale/
-│   ├── root.hcl                        # root: tailscale provider + encryption + backend
-│   ├── acl/  (terragrunt.hcl + policy.hujson)   # tailnet policy file
-│   ├── dns/  (terragrunt.hcl)                    # nameservers, MagicDNS, search paths
-│   └── modules/{acl,dns}/
-└── cloudflare/
-    ├── root.hcl                        # root: cloudflare provider (token-var) + encryption + backend
-    ├── dns/  (terragrunt.hcl)                    # public DNS records (tunnel CNAMEs)
-    ├── tunnel/  (terragrunt.hcl)                  # homelab tunnel ingress rules
-    └── modules/{dns,tunnel}/
-```
+- Each `terragrunt.hcl` defines a unit. Use `git ls-files '*/terragrunt.hcl'`
+  to find units, including components under `components/*/environments/`.
+- Provider-specific roots and modules live with their components. Shared state
+  settings live in `backend.hcl` and `_shared/root.hcl`.
+- The unattended runners are `bin/drift-check.sh` and `bin/iac-apply.sh`.
 
-## Setup
+## Operator setup
 
 1. `cp .env.example .env` and fill `UNIFI_API_KEY_home` (UniFi → Settings →
    Control Plane → Integrations → Create API Key; Network app ≥ 9.0.108).
@@ -237,7 +238,8 @@ do not repeat imports for resources already managed.
   do not treat the historical `unifi/.state/` directory as current state.
 - Local `.env` inputs are disk-resident secrets and must remain gitignored.
   Keep secret values out of command output and version control.
-- **Pre-commit** (devenv `git-hooks`): `tofu fmt`, `terragrunt hcl format`, and
-  `tflint` run on commit. Active after `direnv allow` / `devenv shell`.
+- Devenv pre-commit hooks check staged `.tf` and `.tfvars` formatting, lint
+  directories containing changed `.tf` files and check Terragrunt formatting
+  when HCL changes.
 
 - [Voice routing rollout](docs/behaviors/voice-litellm/one-pager.md) — dedicated local aliases, scoped key and OpenBao handoff.

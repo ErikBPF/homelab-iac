@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -14,6 +15,12 @@ class ConfigManager(unittest.TestCase):
     def test_scoped_lookup_revocation_and_no_secret_output(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            # Exercise dotenv loading without reading an operator's checkout.
+            (root / "bin").mkdir()
+            (root / "components/authentik/environments/home/openwebui-oidc").mkdir(parents=True)
+            shutil.copy(ROOT / "justfile", root)
+            shutil.copy(ROOT / "bin/authentik-config-manager", root / "bin")
+            (root / ".env").write_text("UNIFI_STATE_PASSPHRASE=fixture-state-key\n")
             curl = root / "curl"
             curl.write_text("""#!/usr/bin/env python3
 import json,os,sys
@@ -53,12 +60,12 @@ Path(os.environ['EXECUTED']).write_text('verified')
                    'OPENBAO_AUTHENTIK_CONFIG_MANAGER_READER_SECRET_ID':'fixture-secret-id',
                    'VAULT_ADDR':'https://bao.invalid', 'CALLS':str(root/'calls'),
                    'EXECUTED':str(root/'executed'), 'MINIO_TFSTATE_ROOT_USER':'fixture-state-user',
-                   'MINIO_TFSTATE_ROOT_PASSWORD':'fixture-state-password', 'UNIFI_STATE_PASSPHRASE':'fixture-state-key'}
+                   'MINIO_TFSTATE_ROOT_PASSWORD':'fixture-state-password'}
             for case in ('success','lookup-failure','wrong-identity','revoke-failure','malformed-token'):
                 (root/'calls').unlink(missing_ok=True)
                 (root/'executed').unlink(missing_ok=True)
                 result = subprocess.run(['just','authentik-config-manager','plan','-out=fixture.plan'],
-                                        cwd=ROOT, env={**env,'CASE':case}, capture_output=True, text=True)
+                                        cwd=root, env={**env,'CASE':case}, capture_output=True, text=True)
                 self.assertEqual(result.returncode == 0, case == 'success', 'unexpected wrapper result')
                 self.assertEqual((root/'executed').exists(), case == 'success')
                 calls=[json.loads(line) for line in (root/'calls').read_text().splitlines()]

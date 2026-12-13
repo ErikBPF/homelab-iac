@@ -41,8 +41,8 @@ setup() {
 }
 
 @test "unadopted OpenWebUI unit stays outside unattended drift" {
-  run grep -F -- "--filter '!components/authentik/environments/home/openwebui-oidc'" bin/drift-check.sh
-  [ "$status" -eq 0 ]
+  run grep -Fx components/authentik/environments/home/openwebui-oidc tests/fixtures/drift-monitored-units.txt
+  [ "$status" -eq 1 ]
 }
 
 @test "OpenWebUI preserves imported computed grant types" {
@@ -61,7 +61,8 @@ setup() {
   grep -Fq 'revoke-self' bin/authentik-config-manager
   grep -Fq 'components/authentik/environments/home/openwebui-oidc' bin/authentik-config-manager
   grep -Fq 'authentik-config-manager *args:' justfile
-  grep -Fq -- "--filter '!components/openbao/environments/home/authentik-config-manager'" bin/drift-check.sh
+  run grep -Fx components/openbao/environments/home/authentik-config-manager tests/fixtures/drift-monitored-units.txt
+  [ "$status" -eq 1 ]
 }
 
 @test "config-manager just wrapper revokes and fails closed without credential output" {
