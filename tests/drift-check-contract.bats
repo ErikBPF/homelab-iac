@@ -1,5 +1,10 @@
 #!/usr/bin/env bats
 
+setup() {
+  # A simulated drift run must never notify operators or replace their status file.
+  unset DISCORD_WEBHOOK_URL DRIFT_RESULT_FILE
+}
+
 @test "drift pin refresh retains the previously monitored unit set" {
   python3 - <<'PY'
 import json

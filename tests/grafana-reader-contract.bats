@@ -1,5 +1,10 @@
 #!/usr/bin/env bats
 
+setup() {
+  # A simulated drift run must never notify operators or replace their status file.
+  unset DISCORD_WEBHOOK_URL DRIFT_RESULT_FILE
+}
+
 @test "Grafana reader stays outside unattended drift and apply" {
   python3 - <<'PY'
 import json, os, subprocess, tempfile
