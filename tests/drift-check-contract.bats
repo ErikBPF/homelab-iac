@@ -2,7 +2,6 @@
 
 @test "drift pin refresh retains the previously monitored unit set" {
   python3 - <<'PY'
-import fnmatch
 import json
 import os
 from pathlib import Path
@@ -23,12 +22,9 @@ with tempfile.TemporaryDirectory() as temporary:
     args = json.loads(output.read_text())
 assert args[:2] == ["run", "--all"], args
 filters = [args[i+1] for i, arg in enumerate(args) if arg == "--filter"]
-assert all(pattern.startswith("!") for pattern in filters), filters
-exclusions = [pattern[1:] for pattern in filters]
-for pattern in exclusions:
-    units.difference_update(fnmatch.filter(units, pattern))
-expected = set(Path("tests/fixtures/drift-monitored-units.txt").read_text().splitlines())
-assert units == expected, {"unexpected": sorted(units-expected), "lost": sorted(expected-units)}
+expected = Path("tests/fixtures/drift-monitored-units.txt").read_text().splitlines()
+assert filters == expected and set(filters) <= units, filters
+assert all(unit.count("/") and not unit.startswith("!") for unit in filters)
 PY
 }
 
@@ -69,13 +65,12 @@ SH
   [[ "$first" == *"init"* ]]
   [[ "$first" != *"plan"* ]]
   [[ "$main" == *"plan"* ]]
-  [[ "$main" == *"!components/openbao/environments/home/ha-tts"* ]]
+  [[ "$main" != *"components/openbao/environments/home/ha-tts"* ]]
 }
 
 @test "drift check excludes the disposable LiteLLM lifecycle canary" {
-  run grep -F -- "--filter '!components/litellm/environments/home/canary'" bin/drift-check.sh
-
-  [ "$status" -eq 0 ]
+  run grep -Fx components/litellm/environments/home/canary tests/fixtures/drift-monitored-units.txt
+  [ "$status" -eq 1 ]
 }
 
 @test "drift alert keeps the changed attribute lines and names the units" {
@@ -221,4 +216,22 @@ with tempfile.TemporaryDirectory() as temporary:
                 os.killpg(process.pid, signal.SIGKILL)
                 process.communicate(timeout=5)
 PY
+}
+
+@test "invalid monitored unit lists fail before either runner starts Terragrunt" {
+  local root="$BATS_TEST_TMPDIR/repo"
+  mkdir -p "$root/tests/fixtures" "$root/github/repos"
+  cp -R bin "$root/"
+  touch "$root/github/repos/terragrunt.hcl"
+  printf '%s\n' '#!/bin/sh' 'touch "$CALLED"' > "$BATS_TEST_TMPDIR/terragrunt"
+  chmod +x "$BATS_TEST_TMPDIR/terragrunt"
+  export PATH="$BATS_TEST_TMPDIR:$PATH" CALLED="$root/called"
+  for invalid in '' 'untracked/missing' 'github/*' '!github/repos' $'github/repos\ngithub/repos'; do
+    printf '%s\n' "$invalid" > "$root/tests/fixtures/drift-monitored-units.txt"
+    for script in drift-check iac-apply; do
+      run bash "$root/bin/$script.sh"
+      [ "$status" -eq 1 ]
+      [ ! -e "$CALLED" ]
+    done
+  done
 }

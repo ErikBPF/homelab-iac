@@ -73,9 +73,8 @@
     tofu-fmt = {
       enable         = true;
       name           = "tofu fmt";
-      entry          = "sh -c \"git ls-files -z '*.tf' '*.tfvars' | xargs -0 -r ${pkgs.opentofu}/bin/tofu fmt -check\"";
-      files          = "\\.tf$";
-      pass_filenames = false;
+      entry          = "${pkgs.opentofu}/bin/tofu fmt -check";
+      files          = "\\.(tf|tfvars)$";
     };
     terragrunt-hclfmt = {
       enable         = true;
@@ -87,9 +86,8 @@
     tflint = {
       enable         = true;
       name           = "tflint";
-      entry          = "sh -c \"git ls-files '*.tf' | xargs -n1 dirname | sort -u | xargs -n1 ${pkgs.tflint}/bin/tflint --chdir\"";
+      entry          = ''bash -euo pipefail -c 'dirname -z -- "$@" | sort -zu | xargs -0 -r -n1 ${pkgs.tflint}/bin/tflint --chdir' --'';
       files          = "\\.tf$";
-      pass_filenames = false;
     };
   };
 

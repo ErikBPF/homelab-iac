@@ -157,9 +157,21 @@ run_apply() {
 }
 
 @test "the apply scope comes from the drift-check fixture" {
-  run grep -F 'tests/fixtures/drift-monitored-units.txt' bin/iac-apply.sh
-
+  PLAN_RC=0 run_apply
   [ "$status" -eq 0 ]
+  diff -u tests/fixtures/drift-monitored-units.txt "$PLAN_LOG"
+}
+
+# Exercise the real parser against one unit. Batch and convergence tests use the full list.
+run_parser() {
+  local root="$BATS_TEST_TMPDIR/unit"
+  if [[ ! -d "$root" ]]; then
+    mkdir -p "$root/bin" "$root/tests/fixtures" "$root/$DRIFT_UNIT"
+    cp "$REPO_ROOT"/bin/{iac-apply,monitored-units}.sh "$root/bin/"
+    touch "$root/$DRIFT_UNIT/terragrunt.hcl"
+    printf '%s\n' "$DRIFT_UNIT" > "$root/tests/fixtures/drift-monitored-units.txt"
+  fi
+  REPO_ROOT="$root" run_apply
 }
 
 @test "attributed resource lines without a destroy summary are refused" {
@@ -172,7 +184,7 @@ run_apply() {
 }
 
 @test "a changed unit with a malformed destroy count is refused" {
-  DRIFT_UNIT=cloudflare/swag-token PLAN_OUT='19:57:07.953 STDOUT [cloudflare/swag-token] tofu: Plan: 0 to add, 1 to change, unknown to destroy.' run_apply
+  DRIFT_UNIT=cloudflare/swag-token PLAN_OUT='19:57:07.953 STDOUT [cloudflare/swag-token] tofu: Plan: 0 to add, 1 to change, unknown to destroy.' run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -198,7 +210,7 @@ run_apply() {
 }
 
 @test "unrecognized summary suffixes are refused instead of guessed" {
-  DRIFT_UNIT=cloudflare/swag-token PLAN_OUT='19:57:07.953 STDOUT [cloudflare/swag-token] tofu: Plan: 0 to add, 1 to change, 0 to destroy. incomplete' run_apply
+  DRIFT_UNIT=cloudflare/swag-token PLAN_OUT='19:57:07.953 STDOUT [cloudflare/swag-token] tofu: Plan: 0 to add, 1 to change, 0 to destroy. incomplete' run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -206,7 +218,7 @@ run_apply() {
 }
 
 @test "a non-destructive import-bearing plan remains applicable" {
-  DRIFT_UNIT=cloudflare/swag-token PLAN_OUT='19:57:07.953 STDOUT [cloudflare/swag-token] tofu: Plan: 1 to import, 0 to add, 1 to change, 0 to destroy.' run_apply
+  DRIFT_UNIT=cloudflare/swag-token PLAN_OUT='19:57:07.953 STDOUT [cloudflare/swag-token] tofu: Plan: 1 to import, 0 to add, 1 to change, 0 to destroy.' run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]
@@ -238,7 +250,7 @@ run_apply() {
 }
 
 @test "a tab cannot hide unsupported trailing summary evidence" {
-  DRIFT_UNIT=cloudflare/swag-token PLAN_OUT=$'19:57:07.953 STDOUT [cloudflare/swag-token] tofu: Plan: 0 to add, 1 to change, 0 to destroy.\tunsupported trailing evidence' run_apply
+  DRIFT_UNIT=cloudflare/swag-token PLAN_OUT=$'19:57:07.953 STDOUT [cloudflare/swag-token] tofu: Plan: 0 to add, 1 to change, 0 to destroy.\tunsupported trailing evidence' run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -286,7 +298,7 @@ code=\$?
 exit "\$code"
 SH
   chmod 700 "$STUB/sed"
-  DRIFT_UNIT=github/repos run_apply
+  DRIFT_UNIT=github/repos run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -304,7 +316,7 @@ esac
 exec "$real_awk" "\$@"
 SH
   chmod 700 "$STUB/awk"
-  DRIFT_UNIT=github/repos PLAN_OUT='19:57:07.953 STDOUT [github/repos] tofu: Plan: 0 to add, 0 to change, 1 to destroy.' run_apply
+  DRIFT_UNIT=github/repos PLAN_OUT='19:57:07.953 STDOUT [github/repos] tofu: Plan: 0 to add, 0 to change, 1 to destroy.' run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -318,7 +330,7 @@ output_only_plan() {
 
 @test "native plain output-only changes apply the saved plan" {
   PLAN_OUT=$(output_only_plan plain)
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]
@@ -327,7 +339,7 @@ output_only_plan() {
 
 @test "native data-source output-only changes apply the saved plan" {
   PLAN_OUT=$(output_only_plan data-source)
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]
@@ -335,7 +347,7 @@ output_only_plan() {
 
 @test "native heredoc output-only changes apply the saved plan" {
   PLAN_OUT=$(output_only_plan heredoc)
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]
@@ -343,7 +355,7 @@ output_only_plan() {
 
 @test "native output strings do not impersonate envelope or resource lines" {
   PLAN_OUT=$(output_only_plan fake-text)
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]
@@ -351,7 +363,7 @@ output_only_plan() {
 
 @test "native unchanged heredoc comments remain output text" {
   PLAN_OUT=$(output_only_plan unchanged-comment)
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]
@@ -359,7 +371,7 @@ output_only_plan() {
 
 @test "native unchanged heredoc resource text remains output text" {
   PLAN_OUT=$(output_only_plan unchanged-resource)
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]
@@ -367,7 +379,7 @@ output_only_plan() {
 
 @test "output-only evidence cannot bypass the denylist" {
   PLAN_OUT=$(output_only_plan plain tailscale/acl)
-  DRIFT_UNIT=tailscale/acl run_apply
+  DRIFT_UNIT=tailscale/acl run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -376,7 +388,7 @@ output_only_plan() {
 
 @test "foreign output-only envelopes are refused" {
   PLAN_OUT=$(output_only_plan plain github/repos)
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -400,7 +412,7 @@ output_only_plan() {
     "$(printf '%s\n' "$native" | sed 's/Changes to Outputs:/Changes to Outputs:\tunsupported/')" \
     "$(printf '%s\n' "$native" | tac)"; do
     rm -f "$BATS_TEST_TMPDIR/applied" "$BATS_TEST_TMPDIR/payload.json"
-    PLAN_OUT=$malformed DRIFT_UNIT=oracle/console-history-vanguard run_apply
+    PLAN_OUT=$malformed DRIFT_UNIT=oracle/console-history-vanguard run_parser
     [ "$status" -eq 3 ]
     [ ! -e "$BATS_TEST_TMPDIR/applied" ]
   done
@@ -421,7 +433,7 @@ output_only_plan() {
     ' <= data "example" "fixture" {' \
     'Plan: incomplete'; do
     rm -f "$BATS_TEST_TMPDIR/applied" "$BATS_TEST_TMPDIR/payload.json"
-    PLAN_OUT="${prefix}${evidence}"$'\n'"$native" DRIFT_UNIT=oracle/console-history-vanguard run_apply
+    PLAN_OUT="${prefix}${evidence}"$'\n'"$native" DRIFT_UNIT=oracle/console-history-vanguard run_parser
     [ "$status" -eq 3 ]
     [ ! -e "$BATS_TEST_TMPDIR/applied" ]
   done
@@ -447,7 +459,7 @@ output_only_plan() {
       else
         PLAN_OUT="$native"$'\n'"${prefix}${evidence}"
       fi
-      DRIFT_UNIT=oracle/console-history-vanguard run_apply
+      DRIFT_UNIT=oracle/console-history-vanguard run_parser
       [ "$status" -eq 3 ] || {
         printf 'Accepted %s-envelope resource evidence: %s\n' "$position" "$evidence" >&2
         return 1
@@ -461,7 +473,7 @@ output_only_plan() {
   local native
   native=$(output_only_plan fake-text)
   PLAN_OUT=$(printf '%s\n' "$native" | sed '/tofu: Changes to Outputs:/d; /tofu: You can apply this plan/d; /tofu: state, without changing/d')
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -479,7 +491,7 @@ code=\$?
 exit "\$code"
 SH
   chmod 700 "$STUB/sed"
-  DRIFT_UNIT=oracle/console-history-vanguard run_apply
+  DRIFT_UNIT=oracle/console-history-vanguard run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -493,7 +505,7 @@ drift_plan() {
 
 @test "native out-of-band deletion applies its create-only saved plan" {
   PLAN_OUT=$(drift_plan recreate)
-  DRIFT_UNIT=github/repos run_apply
+  DRIFT_UNIT=github/repos run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]
@@ -504,7 +516,7 @@ drift_plan() {
   for fixture in planned-destroy planned-replace; do
     rm -f "$BATS_TEST_TMPDIR/applied" "$BATS_TEST_TMPDIR/payload.json"
     PLAN_OUT=$(drift_plan "$fixture")
-    DRIFT_UNIT=github/repos run_apply
+    DRIFT_UNIT=github/repos run_parser
 
     [ "$status" -eq 3 ]
     [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -514,7 +526,7 @@ drift_plan() {
 
 @test "observed drift cannot suppress a destroy-create replacement record" {
   PLAN_OUT=$(drift_plan recreate | sed 's|  - resource "local_file" "missing" {|  -/+ resource "local_file" "missing" {|')
-  DRIFT_UNIT=github/repos run_apply
+  DRIFT_UNIT=github/repos run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -523,7 +535,7 @@ drift_plan() {
 
 @test "observed drift cannot suppress a create-destroy replacement record" {
   PLAN_OUT=$(drift_plan recreate | sed 's|  - resource "local_file" "missing" {|  +/- resource "local_file" "missing" {|')
-  DRIFT_UNIT=github/repos run_apply
+  DRIFT_UNIT=github/repos run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -532,7 +544,7 @@ drift_plan() {
 
 @test "native create-only drift still respects the denylist" {
   PLAN_OUT=$(drift_plan recreate tailscale/acl)
-  DRIFT_UNIT=tailscale/acl run_apply
+  DRIFT_UNIT=tailscale/acl run_parser
 
   [ "$status" -eq 3 ]
   [ ! -e "$BATS_TEST_TMPDIR/applied" ]
@@ -553,7 +565,7 @@ drift_plan() {
     "$(printf '%s\n' "$native" | sed '/tofu: Note: Objects have changed outside of OpenTofu/d')" \
     "19:57:07.953 STDOUT [github/repos] tofu: OpenTofu will perform the following actions:"$'\n'"$native"; do
     rm -f "$BATS_TEST_TMPDIR/applied" "$BATS_TEST_TMPDIR/payload.json"
-    PLAN_OUT=$malformed DRIFT_UNIT=github/repos run_apply
+    PLAN_OUT=$malformed DRIFT_UNIT=github/repos run_parser
     [ "$status" -eq 3 ]
     [ ! -e "$BATS_TEST_TMPDIR/applied" ]
   done
@@ -565,7 +577,7 @@ drift_plan() {
   for action in '-' '-/+' '+/-'; do
     rm -f "$BATS_TEST_TMPDIR/applied" "$BATS_TEST_TMPDIR/payload.json"
     PLAN_OUT=$(printf '%s\n' "$native" | sed "s|  + resource \"local_file\" \"missing\" {|$action resource \"local_file\" \"missing\" {|")
-    DRIFT_UNIT=github/repos run_apply
+    DRIFT_UNIT=github/repos run_parser
     [ "$status" -eq 3 ]
     [ ! -e "$BATS_TEST_TMPDIR/applied" ]
     jq -r .content "$BATS_TEST_TMPDIR/payload.json" | grep -q 'would destroy resources'
@@ -578,7 +590,7 @@ drift_plan() {
   for heading in 'will be destroyed' 'must be replaced'; do
     rm -f "$BATS_TEST_TMPDIR/applied" "$BATS_TEST_TMPDIR/payload.json"
     PLAN_OUT=$(printf '%s\n' "$native" | sed "s/  # local_file.missing will be created/  # local_file.missing $heading/")
-    DRIFT_UNIT=github/repos run_apply
+    DRIFT_UNIT=github/repos run_parser
     [ "$status" -eq 3 ]
     [ ! -e "$BATS_TEST_TMPDIR/applied" ]
     jq -r .content "$BATS_TEST_TMPDIR/payload.json" | grep -q 'would destroy resources'
@@ -587,7 +599,7 @@ drift_plan() {
 
 @test "native output heredocs keep drift and action markers as literal text" {
   PLAN_OUT=$(drift_plan output-literals)
-  DRIFT_UNIT=github/repos run_apply
+  DRIFT_UNIT=github/repos run_parser
 
   [ "$status" -eq 0 ]
   [ -e "$BATS_TEST_TMPDIR/applied" ]

@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as temporary:
     subprocess.run(["bash", "bin/drift-check.sh"], env=env, check=True, stdout=subprocess.DEVNULL)
     args = json.loads(output.read_text())
 filters = [args[i+1] for i, arg in enumerate(args) if arg == "--filter"]
-assert f"!{unit}" in filters, "unapproved Grafana bootstrap must be excluded from drift"
+assert filters and unit not in filters, "unapproved Grafana bootstrap must be excluded from drift"
 assert unit not in Path("tests/fixtures/drift-monitored-units.txt").read_text().splitlines(), "bootstrap must not auto-apply"
 PY
 }

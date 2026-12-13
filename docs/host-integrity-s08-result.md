@@ -15,8 +15,8 @@ Signal termination retains its signal exit status, outside the normal 0/2/1 mapp
 `delivered` means the existing HTTP request succeeded, not that a person received
 or read it. Failed delivery never changes detected drift into clean coverage.
 
-The scope digest hashes the existing `tests/fixtures/drift-monitored-units.txt`;
-that fixture and the exclusion filters are unchanged. The immutable consumer
+The scope digest hashes `tests/fixtures/drift-monitored-units.txt`. Both runners
+select units directly from that list. The immutable consumer
 supplies `DRIFT_SOURCE_REVISION`; direct checkouts can use their Git HEAD. A
 revision that cannot be resolved to 40 lowercase hexadecimal characters is
 published as `unknown`; identity-validating consumers must reject it. No

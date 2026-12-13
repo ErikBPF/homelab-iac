@@ -26,13 +26,7 @@ export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID:-${MINIO_TFSTATE_ROOT_USER:-}}"
 export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY:-${MINIO_TFSTATE_ROOT_PASSWORD:-}}"
 export TF_VAR_state_passphrase="${TF_VAR_state_passphrase:-${UNIFI_STATE_PASSPHRASE:-}}"
 
-# The monitored scope lives in one fixture, asserted against bin/drift-check.sh
-# by tests/drift-check-contract.bats.
-UNITS_FILE=tests/fixtures/drift-monitored-units.txt
-if [ ! -r "$UNITS_FILE" ]; then
-  echo "homelab-iac apply: missing $UNITS_FILE" >&2
-  exit 1
-fi
+source bin/monitored-units.sh || exit 1
 
 unit_scope() { # unit_scope <unit> -- <tofu args...>
   local unit=$1
@@ -66,8 +60,7 @@ pass=1
 while :; do
   detail=""
   changed=""
-  while IFS= read -r unit; do
-    [ -n "$unit" ] || continue
+  for unit in "${monitored_units[@]}"; do
     out=$(unit_scope "$unit" -- plan -detailed-exitcode -no-color -out="$(plan_file "$unit")" 2>&1)
     code=$?
     case "$code" in
@@ -118,7 +111,7 @@ while :; do
       exit 3
     fi
     detail+="$unit_detail"$'\n'
-  done <"$UNITS_FILE"
+  done
 
   if [ -n "$changed" ]; then
     changed="${changed% }"

@@ -48,25 +48,13 @@ export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID:-${MINIO_TFSTATE_ROOT_USER:-}}"
 export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY:-${MINIO_TFSTATE_ROOT_PASSWORD:-}}"
 export TF_VAR_state_passphrase="${TF_VAR_state_passphrase:-${UNIFI_STATE_PASSPHRASE:-}}"
 
-# Telstar's capture loop owns this state while it retries OCI capacity. Planning
-# it concurrently races the remote state lock; its service provides the health
-# signal instead.
-# The remaining exclusions retain Discovery's 24-unit monitoring scope while
-# refreshing the paused-HA catalog. Adopt new units only after their runtime
-# credentials and zero-diff plans pass; see docs/2026-09-07-paused-ha-route.md.
-# cloudflare/access is bootstrap-only: it needs a token with Access: Apps and
-# Policies plus Service Tokens edit, which the shared CLOUDFLARE_API_TOKEN does
-# not hold. Keep it out of the unattended scope until that token exists; see
-# the BOOTSTRAP block in cloudflare/access/terragrunt.hcl.
-# The two voice credential units (voice-key, voice-litellm) were applied
-# interactively; their unattended credential and zero-diff qualification is
-# still pending, so only those two are filtered below. The voice model manifest
-# in components/litellm/environments/home/production stays in the adopted scope
-# and is therefore planned and applied by the merged-main runner.
-# An excluded unit can still be a `dependency` target of an adopted one: the
-# LiteLLM catalog reads the ha-tts backend key. A fresh source tree has no
-# provider cache for that dependency, so `tofu output` fails before the plan
-# starts. Initialize dependency-only units without planning them.
+source bin/monitored-units.sh || exit 1
+filters=()
+for unit in "${monitored_units[@]}"; do
+  filters+=(--filter "$unit")
+done
+
+# The catalog reads this dependency's output. Initialize it without adopting it.
 terragrunt run --all --non-interactive --parallelism 1 \
   --filter 'components/openbao/environments/home/ha-tts' \
   -- init -input=false >/dev/null 2>&1 ||
@@ -74,28 +62,7 @@ terragrunt run --all --non-interactive --parallelism 1 \
 
 out=$(terragrunt run --all \
   --parallelism 1 \
-  --filter '!oracle/compute-telstar' \
-  --filter '!components/litellm/environments/home/canary' \
-  --filter '!components/litellm/environments/home/voice-key' \
-  --filter '!components/openbao/environments/home/voice-litellm' \
-  --filter '!components/openbao/environments/home/ha-tts' \
-  --filter '!components/authentik/environments/home/aster-identity-reader' \
-  --filter '!components/authentik/environments/home/iac-access' \
-  --filter '!components/grafana/environments/home/argus-reader' \
-  --filter '!components/authentik/environments/home/openwebui-oidc' \
-  --filter '!components/harbor-iam/environments/home/fleet-readers' \
-  --filter '!components/harbor-iam/environments/home/production' \
-  --filter '!components/harbor-iam/environments/home/project-members' \
-  --filter '!components/litellm/environments/home/deepseek-harness-key' \
-  --filter '!components/litellm/environments/home/ocr-review-key' \
-  --filter '!components/openbao/environments/home/aster-authentik-reader' \
-  --filter '!components/openbao/environments/home/authentik-runtime' \
-  --filter '!components/openbao/environments/home/authentik-config-manager' \
-  --filter '!components/openbao/environments/home/deepseek-harness-litellm' \
-  --filter '!components/openbao/environments/home/ocr-review-litellm' \
-  --filter '!components/openbao/environments/home/harbor-project-iam' \
-  --filter '!components/openbao/environments/home/runtime-secret-foundation' \
-  --filter '!cloudflare/access' \
+  "${filters[@]}" \
   --non-interactive -- plan -detailed-exitcode -no-color 2>&1)
 code=$?
 

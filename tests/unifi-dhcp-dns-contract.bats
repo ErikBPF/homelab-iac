@@ -40,6 +40,10 @@ PY
 }
 
 @test "CI runs every Bats contract" {
-  run grep -F 'bats tests/*.bats' "$REPO_ROOT/.github/workflows/ci.yml"
+  grep -Fq 'run: just test' "$REPO_ROOT/.github/workflows/ci.yml"
+  run just --dry-run test
   [ "$status" -eq 0 ]
+  [[ "$output" == *'bats tests/*.bats'* ]]
+  [[ "$output" == *'tests/adguard-config-model.sh'* ]]
+  [[ "$output" == *'tests/glm53-personal-route.py'* ]]
 }

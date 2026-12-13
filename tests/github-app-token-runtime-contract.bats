@@ -31,3 +31,29 @@
   grep -Fq 'secret/data/home/github-app-management' "$module"
   grep -Fq '"github-app-management"' "$module"
 }
+
+@test "manual GitHub token rotation keeps both credentials out of curl arguments" {
+  cat > "$BATS_TEST_TMPDIR/curl" <<'SH'
+#!/usr/bin/env bash
+set -eu
+[[ "$*" != *synthetic-reader* && "$*" != *synthetic-replacement* ]] || exit 90
+while (( $# )); do
+  case "$1" in
+    --header) grep -Fxq 'X-Vault-Token: synthetic-reader' "${2#@}"; header=1; shift ;;
+    --data-binary) [[ "$2" == @- ]]; payload=1; shift ;;
+    https://bao.invalid/v1/secret/data/iac/github) target=1 ;;
+  esac
+  shift
+done
+[[ "$header" == 1 && "$payload" == 1 && "$target" == 1 && -z ${BAO_TOKEN:-} ]]
+jq -e '. == {data:{token:"synthetic-replacement"}}' >/dev/null
+touch "$CALLED"
+SH
+  chmod +x "$BATS_TEST_TMPDIR/curl"
+  export PATH="$BATS_TEST_TMPDIR:$PATH" CALLED="$BATS_TEST_TMPDIR/called"
+  export BAO_ADDR=https://bao.invalid BAO_TOKEN=synthetic-reader
+  run bash scripts/openbao-set-github-token.sh <<< synthetic-replacement
+  [ "$status" -eq 0 ]
+  [ -e "$CALLED" ]
+  [[ "$output" != *synthetic-* ]]
+}
