@@ -45,3 +45,15 @@
   grep -Fq 'vault_addr      = get_env("VAULT_ADDR", "https://openbao.homelab.pastelariadev.com")' components/openbao/root.hcl
   grep -Fq 'vault_token     = get_env("VAULT_TOKEN", "")' components/openbao/root.hcl
 }
+
+@test "history bootstrap accepts a public recipient and stays outside unattended access" {
+  writer=components/openbao/modules/runtime-secret-foundation/main.tf
+  module=components/openbao/modules/ha-history/main.tf
+  ! grep -Fq 'ha-history' "$writer"
+  grep -Fq 'secret/data/home-services/ha-history' "$module"
+  ! grep -Fq 'recovery/ha-history' "$module"
+  grep -Fq 'BEGIN PGP PUBLIC KEY BLOCK' "$module"
+  grep -Fq 'postgres.ha-history.svc' "$module"
+  grep -Fq 'options = { cas = 0 }' "$module"
+  ! grep -Fxq components/openbao/environments/home/ha-history tests/fixtures/drift-monitored-units.txt
+}
