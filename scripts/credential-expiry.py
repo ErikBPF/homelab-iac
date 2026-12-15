@@ -8,9 +8,9 @@ MAX_TIMESTAMP = 253402300799  # Last UTC second of year 9999.
 KINDS = ("approle", "harbor")
 
 
-def observe(row, now):
+def observe(row, now, kind=None):
     if not isinstance(row, dict) or row.keys() - {
-        "collected_at", "expires_at", "lifetime_seconds", "renewal_failed"
+        "collected_at", "expires_at", "lifetime_seconds", "renewal_failed", "never_expires"
     }:
         raise ValueError
     for key in ("collected_at", "expires_at", "lifetime_seconds"):
@@ -30,8 +30,13 @@ def observe(row, now):
     if collected:
         collection = "stale" if now - collected >= DAY else "fresh"
 
-    expiry = "unknown"
+    never = row.get("never_expires", False)
+    if "never_expires" in row and (kind != "harbor" or type(never) is not bool):
+        raise ValueError
+    expiry = "never" if never else "unknown"
     expires = row.get("expires_at")
+    if expires and never:
+        raise ValueError
     if expires:
         expiry = "due" if expires <= now + 7 * DAY else "later"
         if expires <= now:
@@ -50,7 +55,7 @@ def report(data):
         rows = data.get(kind, [])
         if not isinstance(rows, list):
             raise TypeError
-        result[kind] = [observe(row, now) for row in rows or [{}]]
+        result[kind] = [observe(row, now, kind) for row in rows or [{}]]
     return result
 
 

@@ -18,10 +18,11 @@ Use only existing, separately sanitized evidence. All fields are optional. Use p
 | Field | Evidence |
 | --- | --- |
 | `expires_at` | Actual SecretID expiration from the issuer record, or the [Harbor robot expiry](https://raw.githubusercontent.com/goharbor/harbor/main/api/v2.0/swagger.yaml) for that generation. Convert to seconds upstream. Omit absent or unlimited dates. |
+| `never_expires` | Harbor only. True for a verified unlimited deadline. Cannot accompany a finite deadline. Omit if uncertain. |
 | `collected_at` | Last successful observation of this credential. Preserve the original timestamp when replaying a snapshot. |
 | `renewal_failed` | Use true for an observed failure and false for an observed success of the associated renewal. Omit when no outcome exists. Successful session renewal says nothing about SecretID validity. |
 | `lifetime_seconds` | Optional positive duration. Ignored for expiry. Neither [AppRole TTL](../components/openbao/modules/runtime-secret-foundation/main.tf) nor [robot duration](../components/harbor-iam/modules/fleet-readers/main.tf) establishes remaining time. |
 
 The report marks collection stale after 24 hours and expiry due within seven days, inclusive. Expired means the recorded deadline has passed or is now. Later means beyond seven days. Always read collection status alongside expiry. Findings return zero. Malformed metadata returns 2 with a generic error.
 
-Run `python3 -B tests/credential-expiry.py` for synthetic coverage. No sanitized live feed was verified. Stop invoking the command to discontinue reporting.
+Run `python3 -B tests/credential-expiry.py` for synthetic coverage. The standalone command remains offline. See the [Discovery report](2026-12-15-harbor-expiry.md) for the scheduled Harbor metadata projection and rollback.
