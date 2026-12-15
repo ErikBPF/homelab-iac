@@ -45,7 +45,10 @@ for sparse in ({}, {"approle": [{}], "harbor": []}):
         assert json.loads(result.stdout)[kind] == [
             {"collection": "missing", "expiry": "unknown", "renewal": "unknown"}
         ]
-for bad in ('raw-untrusted', '{"approle":[{"accessor":"untrusted"}]}',
+assert json.loads(run('{"harbor":[{"never_expires":true}]}').stdout)["harbor"][0]["expiry"] == "never"
+for bad in ('{"harbor":[{"never_expires":true,"expires_at":1}]}',
+            '{"harbor":[{"never_expires":1}]}', '{"approle":[{"never_expires":true}]}',
+            'raw-untrusted', '{"approle":[{"accessor":"untrusted"}]}',
             '{"harbor":[{"expires_at":"untrusted"}]}', '{"harbor":[{"expires_at":false}]}',
             '{"approle":[{"renewal_failed":1}]}', '{"harbor":[{"expires_at":-1}]}',
             '{"harbor":[{"expires_at":1735776000000}]}',
