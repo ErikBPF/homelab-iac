@@ -49,11 +49,14 @@
 @test "history bootstrap accepts a public recipient and stays outside unattended access" {
   writer=components/openbao/modules/runtime-secret-foundation/main.tf
   module=components/openbao/modules/ha-history/main.tf
-  ! grep -Fq 'ha-history' "$writer"
+  run grep -Fq 'ha-history' "$writer"
+  [ "$status" -eq 1 ]
   grep -Fq 'secret/data/home-services/ha-history' "$module"
-  ! grep -Fq 'recovery/ha-history' "$module"
+  run grep -Fq 'recovery/ha-history' "$module"
+  [ "$status" -eq 1 ]
   grep -Fq 'BEGIN PGP PUBLIC KEY BLOCK' "$module"
   grep -Fq 'postgres.ha-history.svc' "$module"
   grep -Fq 'options = { cas = 0 }' "$module"
-  ! grep -Fxq components/openbao/environments/home/ha-history tests/fixtures/drift-monitored-units.txt
+  run grep -Fxq components/openbao/environments/home/ha-history tests/fixtures/drift-monitored-units.txt
+  [ "$status" -eq 1 ]
 }
