@@ -164,3 +164,28 @@ assert re.search(r"can_admins_bypass\s*=\s*false", resource.group())
 PY
   [ "$status" -eq 0 ]
 }
+
+@test "aster Docker Hub release secrets are declared with the account guard" {
+  run python3 - "$REPO_ROOT/github/repos/terragrunt.hcl" <<'PY'
+import pathlib, re, sys
+
+text = pathlib.Path(sys.argv[1]).read_text()
+assert 'dockerhub_username = get_env("DOCKERHUB_USERNAME", "erikbogado")' in text
+assert 'dockerhub_token    = get_env("DOCKERHUB_TOKEN", "")' in text
+assert re.search(r"dockerhub_ready\s*=\s*alltrue", text)
+for secret, key in (
+    ("DOCKERHUB_USERNAME", "aster-dockerhub-username"),
+    ("DOCKERHUB_TOKEN", "aster-dockerhub-token"),
+):
+    block = re.search(
+        rf"{re.escape(key)}\s*=\s*\{{(?:(?!^      \}}).)*^      \}}",
+        text,
+        re.M | re.S,
+    )
+    assert block, f"{key} secret missing"
+    assert re.search(r'repository\s*=\s*"aster"', block.group()), key
+    assert re.search(rf'secret_name\s*=\s*"{secret}"', block.group()), key
+assert "local.dockerhub_ready ?" in text
+PY
+  [ "$status" -eq 0 ]
+}

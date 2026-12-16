@@ -15,6 +15,12 @@ locals {
     local.kindle_release_installation_id != "",
     local.kindle_release_private_key_b64 != "",
   ])
+  dockerhub_username = get_env("DOCKERHUB_USERNAME", "erikbogado")
+  dockerhub_token    = get_env("DOCKERHUB_TOKEN", "")
+  dockerhub_ready = alltrue([
+    local.dockerhub_username != "",
+    local.dockerhub_token != "",
+  ])
 }
 
 # Every active repository owned by ErikBPF. Actions token overrides preserve
@@ -220,16 +226,30 @@ inputs = {
   # token, and keeping that credential in the apply path is what expired and
   # 401-ed every merged-main run.
 
-  actions_secrets = local.kindle_release_ready ? {
-    kindle-release-app-id = {
-      repository  = "kindle-dash"
-      secret_name = "KINDLE_RELEASE_APP_ID"
-      value       = local.kindle_release_app_id
-    }
-    kindle-release-private-key = {
-      repository  = "kindle-dash"
-      secret_name = "KINDLE_RELEASE_PRIVATE_KEY"
-      value       = base64decode(local.kindle_release_private_key_b64)
-    }
-  } : {}
+  actions_secrets = merge(
+    local.kindle_release_ready ? {
+      kindle-release-app-id = {
+        repository  = "kindle-dash"
+        secret_name = "KINDLE_RELEASE_APP_ID"
+        value       = local.kindle_release_app_id
+      }
+      kindle-release-private-key = {
+        repository  = "kindle-dash"
+        secret_name = "KINDLE_RELEASE_PRIVATE_KEY"
+        value       = base64decode(local.kindle_release_private_key_b64)
+      }
+    } : {},
+    local.dockerhub_ready ? {
+      aster-dockerhub-username = {
+        repository  = "aster"
+        secret_name = "DOCKERHUB_USERNAME"
+        value       = local.dockerhub_username
+      }
+      aster-dockerhub-token = {
+        repository  = "aster"
+        secret_name = "DOCKERHUB_TOKEN"
+        value       = local.dockerhub_token
+      }
+    } : {},
+  )
 }

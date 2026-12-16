@@ -160,3 +160,19 @@ Actions-permission, workflow-permission and branch-protection instances of all
 three keys, 11 addresses in total. `state rm` is a one-time operator action; the
 catalogue change itself is code-only. A state backup from before the removal
 remains at `/var/lib/homelab-iac-drift/github-repos-state-backup.json`.
+
+### Amendment (2026-12-16): `aster` Docker Hub release secrets
+
+`github/repos` now publishes `DOCKERHUB_USERNAME` (`erikbogado` by default) and
+`DOCKERHUB_TOKEN` as Actions secrets on `aster` for its release workflow, which
+publishes the Docker Hub image and the OCI Helm chart on `v*` tags. The account
+is `https://app.docker.com/accounts/erikbogado`; use a Docker Hub personal
+access token with write access.
+
+Like the Kindle release secrets, the two `aster` entries are emitted only when
+the apply environment has both variables (`DOCKERHUB_USERNAME` defaults to
+`erikbogado`; set `DOCKERHUB_TOKEN` in `.env.sops`, or provide both to the
+apply environment). Apply the normal `github/repos` unit after adding the
+token. The `github_actions_secret` resources keep `ignore_changes = [value]`,
+so an imported value is never rewritten by a later plan; rotate explicitly
+with `-replace`.
