@@ -189,3 +189,21 @@ assert "local.dockerhub_ready ?" in text
 PY
   [ "$status" -eq 0 ]
 }
+
+@test "aster Docker Hub token is read from OpenBao by the iac environment" {
+  run python3 - "$REPO_ROOT" <<'PY'
+import pathlib, sys
+
+root = pathlib.Path(sys.argv[1])
+policy = (root / "components/openbao/modules/runtime-secret-foundation/main.tf").read_text()
+block = policy.split('resource "vault_policy" "iac_writer"', 1)[1].split("\n}", 1)[0]
+assert r'"path \"secret/data/iac/github\" { capabilities = [\"read\"] }"' in block
+assert r'"path \"secret/data/iac/dockerhub\" { capabilities = [\"read\"] }"' in block
+spec = (root / "secretspec.toml").read_text()
+assert 'DOCKERHUB_TOKEN = { description = "Docker Hub token maintained in OpenBao", ref = { item = "iac/dockerhub", field = "token" }, providers = ["bao_home"] }' in spec
+devenv = (root / "devenv.nix").read_text()
+assert "secretspec get DOCKERHUB_TOKEN" in devenv
+assert "export DOCKERHUB_TOKEN" in devenv
+PY
+  [ "$status" -eq 0 ]
+}

@@ -59,6 +59,7 @@ resource "vault_policy" "iac_writer" {
     "path \"secret/metadata/platform/authentik\" { capabilities = [\"read\"] }",
     "path \"secret/data/iac/github\" { capabilities = [\"read\"] }",
     "path \"secret/data/iac/cloudflare\" { capabilities = [\"read\"] }",
+    "path \"secret/data/iac/dockerhub\" { capabilities = [\"read\"] }",
   ])
 }
 

@@ -171,8 +171,10 @@ access token with write access.
 
 Like the Kindle release secrets, the two `aster` entries are emitted only when
 the apply environment has both variables (`DOCKERHUB_USERNAME` defaults to
-`erikbogado`; set `DOCKERHUB_TOKEN` in `.env.sops`, or provide both to the
-apply environment). Apply the normal `github/repos` unit after adding the
-token. The `github_actions_secret` resources keep `ignore_changes = [value]`,
-so an imported value is never rewritten by a later plan; rotate explicitly
-with `-replace`.
+`erikbogado`). `DOCKERHUB_TOKEN` lives in OpenBao `secret/iac/dockerhub` field
+`token`, never `.env.sops`: the `homelab-iac-ha-harness` policy grants read,
+SecretSpec resolves it in the devenv shell, and the discovery merged-main
+apply resolves it in its provider environment. Apply the normal `github/repos`
+unit after the token is present. The `github_actions_secret` resources keep
+`ignore_changes = [value]`, so an imported value is never rewritten by a later
+plan; rotate explicitly with `-replace`.
