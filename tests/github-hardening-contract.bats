@@ -165,14 +165,14 @@ PY
   [ "$status" -eq 0 ]
 }
 
-@test "aster Docker Hub release secrets are declared with the account guard" {
+@test "aster Docker Hub release secrets are declared with required inputs" {
   run python3 - "$REPO_ROOT/github/repos/terragrunt.hcl" <<'PY'
 import pathlib, re, sys
 
 text = pathlib.Path(sys.argv[1]).read_text()
-assert 'dockerhub_username = get_env("DOCKERHUB_USERNAME", "erikbogado")' in text
-assert 'dockerhub_token    = get_env("DOCKERHUB_TOKEN", "")' in text
-assert re.search(r"dockerhub_ready\s*=\s*alltrue", text)
+assert 'dockerhub_username = regex(".+", get_env("DOCKERHUB_USERNAME", "erikbogado"))' in text
+assert 'dockerhub_token    = regex(".+", get_env("DOCKERHUB_TOKEN"))' in text
+assert "local.dockerhub_ready" not in text
 for secret, key in (
     ("DOCKERHUB_USERNAME", "aster-dockerhub-username"),
     ("DOCKERHUB_TOKEN", "aster-dockerhub-token"),
@@ -185,9 +185,23 @@ for secret, key in (
     assert block, f"{key} secret missing"
     assert re.search(r'repository\s*=\s*"aster"', block.group()), key
     assert re.search(rf'secret_name\s*=\s*"{secret}"', block.group()), key
-assert "local.dockerhub_ready ?" in text
+    assert "local.dockerhub_" in block.group(), key
 PY
   [ "$status" -eq 0 ]
+}
+
+@test "github/repos rejects missing or empty Docker Hub token before planning" {
+  for mode in missing empty; do
+    if [ "$mode" = missing ]; then
+      run env -u DOCKERHUB_TOKEN UNIFI_STATE_PASSPHRASE=dummy GITHUB_TOKEN=dummy \
+        terragrunt render --json --non-interactive --no-color --working-dir "$REPO_ROOT/github/repos"
+    else
+      run env DOCKERHUB_TOKEN= UNIFI_STATE_PASSPHRASE=dummy GITHUB_TOKEN=dummy \
+        terragrunt render --json --non-interactive --no-color --working-dir "$REPO_ROOT/github/repos"
+    fi
+    [ "$status" -ne 0 ]
+    [[ "$output" == *DOCKERHUB_TOKEN* || "$output" == *pattern* ]]
+  done
 }
 
 @test "aster Docker Hub token is read from OpenBao by the iac environment" {

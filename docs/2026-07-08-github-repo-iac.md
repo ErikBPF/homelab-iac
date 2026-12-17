@@ -169,12 +169,13 @@ publishes the Docker Hub image and the OCI Helm chart on `v*` tags. The account
 is `https://app.docker.com/accounts/erikbogado`; use a Docker Hub personal
 access token with write access.
 
-Like the Kindle release secrets, the two `aster` entries are emitted only when
-the apply environment has both variables (`DOCKERHUB_USERNAME` defaults to
-`erikbogado`). `DOCKERHUB_TOKEN` lives in OpenBao `secret/iac/dockerhub` field
-`token`, never `.env.sops`: the `homelab-iac-ha-harness` policy grants read,
-SecretSpec resolves it in the devenv shell, and the discovery merged-main
-apply resolves it in its provider environment. Apply the normal `github/repos`
-unit after the token is present. The `github_actions_secret` resources keep
-`ignore_changes = [value]`, so an imported value is never rewritten by a later
-plan; rotate explicitly with `-replace`.
+`DOCKERHUB_TOKEN` lives in OpenBao `secret/iac/dockerhub` field `token`, never
+`.env.sops`: the `homelab-iac-ha-harness` policy grants read, SecretSpec
+resolves it in the devenv shell, and the discovery merged-main apply resolves
+it in its provider environment. `DOCKERHUB_USERNAME` defaults to `erikbogado`.
+Both are required when `github/repos` evaluates; a missing or empty token
+fails the Terragrunt unit before planning so already-managed `aster` secrets
+cannot be planned away. Apply the normal `github/repos` unit. The
+`github_actions_secret` resources keep `ignore_changes = [value]`, so an
+imported value is never rewritten by a later plan; rotate explicitly with
+`-replace`.

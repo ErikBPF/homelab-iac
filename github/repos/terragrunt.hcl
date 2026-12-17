@@ -15,12 +15,11 @@ locals {
     local.kindle_release_installation_id != "",
     local.kindle_release_private_key_b64 != "",
   ])
-  dockerhub_username = get_env("DOCKERHUB_USERNAME", "erikbogado")
-  dockerhub_token    = get_env("DOCKERHUB_TOKEN", "")
-  dockerhub_ready = alltrue([
-    local.dockerhub_username != "",
-    local.dockerhub_token != "",
-  ])
+  # Both Docker Hub inputs are required to evaluate this unit. A failed
+  # OpenBao lookup must stop Terragrunt before planning; omitting the entries
+  # instead would plan away already-managed aster Actions secrets.
+  dockerhub_username = regex(".+", get_env("DOCKERHUB_USERNAME", "erikbogado"))
+  dockerhub_token    = regex(".+", get_env("DOCKERHUB_TOKEN"))
 }
 
 # Every active repository owned by ErikBPF. Actions token overrides preserve
@@ -239,7 +238,7 @@ inputs = {
         value       = base64decode(local.kindle_release_private_key_b64)
       }
     } : {},
-    local.dockerhub_ready ? {
+    {
       aster-dockerhub-username = {
         repository  = "aster"
         secret_name = "DOCKERHUB_USERNAME"
@@ -250,6 +249,6 @@ inputs = {
         secret_name = "DOCKERHUB_TOKEN"
         value       = local.dockerhub_token
       }
-    } : {},
+    },
   )
 }

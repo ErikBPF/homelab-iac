@@ -65,7 +65,7 @@
       if DOCKERHUB_TOKEN="$(secretspec get DOCKERHUB_TOKEN --file secretspec.toml --profile iac --reason "iac devshell")"; then
         export DOCKERHUB_TOKEN
       else
-        echo "homelab-iac: DOCKERHUB_TOKEN unavailable from OpenBao; github/repos skips the aster release secrets" >&2
+        echo "homelab-iac: DOCKERHUB_TOKEN unavailable from OpenBao; github/repos rejects the missing input before planning" >&2
       fi
     fi
     echo "homelab-iac devenv"
