@@ -15,6 +15,11 @@ locals {
     local.kindle_release_installation_id != "",
     local.kindle_release_private_key_b64 != "",
   ])
+  # Both Docker Hub inputs are required to evaluate this unit. A failed
+  # OpenBao lookup must stop Terragrunt before planning; omitting the entries
+  # instead would plan away already-managed aster Actions secrets.
+  dockerhub_username = regex(".+", get_env("DOCKERHUB_USERNAME", "erikbogado"))
+  dockerhub_token    = regex(".+", get_env("DOCKERHUB_TOKEN"))
 }
 
 # Every active repository owned by ErikBPF. Actions token overrides preserve
@@ -220,16 +225,30 @@ inputs = {
   # token, and keeping that credential in the apply path is what expired and
   # 401-ed every merged-main run.
 
-  actions_secrets = local.kindle_release_ready ? {
-    kindle-release-app-id = {
-      repository  = "kindle-dash"
-      secret_name = "KINDLE_RELEASE_APP_ID"
-      value       = local.kindle_release_app_id
-    }
-    kindle-release-private-key = {
-      repository  = "kindle-dash"
-      secret_name = "KINDLE_RELEASE_PRIVATE_KEY"
-      value       = base64decode(local.kindle_release_private_key_b64)
-    }
-  } : {}
+  actions_secrets = merge(
+    local.kindle_release_ready ? {
+      kindle-release-app-id = {
+        repository  = "kindle-dash"
+        secret_name = "KINDLE_RELEASE_APP_ID"
+        value       = local.kindle_release_app_id
+      }
+      kindle-release-private-key = {
+        repository  = "kindle-dash"
+        secret_name = "KINDLE_RELEASE_PRIVATE_KEY"
+        value       = base64decode(local.kindle_release_private_key_b64)
+      }
+    } : {},
+    {
+      aster-dockerhub-username = {
+        repository  = "aster"
+        secret_name = "DOCKERHUB_USERNAME"
+        value       = local.dockerhub_username
+      }
+      aster-dockerhub-token = {
+        repository  = "aster"
+        secret_name = "DOCKERHUB_TOKEN"
+        value       = local.dockerhub_token
+      }
+    },
+  )
 }

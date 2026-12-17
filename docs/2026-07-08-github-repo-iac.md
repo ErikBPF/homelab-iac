@@ -160,3 +160,22 @@ Actions-permission, workflow-permission and branch-protection instances of all
 three keys, 11 addresses in total. `state rm` is a one-time operator action; the
 catalogue change itself is code-only. A state backup from before the removal
 remains at `/var/lib/homelab-iac-drift/github-repos-state-backup.json`.
+
+### Amendment (2026-12-16): `aster` Docker Hub release secrets
+
+`github/repos` now publishes `DOCKERHUB_USERNAME` (`erikbogado` by default) and
+`DOCKERHUB_TOKEN` as Actions secrets on `aster` for its release workflow, which
+publishes the Docker Hub image and the OCI Helm chart on `v*` tags. The account
+is `https://app.docker.com/accounts/erikbogado`; use a Docker Hub personal
+access token with write access.
+
+`DOCKERHUB_TOKEN` lives in OpenBao `secret/iac/dockerhub` field `token`, never
+`.env.sops`: the `homelab-iac-ha-harness` policy grants read, SecretSpec
+resolves it in the devenv shell, and the discovery merged-main apply resolves
+it in its provider environment. `DOCKERHUB_USERNAME` defaults to `erikbogado`.
+Both are required when `github/repos` evaluates; a missing or empty token
+fails the Terragrunt unit before planning so already-managed `aster` secrets
+cannot be planned away. Apply the normal `github/repos` unit. The
+`github_actions_secret` resources keep `ignore_changes = [value]`, so an
+imported value is never rewritten by a later plan; rotate explicitly with
+`-replace`.

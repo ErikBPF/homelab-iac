@@ -164,3 +164,60 @@ assert re.search(r"can_admins_bypass\s*=\s*false", resource.group())
 PY
   [ "$status" -eq 0 ]
 }
+
+@test "aster Docker Hub release secrets are declared with required inputs" {
+  run python3 - "$REPO_ROOT/github/repos/terragrunt.hcl" <<'PY'
+import pathlib, re, sys
+
+text = pathlib.Path(sys.argv[1]).read_text()
+assert 'dockerhub_username = regex(".+", get_env("DOCKERHUB_USERNAME", "erikbogado"))' in text
+assert 'dockerhub_token    = regex(".+", get_env("DOCKERHUB_TOKEN"))' in text
+assert "local.dockerhub_ready" not in text
+for secret, key in (
+    ("DOCKERHUB_USERNAME", "aster-dockerhub-username"),
+    ("DOCKERHUB_TOKEN", "aster-dockerhub-token"),
+):
+    block = re.search(
+        rf"{re.escape(key)}\s*=\s*\{{(?:(?!^      \}}).)*^      \}}",
+        text,
+        re.M | re.S,
+    )
+    assert block, f"{key} secret missing"
+    assert re.search(r'repository\s*=\s*"aster"', block.group()), key
+    assert re.search(rf'secret_name\s*=\s*"{secret}"', block.group()), key
+    assert "local.dockerhub_" in block.group(), key
+PY
+  [ "$status" -eq 0 ]
+}
+
+@test "github/repos rejects missing or empty Docker Hub token before planning" {
+  for mode in missing empty; do
+    if [ "$mode" = missing ]; then
+      run env -u DOCKERHUB_TOKEN UNIFI_STATE_PASSPHRASE=dummy GITHUB_TOKEN=dummy \
+        terragrunt render --json --non-interactive --no-color --working-dir "$REPO_ROOT/github/repos"
+    else
+      run env DOCKERHUB_TOKEN= UNIFI_STATE_PASSPHRASE=dummy GITHUB_TOKEN=dummy \
+        terragrunt render --json --non-interactive --no-color --working-dir "$REPO_ROOT/github/repos"
+    fi
+    [ "$status" -ne 0 ]
+    [[ "$output" == *DOCKERHUB_TOKEN* || "$output" == *pattern* ]]
+  done
+}
+
+@test "aster Docker Hub token is read from OpenBao by the iac environment" {
+  run python3 - "$REPO_ROOT" <<'PY'
+import pathlib, sys
+
+root = pathlib.Path(sys.argv[1])
+policy = (root / "components/openbao/modules/runtime-secret-foundation/main.tf").read_text()
+block = policy.split('resource "vault_policy" "iac_writer"', 1)[1].split("\n}", 1)[0]
+assert r'"path \"secret/data/iac/github\" { capabilities = [\"read\"] }"' in block
+assert r'"path \"secret/data/iac/dockerhub\" { capabilities = [\"read\"] }"' in block
+spec = (root / "secretspec.toml").read_text()
+assert 'DOCKERHUB_TOKEN = { description = "Docker Hub token maintained in OpenBao", ref = { item = "iac/dockerhub", field = "token" }, providers = ["bao_home"] }' in spec
+devenv = (root / "devenv.nix").read_text()
+assert "secretspec get DOCKERHUB_TOKEN" in devenv
+assert "export DOCKERHUB_TOKEN" in devenv
+PY
+  [ "$status" -eq 0 ]
+}
