@@ -102,7 +102,7 @@
   policy=components/openbao/modules/runtime-secret-foundation/main.tf
 
   grep -Eq 'key_alias[[:space:]]*=[[:space:]]*"svc-homelab-iac-voice-dictation-model-inference"$' "$key_unit"
-  grep -Eq 'models[[:space:]]*=[[:space:]]*\["whisper-pt-br", "qwen3.8-flash-next"\]$' "$key_unit"
+  grep -Eq 'models[[:space:]]*=[[:space:]]*\["whisper-pt-br", "qwen4-basalt"\]$' "$key_unit"
   grep -Eq 'max_budget[[:space:]]*=[[:space:]]*25$' "$key_unit"
   grep -Eq 'budget_duration[[:space:]]*=[[:space:]]*"30d"$' "$key_unit"
   grep -Eq 'max_parallel_requests[[:space:]]*=[[:space:]]*2$' "$key_unit"
