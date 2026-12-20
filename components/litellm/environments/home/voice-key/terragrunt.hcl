@@ -14,7 +14,7 @@ terraform {
 
 inputs = {
   key_alias             = "svc-homelab-iac-voice-dictation-model-inference"
-  models                = ["whisper-pt-br", "qwen3.8-flash-next"]
+  models                = ["whisper-pt-br", "qwen4-basalt"]
   max_budget            = 25
   budget_duration       = "30d"
   max_parallel_requests = 2

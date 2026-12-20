@@ -1,4 +1,27 @@
-# Voice model routing — key and handoff applied, aliases pending apply
+# Endeavour contextual dictation on Apollo
+
+**Stage / revision** RED and GREEN / 5 · 2026-12-20 · Local candidate, deployment pending
+
+> check our local voice transcript on endeavour and lets migrate flow to use qwen4 on apollo. Also porpose improvements on flow
+
+Endeavour's live voice key listed `whisper-pt-br` and `qwen3.8-flash-next`.
+The scoped allowlist now replaces only the latter with `qwen4-basalt`.
+The existing production route targets Apollo on port 18643 and accepts text.
+The key identity, budget, logging metadata and OpenBao handoff stay unchanged.
+
+The voice assertion in `tests/litellm-key-contract.bats` failed on the old
+allowlist at `9819336`. All 11 tests in that suite and
+`tests/litellm-paused-ha-contract.bats` passed after the edit. These checks
+do not establish live permissions or gateway logging behavior.
+
+Review the interactive voice-key plan for an in-place allowlist change before
+applying it. Verify both aliases and a synthetic rewrite through LiteLLM
+before switching the desktop-nixos client. Restore the old alias and client
+generation together for rollback.
+
+## Historical record
+
+### Voice model routing — key and handoff applied, aliases pending apply
 
 **Stage / revision:** RV / 4
 **Status:** Scoped key, OpenBao policy and KV applied. The ASR alias is declared in the manifest but absent from the running gateway, so the client falls back locally; rewrite traffic uses the priced production route; primary ASR qualified, rewrite degraded.
