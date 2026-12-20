@@ -357,6 +357,56 @@
       "privacy_tier": "confidential",
       "lifecycle": "production"
     },
+    "qwen4-basalt": {
+      "custom_llm_provider": "openai",
+      "base_model": "qwen4",
+      "model_api_key": "sk-no-key-required",
+      "model_api_base": "http://100.77.14.27:18643/v1",
+      "mode": "chat",
+      "input_cost_per_million_tokens": 0,
+      "output_cost_per_million_tokens": 0,
+      "additional_litellm_params": {
+        "timeout": "600"
+      },
+      "max_tokens": 8192,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "privacy_tier": "confidential",
+      "lifecycle": "production",
+      "probe_skip": true,
+      "context_limit": 8192,
+      "output_limit": 8192,
+      "supports_tools": true
+    },
+    "qwen4-basalt-pqnld": {
+      "custom_llm_provider": "openai",
+      "base_model": "qwen4",
+      "model_api_key": "sk-no-key-required",
+      "model_api_base": "http://100.77.14.27:18643/pqnld/v1",
+      "mode": "chat",
+      "input_cost_per_million_tokens": 0,
+      "output_cost_per_million_tokens": 0,
+      "additional_litellm_params": {
+        "timeout": "600"
+      },
+      "max_tokens": 8192,
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "privacy_tier": "confidential",
+      "lifecycle": "production",
+      "probe_skip": true,
+      "context_limit": 8192,
+      "output_limit": 8192,
+      "supports_tools": false
+    },
     "tts-pt-br": {
       "custom_llm_provider": "openai",
       "base_model": "tts-pt-br",
