@@ -135,7 +135,7 @@ locals {
     homelab       = "lab/*"
     home-services = "home-services/*"
   }
-  harbor_reader_consumers = toset(["discovery", "endeavour", "kepler"])
+  harbor_reader_consumers = toset(["challenger", "discovery", "endeavour", "kepler"])
   erik_user_hosts         = toset(["endeavour", "kepler"])
 }
 

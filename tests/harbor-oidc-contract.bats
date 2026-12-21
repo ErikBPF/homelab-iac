@@ -376,7 +376,8 @@ SH
 @test "only proven Harbor consumers receive exact-read OpenBao identities" {
   module=components/openbao/modules/runtime-secret-foundation/main.tf
 
-  grep -Fq 'harbor_reader_consumers = toset(["discovery", "endeavour", "kepler"])' "$module"
+  jq -e '.hosts | has("challenger")' fleet.json >/dev/null
+  grep -Fq 'harbor_reader_consumers = toset(["challenger", "discovery", "endeavour", "kepler"])' "$module"
   grep -Fq 'resource "vault_policy" "harbor_fleet_reader"' "$module"
   grep -Fq 'path "secret/data/fleet/harbor/readers/${each.key}"' "$module"
   grep -Fq 'resource "vault_approle_auth_backend_role" "harbor_fleet_reader"' "$module"
