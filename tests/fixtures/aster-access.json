@@ -1,0 +1,17 @@
+{
+  "revision": "r7",
+  "groups": {
+    "00000000-0000-4000-8000-000000000001": {
+      "profile": "user",
+      "catalogs": ["sales", "research"],
+      "compute": [{"catalog":"sales","engine":"east"},{"catalog":"research","engine":"west"}],
+      "ai": [{"model":"summary","action":"chat"},{"model":"summary","action":"generate_sql"}]
+    },
+    "00000000-0000-4000-8000-000000000002": {
+      "profile": "admin", "catalogs": [], "compute": [], "ai": []
+    }
+  },
+  "models": {
+    "summary": {"model":"summary-v1","base_url":"https://ai.example.invalid/v1","token_env":"ASTER_AI_TOKEN_SUMMARY"}
+  }
+}
