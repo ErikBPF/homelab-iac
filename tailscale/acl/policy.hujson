@@ -131,6 +131,12 @@
 		//    cache too; actual use is opt-in per host (sccacheClient.enable).
 		{"action": "accept", "src": ["*"], "dst": ["orion:4321"]},
 
+		// 13. Distributed sccache. Kepler submits jobs and sends inputs directly
+		//     to workers. Apollo registers with Orion, which assigns jobs back.
+		{"action": "accept", "proto": "tcp", "src": ["kepler", "apollo"], "dst": ["orion:10600"]},
+		{"action": "accept", "proto": "tcp", "src": ["kepler"], "dst": ["orion:10501"]},
+		{"action": "accept", "proto": "tcp", "src": ["kepler", "orion"], "dst": ["apollo:10501"]},
+
 		// 14. vanguard's Postgres DR replica (R3b) streams from discovery's
 		//     shared cluster over the tailnet. discovery publishes :5432 on its
 		//     tailnet IP (servarr infra stack), gated to vanguard alone here.
@@ -203,6 +209,10 @@
 		{"src": "apollo", "accept": ["orion:5000"]},     // work lab pulls orion nix cache
 		{"src": "s25-ultra-de-erik", "deny": ["orion:5000"]},  // no general cache access
 		{"src": "kepler", "accept": ["orion:4321"]},     // servers may share the sccache cache too
+		{"src": "kepler", "accept": ["orion:10600", "orion:10501", "apollo:10501"], "deny": ["apollo:10600"]},
+		{"src": "apollo", "accept": ["orion:10600"], "deny": ["orion:10501"]},
+		{"src": "orion", "accept": ["apollo:10501"], "deny": ["apollo:10600"]},
+		{"src": "endeavour", "deny": ["orion:10600", "orion:10501", "apollo:10501"]},
 		{"src": "orion", "accept": ["vanguard:53"]},     // fleet reaches vanguard's secondary resolver
 		{"src": "vanguard", "accept": ["discovery:5432"]}, // DR replica streams from discovery Postgres
 		{"src": "orion", "deny": ["discovery:5432"]},      // only vanguard reaches the DB, not other peers
