@@ -20,7 +20,7 @@ expected = {
     "ndc", "opencode-flake", "opencode-tui", "renovate-config", "romozinha",
     "servarr", "spicyphus", "terraform-provider-adguardhome",
     "terraform-provider-litellm", "terraform-provider-polaris", "vault",
-    "zmk-config-chary",
+    "yunikorn-caravan", "zmk-config-chary",
 }
 declared = set(re.findall(r'^\s{4}([a-zA-Z0-9_-]+)\s+=\s+\{', repos, re.M))
 assert declared == expected, (sorted(expected - declared), sorted(declared - expected))
@@ -31,7 +31,7 @@ private = {name for name in expected if re.search(
 for name in expected:
     block = re.search(rf"^    {re.escape(name)} = \{{(?:(?!^    \}}).)*^    \}}", repos, re.M | re.S).group()
     assert f"protect_main = {'false' if name in private else 'true'}" in re.sub(r"\s+", " ", block), name
-assert len(private) == 15
+assert len(private) == 16
 PY
   [ "$status" -eq 0 ]
 }
