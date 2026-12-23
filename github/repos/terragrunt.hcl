@@ -46,10 +46,16 @@ inputs = {
       visibility   = "private"
       protect_main = false # GitHub Free does not support private branch protection.
     }
+    # `fmt + clippy + test` is required so the protection block is emitted with
+    # strict = true: a pull request then merges only against current main. Without
+    # a required check the block is absent, and GitHub may build the PR merge ref
+    # against a stale base -- which let aster's bdd backlog ratchet pass in the PR
+    # and fail on main.
     aster = {
       visibility                   = "public" # Apache-2.0, published.
       allow_auto_merge             = false
       protect_main                 = true
+      required_checks              = ["fmt + clippy + test"]
       default_workflow_permissions = "read"
       can_approve_pull_requests    = false
     }
