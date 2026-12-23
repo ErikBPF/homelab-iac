@@ -207,6 +207,14 @@ inputs = {
       visibility   = "private"
       protect_main = false
     }
+    yunikorn-caravan = {
+      visibility                   = "private" # Apache-2.0; publish when the source is ready.
+      allow_auto_merge             = false
+      protect_main                 = false # GitHub Free does not support private branch protection.
+      default_workflow_permissions = "read"
+      can_approve_pull_requests    = false
+      vulnerability_alerts         = true
+    }
     zmk-config-chary = {
       branch_pattern               = "master"
       protect_main                 = true
