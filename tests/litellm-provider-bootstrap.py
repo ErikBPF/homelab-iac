@@ -1,3 +1,6 @@
+import contextlib
+import io
+import os
 import importlib.util
 from pathlib import Path
 from unittest.mock import patch
@@ -112,3 +115,55 @@ with tempfile.TemporaryDirectory() as directory:
         assert run.call_count == 1
         assert target.read_bytes() == b"replacement"
 print("PASS: rotation preserves other values and refuses a stale stored key")
+
+# No real credentials are read. Verify handoff separately from issuer success.
+
+with tempfile.TemporaryDirectory() as directory:
+    target = Path(directory) / ".env.sops"
+    target.write_bytes(b"encrypted")
+    for mirror, loaded, identity, ok in [
+        ("stale", "candidate", module.IDENTITY, False),
+        ("candidate", "stale", module.IDENTITY, False),
+        ("candidate", "candidate", "different", False),
+        ("candidate", "candidate", module.IDENTITY, True),
+    ]:
+        with patch.dict(os.environ, {"LITELLM_API_KEY": loaded, "LITELLM_API_BASE": module.BASE}), \
+             patch.object(module, "read_credentials", return_value="candidate"), \
+             patch.object(module, "api", return_value={"info": {"user_id": identity}}) as provider, \
+             patch.object(module.sys, "argv", ["helper", "--verify-handoff", "--sops-file", str(target)]), \
+             patch.object(module.sys, "stdin", io.StringIO(mirror + "\n")), \
+             contextlib.redirect_stdout(io.StringIO()) as output, contextlib.redirect_stderr(io.StringIO()) as errors:
+            try:
+                module.main()
+            except (SystemExit, RuntimeError):
+                assert not ok, "matching handoff must verify"
+            else:
+                assert ok
+            assert "candidate" not in output.getvalue() + errors.getvalue()
+            if mirror != loaded:
+                provider.assert_not_called()
+            else:
+                provider.assert_called_once_with("/key/info", "candidate")
+            assert target.read_bytes() == b"encrypted"
+print("PASS: mirror, reloaded environment and provider identity agree before acceptance")
+
+# Exercise the real dotenv parser before any network call.
+valid = f"LITELLM_API_BASE={module.BASE}\nLITELLM_API_KEY=fixture\n"
+for extra, loaded_base in [
+    ("LITELLM_API_KEY=fixture\n", module.BASE),
+    (f"LITELLM_API_BASE={module.BASE}\n", module.BASE),
+    ("", "https://wrong.invalid"),
+]:
+    with patch.dict(os.environ, {"LITELLM_API_KEY": "fixture", "LITELLM_API_BASE": loaded_base}), \
+         patch.object(module.subprocess, "check_output", return_value=(valid + extra).encode()), \
+         patch.object(module, "api") as provider, \
+         patch.object(module.sys, "argv", ["helper", "--verify-handoff"]), \
+         patch.object(module.sys, "stdin", io.StringIO("fixture\n")):
+        try:
+            module.main()
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("Ambiguous or misdirected handoff accepted")
+        provider.assert_not_called()
+print("PASS: duplicate fields and stale base refused offline")

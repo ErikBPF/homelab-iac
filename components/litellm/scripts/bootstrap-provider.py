@@ -118,7 +118,10 @@ def read_credentials(target):
         ["sops", "-d", "--input-type", "dotenv", "--output-type", "dotenv", str(target)],
         stderr=subprocess.DEVNULL,
     ).decode()
-    values = dict(line.split("=", 1) for line in plain.splitlines() if line.startswith(("LITELLM_API_KEY=", "LITELLM_API_BASE=")))
+    fields = [line.split("=", 1) for line in plain.splitlines() if line.startswith(("LITELLM_API_KEY=", "LITELLM_API_BASE="))]
+    if len(fields) != 2:
+        raise RuntimeError("Ambiguous provider configuration")
+    values = dict(fields)
     if values.get("LITELLM_API_BASE") != BASE or not values.get("LITELLM_API_KEY"):
         raise RuntimeError("Stored provider configuration is incomplete")
     return values["LITELLM_API_KEY"]
@@ -160,9 +163,26 @@ def rotate(operator, target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
-    parser.add_argument("--rotate", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rotate", action="store_true")
+    mode.add_argument("--verify-handoff", action="store_true",
+                      help="Compare reloaded environment and encrypted store with mirror scalar on stdin")
     parser.add_argument("--sops-file", type=Path, default=Path(".env.sops"))
     args = parser.parse_args()
+    if args.verify_handoff:
+        if args.apply or sys.stdin.isatty():
+            parser.error("Verification requires a pipe and excludes --apply")
+        mirror = sys.stdin.read(4097).removesuffix("\n")
+        stored = read_credentials(args.sops_file)
+        if (not re.fullmatch(r"[A-Za-z0-9_.-]{1,4095}", mirror)
+                or mirror != stored or os.environ.get("LITELLM_API_KEY") != stored
+                or os.environ.get("LITELLM_API_BASE") != BASE):
+            raise RuntimeError("Provider handoff mismatch")
+        info = api("/key/info", stored)
+        if not isinstance(info, dict) or not isinstance(info.get("info"), dict) or info["info"].get("user_id") != IDENTITY:
+            raise RuntimeError("Unexpected provider identity")
+        print("Verified provider handoff and authenticated identity")
+        return
     if not args.apply:
         operation = {"rotate": {"user_id": IDENTITY, "duration": "30d", "order": ["create", "authenticate", "persist", "revoke previous"]}} if args.rotate else {"create": REQUEST}
         print(json.dumps({"endpoint": BASE, **operation, "store": str(args.sops_file)}, indent=2))
