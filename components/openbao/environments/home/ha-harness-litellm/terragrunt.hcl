@@ -18,5 +18,5 @@ inputs = {
   mount         = "secret"
   name          = "home/ha-harness-litellm"
   data          = { LITELLM_API_KEY = dependency.ha_harness_key.outputs.key }
-  write_version = 3
+  write_version = 4
 }
