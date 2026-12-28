@@ -319,11 +319,11 @@ check_s05() {
 
   jq -e '
     type == "array" and
-    length == 19 and
-    (unique | length) == 19 and
+    length == 17 and
+    (unique | length) == 17 and
     . == (sort)
   ' "$aliases" >/dev/null \
-    || fail "S05 RED: Discovery alias fixture must contain exactly 19 unique sorted aliases"
+    || fail "S05 RED: Discovery alias fixture must contain exactly 17 unique sorted aliases"
 
   jq -e '
     . as $aliases |
@@ -342,11 +342,10 @@ check_s05() {
     (.models | type == "object") and
     ((.models | keys) == $aliases[0]) and
     ([.models[].mode] | unique) == ["audio_speech", "audio_transcription", "chat", "embedding", "rerank", "responses"] and
-    ([.models[] | select(.model_api_base | test("kepler|100\\.90\\.113\\.117"; "i"))] | map(.mode) | sort | unique) == ["audio_transcription", "chat", "embedding", "rerank"]
-    and .models["bge-m3"].model_api_base == "http://100.90.113.117:8085/v1"
-    and .models["bge-reranker-v2-m3"].model_api_base == "http://100.90.113.117:8087"
-    and .models["qwen-pqnld"].mode == "chat"
-    and .models["qwen-pqnld"].model_api_base == "http://100.72.85.73:11560/v1" and
+    (all(.models[]; (.model_api_base | test("kepler|100\\.90\\.113\\.117"; "i") | not)))
+    and .models["bge-m3"].model_api_base == "http://100.72.85.73:8085/v1"
+    and .models["bge-reranker-v2-m3"].model_api_base == "http://100.72.85.73:8087"
+    and .models["ha-pqnld"].model_api_base == "http://100.72.85.73:11560/v1" and
     ([.models[] | select((.context_limit // null) == null)] | length) > 0 and
     ([.models[] | select((.output_limit // null) == null)] | length) > 0 and
     (all(.models[];
@@ -436,7 +435,7 @@ check_s05() {
   ' "$production_render" >/dev/null \
     || fail "S05 RED: cache-read prices must match the reviewed routes"
 
-  printf '%s\n' "S05 PASS: exact Discovery production manifest, Kepler ASR/chat/embedding/rerank placement, allowlists, and cutoff guard proven offline"
+  printf '%s\n' "S05 PASS: exact Discovery production manifest, Orion ASR/chat/embedding/rerank placement, allowlists, and cutoff guard proven offline"
 }
 
 case "$1" in
