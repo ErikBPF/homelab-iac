@@ -67,3 +67,24 @@ python3 tests/litellm-provider-bootstrap.py
 
 See [provider strategy](2026-07-12-litellm-provider-strategy.md) and the
 [human review gate](2026-07-12-infrastructure-ssot-implementation-plan.md).
+
+### Verify handoff after rotation
+
+After separately authorized mirror reconciliation, reload the operator
+environment from the reviewed encrypted dotenv. From a trusted shell with
+tracing disabled, pipe the exact current mirror key scalar from the approved
+reader into `python3 components/litellm/scripts/bootstrap-provider.py --verify-handoff`.
+No credential arguments, shell variables in command history or JSON envelopes.
+Use a direct pipe from the reader with pipefail enabled. Never use the
+operator bootstrap token here. The verifier relies on the operator to supply
+the actual mirror output and cannot establish that input's provenance.
+
+The verifier checks the encrypted source, loaded base URL and key before
+querying the fixed provider for the key's user ID. It performs no mutation.
+On failure after rotation, keep the saved replacement, reconcile the mirror,
+reload and verify again. Never retry issuance to repair a stale environment.
+The mirror AppRole has its own independent expiry. This check does not
+refresh that role or prove Terraform permissions.
+
+Run `python3 -B tests/litellm-provider-bootstrap.py` for the two
+[handoff scenarios](../components/litellm/scripts/provider-handoff.feature).
