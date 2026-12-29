@@ -72,3 +72,16 @@ migrate('a' * 64, target)
 migrate('a' * 64, target)
 assert writes == [{'key': 'a' * 64, 'models': target}]
 print('PASS: Terraform migration permits only the reviewed model delta')
+
+assert 'before_hook "require_import"' in (unit / 'terragrunt.hcl').read_text()
+validate = runpy.run_path(str(unit / 'require_import.py'))['validate']
+for actions in (None, ['create'], ['delete', 'create'], ['update'], ['no-op']):
+    changes = [] if actions is None else [
+        dict(address='litellm_key.opencode', change=dict(actions=actions))]
+    try:
+        validate(dict(resource_changes=changes))
+    except SystemExit:
+        assert actions != ['no-op']
+    else:
+        assert actions == ['no-op']
+print('PASS: personal key apply requires an imported, unchanged key')
