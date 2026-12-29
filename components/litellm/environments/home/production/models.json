@@ -6,7 +6,7 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:8085/v1",
       "mode": "embedding",
-      "input_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.01,
       "output_cost_per_million_tokens": 0,
       "additional_litellm_params": {
         "timeout": "60"
@@ -28,7 +28,7 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:8087",
       "mode": "rerank",
-      "input_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.2,
       "output_cost_per_million_tokens": 0,
       "additional_litellm_params": {
         "timeout": "60"
@@ -207,8 +207,8 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:8088/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.2,
+      "output_cost_per_million_tokens": 0.2,
       "additional_litellm_params": {
         "timeout": "600"
       },
@@ -231,8 +231,8 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:11560/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.2,
+      "output_cost_per_million_tokens": 0.2,
       "additional_litellm_params": {
         "timeout": "600"
       },
@@ -276,6 +276,7 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:9001/v1",
       "mode": "audio_transcription",
+      "input_cost_per_second": 0.000017,
       "input_cost_per_million_tokens": 0,
       "output_cost_per_million_tokens": 0,
       "input_modalities": [
@@ -295,8 +296,8 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.77.14.27:18643/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.02,
+      "output_cost_per_million_tokens": 0.15,
       "additional_litellm_params": {
         "timeout": "600"
       },
@@ -320,8 +321,8 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.77.14.27:18643/pqnld/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.02,
+      "output_cost_per_million_tokens": 0.15,
       "additional_litellm_params": {
         "timeout": "600"
       },
@@ -347,7 +348,7 @@
       "mode": "audio_speech",
       "input_cost_per_million_tokens": 0,
       "output_cost_per_million_tokens": 0,
-      "input_cost_per_character": 0,
+      "input_cost_per_character": 0.000016,
       "input_modalities": [
         "text"
       ],
@@ -367,6 +368,7 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:9000/v1",
       "mode": "audio_transcription",
+      "input_cost_per_second": 0.000011111111111111112,
       "input_cost_per_million_tokens": 0,
       "output_cost_per_million_tokens": 0,
       "input_modalities": [
