@@ -2,20 +2,20 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.terraform.io/erikbpf/litellm" {
-  version     = "1.2.4"
-  constraints = "1.2.4"
+  version     = "1.2.7"
+  constraints = "1.2.7"
   hashes = [
-    "h1:ND8BWIBCBsL6DetdDa1rH4ORz6ZLZLE4ubbtAtneSo4=",
-    "zh:6452f75e317eaf2b19ce5477c63f683266364c6f2b29f5317089c95448c38ead",
-    "zh:6d7c818a2b882fd428ab8cde57329be70a4f8e0d2e3d07f1c440fb5938d0cfe8",
-    "zh:737f9ee9981c84fb8cf2286289eabc6cabb3eacb3188954e4a2d19e29cf8027f",
-    "zh:77a95ebe72200ea13b68310450b9d95062d4df625540f893a9976f8267d5d5a0",
-    "zh:989a0ce5e598dd769ebd80e1780655c2bfe15888bc10a44ba1583062b08b15eb",
-    "zh:a8f69195c1dd7b01af5e58d97af6726eac2ba4318a7cccc4781ad10a8db46a73",
-    "zh:c23d1d7e357c22c536d7d12ac86940bdb5541a682feb40e97839b0bf9749864c",
-    "zh:de0e7615cef9023e3a7f56dbec262cf5f75c4ae671010339ec85ac7e3120ce15",
-    "zh:e86039c2a42b0ec31c52614ae24c0af4e95aeadfba01900c3ca9a1bc5ec164d8",
-    "zh:ec954fae531a508197ed5fa7c4e35a0de50fd2c4599558b5bb9ded3d69840c92",
+    "h1:BqcyKVgB69g13NwOrstnpO3vsmRTdV4zp30iw33h//8=",
+    "zh:053724c6a030f990fce45a7996133ec2119df363ec50486d77e233b92b2ab8ac",
+    "zh:15ba09d4e0747101dd5a8b839b0d7ff382a8d3de36c4cc5ddd5d3df1e9efd701",
+    "zh:1b61d5d69cdd00f8bab6f80ed6d2cc40dd498886a0b22bef2b26f481cc42cb51",
+    "zh:1c98a44ebcb507ab3bdfeb019fceb60f6b2d61aef9392679971cbd2eb2416e3b",
+    "zh:4b95d61d737f125e1ef40a3a765863539090154a01afe2c9ef804db0c5b8cf56",
+    "zh:4e6b298f2faf9348d2fcf25abfebc62c76268eea2abb94c66fe243e2f6e2bc3d",
+    "zh:5b63a8472ca64382af28926935f76952c81873a81425b668979eb05817032ecc",
+    "zh:744ed13d1a542588620e0c32b0268b33fc5bd5951639dfc9210f0d576a5ddde0",
+    "zh:9ace7e460faeb6dcd26528cb80e0ab2bff460012c2dedc17a3f1b40c74fbfe1b",
+    "zh:b3245234c213c7241ad0eebf3486fe9fe7f838f65ae29701ba601b14b3f21477",
     "zh:f809ab383cca0a5f83072981c64208cbd7fa67e986a86ee02dd2c82333221e32",
   ]
 }
