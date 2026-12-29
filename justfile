@@ -10,6 +10,8 @@ test:
     GOCACHE="$(go env GOCACHE)" GOMODCACHE="$(go env GOMODCACHE)" bats tests/*.bats
     python3 tests/codex-subscription-routes.py
     python3 tests/glm-personal-route.py
+    python3 tests/litellm-market.py
+    python3 tests/litellm-pricing.py
     python3 tests/tailscale-discovery-routes-contract.py
     bash tests/adguard-config-model.sh
     bash tests/tailscale-identity.sh
