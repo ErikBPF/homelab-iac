@@ -348,6 +348,17 @@ resource "vault_approle_auth_backend_role" "github_token_reader" {
   token_type     = "default"
 }
 
+resource "vault_approle_auth_backend_role" "challenger_github_token_reader" {
+  backend        = vault_auth_backend.approle.path
+  role_name      = "svc-desktop-nixos-challenger-github-token-reader"
+  bind_secret_id = true
+  token_policies = [vault_policy.github_token_reader.name, vault_policy.endeavour_model_inference_reader.name]
+  token_ttl      = 300
+  token_max_ttl  = 300
+  secret_id_ttl  = 7776000
+  token_type     = "default"
+}
+
 resource "vault_approle_auth_backend_role" "eso" {
   backend        = vault_auth_backend.approle.path
   role_name      = "eso"

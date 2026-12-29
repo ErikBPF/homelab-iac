@@ -206,7 +206,7 @@ SH
   grep -Eq 'token_ttl[[:space:]]*=[[:space:]]*300' <<<"$reader_role"
   grep -Eq 'token_max_ttl[[:space:]]*=[[:space:]]*300' <<<"$reader_role"
   grep -Eq 'secret_id_ttl[[:space:]]*=[[:space:]]*7776000' <<<"$reader_role"
-  test "$(grep -Fc 'secret_id_ttl  = 7776000' "$module")" -eq 5
+  test "$(grep -Fc 'secret_id_ttl  = 7776000' "$module")" -eq 6
 }
 
 @test "GitHub token reader login carries read-only policies, one KV path each" {
@@ -479,5 +479,14 @@ SH
   grep -Eq 'secret_wo_version[[:space:]]*=[[:space:]]*var\.rotation_generation$' <<<"$cognee"
   grep -Eq 'data_json_wo_version[[:space:]]*=[[:space:]]*var\.rotation_generation$' <<<"$cognee_secret"
   grep -Fq 'token_policies = [vault_policy.harbor_fleet_readers_publisher.name]' <<<"$role"
-  test "$(grep -Fc 'secret_id_ttl  = 7776000' "$foundation")" -eq 5
+  test "$(grep -Fc 'secret_id_ttl  = 7776000' "$foundation")" -eq 6
+}
+
+@test "Challenger has its own GitHub reader with exactly the Endeavour grants and lifetimes" {
+  module=components/openbao/modules/runtime-secret-foundation/main.tf
+  expected=$(sed -n '/resource "vault_approle_auth_backend_role" "github_token_reader"/,/^}/p' "$module" |
+    sed 's/"github_token_reader"/"challenger_github_token_reader"/; s/desktop-nixos-endeavour/desktop-nixos-challenger/')
+  actual=$(sed -n '/resource "vault_approle_auth_backend_role" "challenger_github_token_reader"/,/^}/p' "$module")
+  test -n "$expected"
+  test "$actual" = "$expected"
 }
