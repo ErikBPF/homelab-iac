@@ -68,6 +68,23 @@ python3 tests/litellm-provider-bootstrap.py
 See [provider strategy](2026-07-12-litellm-provider-strategy.md) and the
 [human review gate](2026-07-12-infrastructure-ssot-implementation-plan.md).
 
+### Check the provider deadline
+
+On an authorized operator machine, run
+`python3 -B components/litellm/scripts/bootstrap-provider.py --check-expiry`.
+The command uses the encrypted dotenv and makes one authenticated GET to
+`/key/info`. It checks the stored provider identity and block status.
+It does not read the mirror, verify loaded environment variables, run
+inference or change credentials.
+
+The JSON result contains a UTC deadline and a status. `later` exits zero.
+`due` means seven days or less remain. `expired` includes the exact deadline.
+Both exit 1. If the provider rejects the key or cannot establish an
+unambiguous deadline, the check fails without an expiry report. Investigate
+before taking action. A rejected key alone cannot prove expiry.
+Keep the encrypted store and its decryption key off unattended workers.
+Rotation requires separate approval and revokes the previous key.
+
 ### Verify handoff after rotation
 
 After separately authorized mirror reconciliation, reload the operator
@@ -86,5 +103,5 @@ reload and verify again. Never retry issuance to repair a stale environment.
 The mirror AppRole has its own independent expiry. This check does not
 refresh that role or prove Terraform permissions.
 
-Run `python3 -B tests/litellm-provider-bootstrap.py` for the two
+Run `python3 -B tests/litellm-provider-bootstrap.py` for the
 [handoff scenarios](../components/litellm/scripts/provider-handoff.feature).
