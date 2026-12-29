@@ -27,14 +27,22 @@ provider lock before sending a privileged token to this checkout.
 Only `vault_policy.iac_writer` (OpenBao name `homelab-iac-ha-harness`)
 is in scope. Its entries use exact paths and one statement per line.
 Grant only the capabilities required by the consumer. For example,
-Romozina's proposed handoff uses the spelling `romozina-litellm`:
+Romozina's handoff uses the spelling `romozina-litellm`:
 
 ```hcl
 path "secret/data/home/romozina-litellm" { capabilities = ["create", "update", "read"] }
-path "secret/metadata/home/romozina-litellm" { capabilities = ["read"] }
+path "secret/metadata/home/romozina-litellm" { capabilities = ["read", "update"] }
 ```
 
-This example does not add the path. The reviewed checkout must contain the
+[Vault provider 5.10.1](https://github.com/hashicorp/terraform-provider-vault/blob/v5.10.1/vault/resource_kv_secret_v2.go#L229-L244)
+can write back custom metadata after it updates the secret data. The writer
+therefore needs metadata update access on the HA, Cognee and Romozina
+handoffs. This permits changing version retention settings on those paths.
+If the metadata write returns 403, check the published credential against
+the sensitive Terraform output without printing either value. A clean plan
+alone cannot establish that both writes succeeded.
+
+The reviewed checkout must contain the
 intended policy edit. Verify obsolete grants independently before removal.
 The existing `home-read` policy already covers Discovery's home reader.
 

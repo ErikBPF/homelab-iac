@@ -47,7 +47,6 @@
   grep -Fq 'name          = "lab/cognee-litellm"' "$vault_unit"
   grep -Fq 'LLM_API_KEY = dependency.cognee_key.outputs.key' "$vault_unit"
   grep -Fq 'path \"secret/data/lab/cognee-litellm\" { capabilities = [\"create\", \"update\", \"read\"] }' "$policy"
-  grep -Fq 'path \"secret/metadata/lab/cognee-litellm\" { capabilities = [\"read\"] }' "$policy"
 }
 
 @test "Retired harness keys stay absent while hosted DeepSeek remains" {
@@ -168,5 +167,26 @@ for unexpected in ([], models + ['qwen4-basalt']):
 assign('hermes', models)
 assign('hermes', models)
 assert writes == [{'key': key, 'team_id': 'hermes'}]
+PY
+}
+
+@test "Only three LiteLLM handoffs allow metadata updates" {
+  python3 - <<'PY'
+import json
+from pathlib import Path
+
+source = Path("components/openbao/modules/runtime-secret-foundation/main.tf").read_text()
+writer = source.split('resource "vault_policy" "iac_writer" {', 1)[1].split("\n}", 1)[0]
+expected = {"home/ha-harness-litellm", "home/romozina-litellm", "lab/cognee-litellm"}
+seen = set()
+for line in writer.splitlines():
+    if "secret/metadata/" not in line:
+        continue
+    rule = json.loads(line.strip().rstrip(","))
+    name = rule.split('"')[1].removeprefix("secret/metadata/")
+    permissions = '["read", "update"]' if name in expected else '["read"]'
+    assert rule == f'path "secret/metadata/{name}" {{ capabilities = {permissions} }}', name
+    seen.add(name)
+assert expected <= seen
 PY
 }
