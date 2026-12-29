@@ -166,8 +166,10 @@ def check_expiry(target):
         raise RuntimeError("Invalid stored provider credential")
     result = api("/key/info", key)
     info = result.get("info") if isinstance(result, dict) else None
+    # Authenticated /key/info can omit the optional blocked flag or return null.
     if (not isinstance(info, dict) or info.get("user_id") != IDENTITY
-            or info.get("blocked") is not False or not isinstance(info.get("expires"), str)):
+            or (info.get("blocked") is not None and info["blocked"] is not False)
+            or not isinstance(info.get("expires"), str)):
         raise RuntimeError("Cannot establish provider status")
     timestamp = info["expires"]
     if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}"

@@ -188,7 +188,8 @@ for changes, expected in [
     ({"expires": "2027-01-15X15:00:00Z"}, None),
     ({"expires": "9999-12-31T23:59:59-02:00"}, None),
     ({"blocked": True}, None),
-    ({"blocked": None}, None),
+    ({"blocked": None}, "later"),
+    ({"blocked": "false"}, None),
     ({"user_id": "wrong"}, None),
 ]:
     with patch.object(module, "read_credentials", return_value="fixture"), \

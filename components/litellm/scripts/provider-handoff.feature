@@ -12,7 +12,7 @@ Feature: Verify the supervised provider cutover
   Scenario: Check the stored provider deadline
     Given a trusted operator with the encrypted provider configuration
     When the operator checks the provider key's expiry
-    Then only a verified unblocked identity with over seven days remaining passes
+    Then only an authenticated identity without an explicit block with over seven days remaining passes
     And missing or ambiguous evidence never reports a healthy credential
 
   Scenario: Expiry checks cannot mutate credentials

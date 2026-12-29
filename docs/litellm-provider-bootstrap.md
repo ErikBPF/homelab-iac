@@ -73,7 +73,8 @@ See [provider strategy](2026-07-12-litellm-provider-strategy.md) and the
 On an authorized operator machine, run
 `python3 -B components/litellm/scripts/bootstrap-provider.py --check-expiry`.
 The command uses the encrypted dotenv and makes one authenticated GET to
-`/key/info`. It checks the stored provider identity and block status.
+`/key/info`. It requires the expected identity and rejects explicit blocks. An absent
+or null block flag gives no independent evidence of permissions.
 It does not read the mirror, verify loaded environment variables, run
 inference or change credentials.
 
