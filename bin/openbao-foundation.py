@@ -48,7 +48,7 @@ def run(env, action, *args):
     return result.stdout
 
 
-def review(env, plan):
+def review(env, plan, *, display=True):
     data = json.loads(run(env, "show", "-json", str(plan)))
     require(not data.get("errored") and data.get("complete", True)
             and not data.get("deferred_changes")
@@ -72,9 +72,10 @@ def review(env, plan):
                              r'\["(read|create|update)"(, "(read|create|update)")*\] \}', line),
                 "Refusing wildcard paths or unsupported writer permissions.")
     require(after["policy"].strip(), "Refusing an empty writer policy.")
-    print("\n".join(difflib.unified_diff(before["policy"].splitlines(), after["policy"].splitlines(),
+    if display:
+        print("\n".join(difflib.unified_diff(before["policy"].splitlines(), after["policy"].splitlines(),
                                          fromfile=POLICY, tofile=POLICY, lineterm="")))
-    return True
+    return change
 
 
 def main(args):
@@ -104,7 +105,13 @@ def main(args):
         # Review and apply the same private snapshot, even if the saved path changes.
         plan.write_bytes(saved.read_bytes())
         require(hashlib.sha256(plan.read_bytes()).hexdigest() == args[1], "Plan digest mismatch.")
-        require(review(env, plan), "Refusing an empty plan.")
+        approved = review(env, plan)
+        require(approved, "Refusing an empty plan.")
+        # The state serial does not track ACL edits made directly in OpenBao.
+        live = Path(tmp) / "live.tfplan"
+        run(env, "plan", "-input=false", "-no-color", TARGET, "-out=" + str(live))
+        require(review(env, live, display=False) == approved,
+                "Writer policy changed. Generate a new plan for fresh review.")
         saved.unlink()
         run(env, "apply", "-input=false", "-no-color", str(plan))
         print("Writer policy applied. Checking for drift.", flush=True)
