@@ -319,11 +319,11 @@ check_s05() {
 
   jq -e '
     type == "array" and
-    length == 17 and
-    (unique | length) == 17 and
+    length == 16 and
+    (unique | length) == 16 and
     . == (sort)
   ' "$aliases" >/dev/null \
-    || fail "S05 RED: Discovery alias fixture must contain exactly 17 unique sorted aliases"
+    || fail "S05 RED: Discovery alias fixture must contain exactly 16 unique sorted aliases"
 
   jq -e '
     . as $aliases |
@@ -355,8 +355,6 @@ check_s05() {
   ' "$manifest" >/dev/null \
     || fail "S05 RED: Discovery manifest aliases, modes, optional limits, or API-key references are invalid"
 
-  jq -e '.models["deepseek-flash-local"].context_limit == 262144' "$manifest" >/dev/null \
-    || fail "S05 RED: local DeepSeek route must keep Apollo's 262144-token context"
 
   for mode in completion embedding image_generation chat responses decision moderation audio_transcription audio_speech rerank; do
     assert_file_contains "$variables" "\"${mode}\"" \
@@ -392,7 +390,7 @@ check_s05() {
   [[ -f "$exceptions" ]] \
     || fail "S05 RED: reviewed manual route exception catalog missing"
   jq -e '
-    (keys | sort) == (["deepseek-v4.1-flash", "glm-5.3"] | sort) and
+    (keys | sort) == (["deepseek-v4.1-flash", "glm-5.4"] | sort) and
     all(.[];
       (.reason | type == "string" and length > 0) and
       (.reviewed_on | type == "string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")))
@@ -400,9 +398,8 @@ check_s05() {
     || fail "S05 RED: manual exceptions must be exact, reasoned, and review-dated"
 
   jq -e --slurpfile aliases "$aliases" '
-    (keys == ["cognee", "deepseek-harness", "hermes", "opencode"]) and
+    (keys == ["cognee", "hermes", "opencode"]) and
     (.cognee == ["bge-m3", "bge-reranker-v2-m3", "deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"]) and
-    (."deepseek-harness" == ["deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"]) and
     (.hermes | index("deepseek-v4.1-flash") != null) and
     (.opencode | index("deepseek-v4.1-flash") != null) and
     ([to_entries[].value[]] |
@@ -428,10 +425,10 @@ check_s05() {
 
   jq -e '
     .inputs.models["deepseek-v4.1-flash"].cache_read_input_cost_per_million_tokens == 0.006 and
-    .inputs.models["glm-5.3"].cache_read_input_cost_per_million_tokens == 0.26 and
+    .inputs.models["glm-5.4"].cache_read_input_cost_per_million_tokens == 0.26 and
     ([.inputs.models | to_entries[] |
       select(.value | has("cache_read_input_cost_per_million_tokens")) | .key] | sort)
-      == ["deepseek-v4.1-flash", "glm-5.3"]
+      == ["deepseek-v4.1-flash", "glm-5.4"]
   ' "$production_render" >/dev/null \
     || fail "S05 RED: cache-read prices must match the reviewed routes"
 

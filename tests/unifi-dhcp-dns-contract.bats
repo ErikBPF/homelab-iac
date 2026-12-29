@@ -45,5 +45,5 @@ PY
   [ "$status" -eq 0 ]
   [[ "$output" == *'bats tests/*.bats'* ]]
   [[ "$output" == *'tests/adguard-config-model.sh'* ]]
-  [[ "$output" == *'tests/glm53-personal-route.py'* ]]
+  [[ "$output" == *'tests/glm-personal-route.py'* ]]
 }

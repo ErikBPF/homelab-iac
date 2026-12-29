@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Reconcile, grant or revoke subscription routes inside LiteLLM.
-
-`apply` writes the allowlist a key's consumer actually uses. `grant`/`revoke`
-stay for the personal profile, whose list also carries the metered GLM route.
-`apply` also sets the three subscription keys to a $250 daily budget.
-No action rotates credentials.
-"""
+"""Reconcile subscription service keys. Terraform owns personal access."""
 import json
 import os
 import re
@@ -22,7 +16,7 @@ PERSONAL = 'opencode-20260713'
 # uses. `apply` sets exactly this: retired aliases disappear instead of
 # lingering as dead grants after the catalogue drops them.
 DESIRED = {
-    PERSONAL: MODELS + ['deepseek-flash-local', 'deepseek-v4.1-flash', 'glm-5.3'],
+    PERSONAL: MODELS + ['deepseek-v4.1-flash', 'glm-5.4'],
     # Daedalus reviews on Astra and keeps DeepSeek as its container default.
     'svc-homelab-iac-hermes-agent-model-inference': ['deepseek-v4.1-flash', 'codex-gpt-6.3-astra'],
     # The OCR candidate pass is advisory and astra-only by decision.
@@ -43,9 +37,9 @@ def desired(alias):
 def proposed(models, action, scope='codex'):
     if action not in ('grant', 'revoke'):
         raise ValueError('Expected grant or revoke')
-    if scope not in ('codex', 'glm-5.3'):
-        raise ValueError('Expected codex or glm-5.3 scope')
-    allowed = MODELS if scope == 'codex' else ['glm-5.3']
+    if scope not in ('codex', 'glm-5.4'):
+        raise ValueError('Expected codex or glm-5.4 scope')
+    allowed = MODELS if scope == 'codex' else ['glm-5.4']
     if not models or 'all-proxy-models' in models:
         raise ValueError('Expected bounded personal model access')
     result = (models + [name for name in allowed if name not in models]
@@ -74,15 +68,12 @@ def main(action, fingerprint, scope='codex'):
     alias = info['key_alias']
     if alias not in DESIRED:
         raise ValueError('Unexpected key alias: ' + alias)
-    if action == 'apply':
-        after = desired(alias)
-    else:
-        if alias != PERSONAL:
-            raise ValueError('grant and revoke only apply to ' + PERSONAL)
-        after = proposed(info['models'], action, scope)
-    updates = {'models': after}
-    if action == 'apply':
-        updates.update(max_budget=250, budget_duration='1d')
+    if alias == PERSONAL:
+        raise ValueError('Terraform manages personal grants')
+    if action != 'apply':
+        raise ValueError('Service keys only support apply')
+    after = desired(alias)
+    updates = {'models': after, 'max_budget': 250, 'budget_duration': '1d'}
     before = {field: info.get(field) for field in updates}
     changes = {field: value for field, value in updates.items() if before[field] != value}
     if changes:

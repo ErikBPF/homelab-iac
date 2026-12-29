@@ -13,7 +13,12 @@
   ! grep -q 'key *= *var\.key' components/litellm/modules/key/main.tf
   ! grep -q 'variable "key"' components/litellm/modules/key/variables.tf
   grep -q 'resource "litellm_key" "rotation"' components/litellm/modules/key/main.tf
-  grep -Fq 'ignore_changes = all' components/litellm/modules/key/main.tf
+  ! grep -q 'resource "litellm_key" "this"' components/litellm/modules/key/main.tf
+  for module in key scoped-key; do
+    grep -Fq 'resource "litellm_team" "consumer"' components/litellm/modules/$module/main.tf
+    grep -Eq 'team_id += litellm_team.consumer.id' components/litellm/modules/$module/main.tf
+    grep -Eq 'max_budget += var.max_budget' components/litellm/modules/$module/main.tf
+  done
   grep -q 'value *= *litellm_key\.rotation\.generated_key' components/litellm/modules/key/outputs.tf
   local provider_version
   provider_version="$(jq -r .version components/litellm/provider-source-lock.json)"
@@ -45,26 +50,10 @@
   grep -Fq 'path \"secret/metadata/lab/cognee-litellm\" { capabilities = [\"read\"] }' "$policy"
 }
 
-@test "DeepSeek Harness gets a scoped 25 USD LiteLLM key through OpenBao" {
-  key_unit=components/litellm/environments/home/deepseek-harness-key/terragrunt.hcl
-  vault_unit=components/openbao/environments/home/deepseek-harness-litellm/terragrunt.hcl
-  vault_foundation=components/openbao/modules/runtime-secret-foundation/main.tf
-
-  grep -Eq 'max_budget[[:space:]]*=[[:space:]]*25' "$key_unit"
-  grep -Eq 'budget_duration[[:space:]]*=[[:space:]]*"30d"' "$key_unit"
-  grep -Eq 'models[[:space:]]*=[[:space:]]*\["deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"\]' "$key_unit"
-  grep -Eq 'key_alias[[:space:]]*=[[:space:]]*"svc-homelab-iac-deepseek-harness-model-inference"' "$key_unit"
-  grep -Eq 'consumer[[:space:]]*=[[:space:]]*"deepseek-harness"' "$key_unit"
-  grep -Fq 'modules//scoped-key' "$key_unit"
-  [ "$(grep -c '^resource "litellm_key"' components/litellm/modules/scoped-key/main.tf)" -eq 1 ]
-  grep -Eq 'max_budget[[:space:]]*=[[:space:]]*var.max_budget' components/litellm/modules/scoped-key/main.tf
-  grep -Eq 'budget_duration[[:space:]]*=[[:space:]]*var.budget_duration' components/litellm/modules/scoped-key/main.tf
-  grep -Fq 'dependency "deepseek_harness_key"' "$vault_unit"
-  grep -Fq 'name          = "home/deepseek-harness-litellm"' "$vault_unit"
-  grep -Fq 'LITELLM_HOMELAB_API_KEY = dependency.deepseek_harness_key.outputs.key' "$vault_unit"
-  grep -Fq 'path \"secret/data/home/deepseek-harness-litellm\"' "$vault_foundation"
-  grep -Fq 'path \"secret/metadata/home/deepseek-harness-litellm\"' "$vault_foundation"
-
+@test "Retired harness keys stay absent while hosted DeepSeek remains" {
+  [ ! -e components/litellm/environments/home/deepseek-harness-key/terragrunt.hcl ]
+  [ ! -e components/litellm/environments/home/aster-key/terragrunt.hcl ]
+  ! grep -q deepseek-harness-litellm components/openbao/modules/runtime-secret-foundation/main.tf
   jq -e '
     .models as $models |
     $models["deepseek-v4.1-flash"] as $route |
@@ -85,15 +74,6 @@
 @test "HA harness key can call both Apollo endpoints and retain rollback routes" {
   key_unit=components/litellm/environments/home/ha-harness-key/terragrunt.hcl
   grep -Fq 'models                = ["ha-agent-qwen4b", "ha-pqnld", "parakeet-tdt-v3", "qwen4-basalt", "qwen4-basalt-pqnld", "tts-pt-br", "whisper-pt-br"]' "$key_unit"
-}
-
-@test "Aster helper key is restricted to DeepSeek through OpenCode Go" {
-  unit=components/litellm/environments/home/aster-key/terragrunt.hcl
-  grep -Fq 'modules//scoped-key' "$unit"
-  grep -Eq 'key_alias[[:space:]]*=[[:space:]]*"svc-homelab-iac-aster-model-inference"' "$unit"
-  grep -Eq 'models[[:space:]]*=[[:space:]]*\["deepseek-v4.1-flash", "parakeet-tdt-v3", "whisper-pt-br"\]' "$unit"
-  grep -Eq 'max_budget[[:space:]]*=[[:space:]]*25$' "$unit"
-  grep -Eq 'budget_duration[[:space:]]*=[[:space:]]*"30d"' "$unit"
 }
 
 @test "Voice gets the ASR alias and the production rewrite route" {
@@ -149,4 +129,44 @@
   test "$(grep -Fc 'path "secret/data/home/ocr-review-litellm"' <<<"$reader")" -eq 1
   test "$(grep -Fc 'capabilities = ["read"]' <<<"$reader")" -eq 1
   ! grep -Eq 'create|update|delete|list|\*' <<<"$reader"
+}
+
+@test "Romozina can use one Apollo chat slot with no remote model grant" {
+  unit=components/litellm/environments/home/romozina-key/terragrunt.hcl
+  grep -Fxq '  models                = ["qwen4-basalt"]' "$unit"
+  grep -Fxq '  max_parallel_requests = 1' "$unit"
+  handoff=components/openbao/environments/home/romozina-litellm/terragrunt.hcl
+  grep -Fq 'home/romozina-litellm' "$handoff"
+  grep -Fq 'ROMOZINA_LITELLM_API_KEY = dependency.romozina_key.outputs.key' "$handoff"
+  grep -Fq 'secret/data/home/romozina-litellm' components/openbao/modules/runtime-secret-foundation/main.tf
+}
+
+@test "Hermes team assignment changes only team ownership" {
+  python3 - <<'PY'
+import runpy
+assign = runpy.run_path('components/litellm/environments/home/hermes-team/assign.py')['assign']
+models = ['deepseek-v4.1-flash', 'codex-gpt-6.3-astra']
+key = 'a' * 64
+info = dict(key_alias='svc-homelab-iac-hermes-agent-model-inference', models=models,
+            blocked=False, team_id=None, user_id=None, max_budget=250, budget_duration='1d')
+writes = []
+def request(path, payload=None):
+    if path.startswith('/key/list'):
+        return {'keys': [key], 'total_count': 1}
+    if payload:
+        assert path == '/key/update'
+        writes.append(payload)
+        info.update(payload)
+    return {'info': dict(info)}
+assign.__globals__['request'] = request
+for unexpected in ([], models + ['qwen4-basalt']):
+    try:
+        assign('hermes', unexpected)
+    except ValueError:
+        continue
+    raise AssertionError('unexpected grant accepted')
+assign('hermes', models)
+assign('hermes', models)
+assert writes == [{'key': key, 'team_id': 'hermes'}]
+PY
 }

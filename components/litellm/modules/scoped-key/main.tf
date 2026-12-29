@@ -1,4 +1,10 @@
+resource "litellm_team" "consumer" {
+  team_alias = var.metadata["consumer"]
+  models     = var.models
+}
+
 resource "litellm_key" "this" {
+  team_id               = litellm_team.consumer.id
   key_alias             = var.key_alias
   models                = var.models
   max_budget            = var.max_budget
