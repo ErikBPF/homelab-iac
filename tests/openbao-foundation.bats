@@ -38,6 +38,8 @@ elif cmd == 'show':
     path = '*' if mode == 'wildcard' else 'example'
     policy = 'path "secret/data/home/' + path + '" { capabilities = ["read"] }'
     change = dict(actions=['update'], before=dict(name=name, policy=''), after=dict(name=name, policy=policy))
+    if mode == 'intervening' and Path(sys.argv[-1]).name == 'live.tfplan':
+        change['before']['policy'] = 'changed'
     resource = dict(address='vault_policy.iac_writer', type='vault_policy', change=change)
     if mode == 'destroy':
         change['actions'] = ['delete', 'create']
@@ -110,4 +112,14 @@ operator() {
   [ "$status" -ne 0 ]
   [[ "$output" == *"applied"* && "$output" != *synthetic-token* ]]
   [ -f applied ] && [ -f verified ]
+}
+
+@test "Intervening writer ACL edits invalidate approval before apply" {
+  run operator openbao-foundation-plan
+  digest=$(echo "$output" | grep -Eo '[0-9a-f]{64}' | tail -1)
+  echo intervening >mode
+  run operator openbao-foundation-apply "$digest"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"fresh review"* ]]
+  [ ! -e applied ]
 }
