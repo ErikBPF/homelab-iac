@@ -27,3 +27,8 @@ variable "budget_duration" {
 variable "metadata" {
   type = map(string)
 }
+
+variable "max_budget" {
+  type    = number
+  default = 25
+}
