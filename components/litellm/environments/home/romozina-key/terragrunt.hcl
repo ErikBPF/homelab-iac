@@ -1,5 +1,4 @@
-# Applied through an interactive owner plan. Excluded from unattended drift/apply
-# until the scheduled runner credentials and zero-diff plan are verified.
+# Scheduled drift checks plan this unit. Only an operator may apply it.
 include "shared" {
   path = "${get_repo_root()}/_shared/root.hcl"
 }

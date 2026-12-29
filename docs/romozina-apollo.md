@@ -28,3 +28,10 @@ They are not a rollback source. No KV purge was performed or authorized.
 The supervised writer policy change still needs a fresh review after merge.
 Verify removal of both retired data and metadata grants before enabling
 the new handoff. Any future restoration requires a newly issued key.
+
+## Scheduled checks
+
+The pinned Discovery drift job plans both Romozina units. The merged-main
+poller excludes them before planning, even with an empty denylist. Review
+the key and handoff together before any manual rotation. The handoff uses
+a write-only value, so compare it privately after rotation.

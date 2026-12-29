@@ -28,6 +28,8 @@ with tempfile.TemporaryDirectory() as temporary:
 assert args[:2] == ["run", "--all"], args
 filters = [args[i+1] for i, arg in enumerate(args) if arg == "--filter"]
 expected = Path("tests/fixtures/drift-monitored-units.txt").read_text().splitlines()
+assert "components/litellm/environments/home/romozina-key" in filters
+assert "components/openbao/environments/home/romozina-litellm" in filters
 assert filters == expected and set(filters) <= units, filters
 assert all(unit.count("/") and not unit.startswith("!") for unit in filters)
 PY
