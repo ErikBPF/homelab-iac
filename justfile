@@ -18,3 +18,11 @@ test:
 authentik-config-manager *args:
     @if [ -f .env ]; then exec just --dotenv-path .env --command bin/authentik-config-manager "$@"; fi; \
       exec bin/authentik-config-manager "$@"
+
+# Review the OpenBao IaC writer policy. Supply an operator token on stdin.
+openbao-foundation-plan:
+    @python3 bin/openbao-foundation.py plan
+
+# Apply exactly the reviewed writer policy plan. Supply a fresh token on stdin.
+openbao-foundation-apply digest:
+    @python3 bin/openbao-foundation.py apply "$1"

@@ -46,3 +46,6 @@ Thumbs.db
 # devenv git-hooks generated (machine-specific store paths)
 .pre-commit-config.yaml
 /worktrees/
+
+# Private, one-use OpenBao writer policy plans
+/.openbao-plans/
