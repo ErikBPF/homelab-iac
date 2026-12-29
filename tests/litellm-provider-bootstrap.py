@@ -1,4 +1,5 @@
 import contextlib
+from datetime import datetime, timezone
 import io
 import os
 import importlib.util
@@ -167,3 +168,65 @@ for extra, loaded_base in [
             raise AssertionError("Ambiguous or misdirected handoff accepted")
         provider.assert_not_called()
 print("PASS: duplicate fields and stale base refused offline")
+
+# Fixed instants make the inclusive seven-day boundary deterministic.
+
+feature = path.with_name("provider-handoff.feature").read_text()
+scenario = "Check the stored provider deadline"
+assert feature.count("Scenario: " + scenario) == 1
+now = datetime(2027, 1, 1, tzinfo=timezone.utc)
+valid_info = {"user_id": module.IDENTITY, "blocked": False, "expires": "2027-01-09T00:00:00Z"}
+for changes, expected in [
+    ({}, "later"),
+    ({"expires": "2027-01-08T03:00:00+03:00"}, "due"),
+    ({"expires": "2027-01-08T00:00:01Z"}, "later"),
+    ({"expires": "2027-01-01T00:00:00Z"}, "expired"),
+    ({"expires": None}, None),
+    ({"expires": "2027-01-10T00:00:00"}, None),
+    ({"expires": "malformed"}, None),
+    ({"expires": "2027-01-15T15:00:00+01:99"}, None),
+    ({"expires": "2027-01-15X15:00:00Z"}, None),
+    ({"expires": "9999-12-31T23:59:59-02:00"}, None),
+    ({"blocked": True}, None),
+    ({"blocked": None}, "later"),
+    ({"blocked": "false"}, None),
+    ({"user_id": "wrong"}, None),
+]:
+    with patch.object(module, "read_credentials", return_value="fixture"), \
+         patch.object(module, "api", return_value={"info": {**valid_info, **changes, "key": "private"}}) as provider, \
+         patch.object(module, "datetime", wraps=datetime) as clock, \
+         patch.object(module.sys, "argv", ["helper", "--check-expiry"]), \
+         contextlib.redirect_stdout(io.StringIO()) as output, contextlib.redirect_stderr(io.StringIO()) as errors:
+        clock.now.return_value = now
+        try:
+            module.main()
+        except (RuntimeError, ValueError):
+            assert expected is None
+        except SystemExit as exc:
+            assert exc.code == 1 and expected in ("due", "expired"), "unexpected expiry CLI result"
+        else:
+            assert expected == "later"
+        if expected:
+            report = module.json.loads(output.getvalue())
+            assert set(report) == {"status", "expires_at"} and report["status"] == expected
+            if expected == "due":
+                assert report["expires_at"] == "2027-01-08T00:00:00+00:00"
+        assert not any(x in output.getvalue() + errors.getvalue() for x in ("fixture", "private"))
+        provider.assert_called_once_with("/key/info", "fixture")
+print("PASS:", scenario)
+
+scenario = "Expiry checks cannot mutate credentials"
+assert feature.count("Scenario: " + scenario) == 1
+for flag in ("--apply", "--rotate", "--verify-handoff"):
+    with patch.object(module.sys, "argv", ["helper", "--check-expiry", flag]), \
+         patch.object(module, "read_credentials") as read, patch.object(module, "api") as provider, \
+         contextlib.redirect_stderr(io.StringIO()):
+        try:
+            module.main()
+        except SystemExit as exc:
+            assert exc.code == 2
+        else:
+            raise AssertionError("Conflicting expiry flags accepted")
+        read.assert_not_called()
+        provider.assert_not_called()
+print("PASS:", scenario)
