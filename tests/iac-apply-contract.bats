@@ -156,10 +156,13 @@ run_apply() {
   [ -e "$BATS_TEST_TMPDIR/applied" ]
 }
 
-@test "the apply scope comes from the drift-check fixture" {
-  PLAN_RC=0 run_apply
+@test "the main poller excludes both Romozina units" {
+  IAC_APPLY_DENYLIST= PLAN_RC=0 run_apply
   [ "$status" -eq 0 ]
-  diff -u tests/fixtures/drift-monitored-units.txt "$PLAN_LOG"
+  grep -Fvx -e components/litellm/environments/home/romozina-key \
+    -e components/openbao/environments/home/romozina-litellm \
+    tests/fixtures/drift-monitored-units.txt > "$BATS_TEST_TMPDIR/expected"
+  diff -u "$BATS_TEST_TMPDIR/expected" "$PLAN_LOG"
 }
 
 # Exercise the real parser against one unit. Batch and convergence tests use the full list.

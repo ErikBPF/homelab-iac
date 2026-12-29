@@ -9,8 +9,10 @@ components/litellm/environments/home/cognee-key
 components/litellm/environments/home/ha-harness-key
 components/litellm/environments/home/pala-note-asr-key
 components/litellm/environments/home/production
+components/litellm/environments/home/romozina-key
 components/openbao/environments/home/cognee-litellm
 components/openbao/environments/home/ha-harness-litellm
+components/openbao/environments/home/romozina-litellm
 github/repos
 oracle/compute
 oracle/compute-vanguard

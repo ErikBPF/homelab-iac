@@ -61,6 +61,10 @@ while :; do
   detail=""
   changed=""
   for unit in "${monitored_units[@]}"; do
+    # These units are monitored, but credential publication remains supervised.
+    case "$unit" in
+      components/litellm/environments/home/romozina-key|components/openbao/environments/home/romozina-litellm) continue ;;
+    esac
     out=$(unit_scope "$unit" -- plan -detailed-exitcode -no-color -out="$(plan_file "$unit")" 2>&1)
     code=$?
     case "$code" in
