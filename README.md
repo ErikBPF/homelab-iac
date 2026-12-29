@@ -148,6 +148,15 @@ age-encrypted).
    Control Plane → Integrations → Create API Key; Network app ≥ 9.0.108).
 2. `direnv allow` (or `devenv shell`) — loads the toolchain + `.env`.
 
+### OpenBao writer permissions
+
+Use the [supervised writer policy runbook](docs/openbao-foundation.md) when a
+new runtime secret needs an exact path grant. Run `just openbao-foundation-plan`,
+review the policy diff, then pass the approved digest to
+`just openbao-foundation-apply <sha256>`. Both recipes take the operator token
+on stdin. Standard AppRole credentials cannot change their own policy.
+Return to normal AppRole authentication before provisioning the secret.
+
 ## Apply rule (important)
 
 **Never apply over Wi-Fi.** Network/VLAN/firewall changes can drop the

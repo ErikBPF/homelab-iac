@@ -4,8 +4,7 @@
   jq -e '
     (.models["ha-agent-qwen4b"].mode == "chat") and
     (.models["ha-agent-qwen4b"].model_api_base == "http://100.72.85.73:8088/v1") and
-    (.models["deepseek-flash-local"].mode == "chat") and
-    (.models["deepseek-flash-local"].model_api_base == "http://100.77.14.27:11542/v1") and
+    (.models | has("deepseek-flash-local") == false) and
     (.models["ha-pqnld"].mode == "chat") and
     (.models["ha-pqnld"].model_api_base == "http://100.72.85.73:11560/v1") and
     (.models["parakeet-tdt-v3"].model_api_base == "http://100.72.85.73:9001/v1") and

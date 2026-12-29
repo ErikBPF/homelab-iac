@@ -10,6 +10,9 @@ models = json.loads((root / 'components/litellm/environments/home/production/mod
 names, proposed = script['MODELS'], script['proposed']
 desired, DESIRED, PERSONAL = script['desired'], script['DESIRED'], script['PERSONAL']
 unchanged = script['unchanged']
+grants = json.loads((root / "tests/fixtures/litellm-discovery-allowlists.json").read_text())
+assert grants["opencode"] == sorted(desired(PERSONAL)), "OpenCode grants differ from key policy"
+assert grants["hermes"] == sorted(desired("svc-homelab-iac-hermes-agent-model-inference")), "Hermes grants differ from key policy"
 for name in names:
     model = models[name]
     assert model['custom_llm_provider'] == 'chatgpt'
@@ -22,12 +25,12 @@ for name in names:
         assert json.loads(model['additional_litellm_params']['allowed_openai_params']) == ['reasoning_effort']
     else:
         assert model['mode'] == 'chat'
-before = ['deepseek-flash-local', 'glm-5.3']
+before = ['glm-5.4']
 added = proposed(before, 'grant')
 assert added == before + names
 assert proposed(added, 'grant') == added
 assert proposed(added, 'revoke') == before
-assert before == ['deepseek-flash-local', 'glm-5.3']
+assert before == ['glm-5.4']
 for initial, action in [([], 'grant'), (['all-proxy-models'], 'grant'), (names, 'revoke'), (before, 'invalid')]:
     try:
         proposed(initial, action)
@@ -43,7 +46,7 @@ assert set(DESIRED) == {
     'svc-homelab-iac-hermes-agent-model-inference',
     'svc-homelab-iac-ocr-review-model-inference',
 }
-assert desired(PERSONAL) == names + ['deepseek-flash-local', 'deepseek-v4.1-flash', 'glm-5.3']
+assert desired(PERSONAL) == names + ['deepseek-v4.1-flash', 'glm-5.4']
 assert desired('svc-homelab-iac-hermes-agent-model-inference') == ['deepseek-v4.1-flash', 'codex-gpt-6.3-astra']
 assert desired('svc-homelab-iac-ocr-review-model-inference') == ['codex-gpt-6.3-astra']
 for alias in DESIRED:
@@ -68,7 +71,8 @@ assert not unchanged({'key_alias': PERSONAL, 'models': names + ['extra']}, PERSO
 # leave rate limits untouched, and reject a concurrent budget edit.
 main = script['main']
 original_request = main.__globals__['request']
-for alias in DESIRED:
+service = 'svc-homelab-iac-hermes-agent-model-inference'
+for alias in DESIRED.keys() - {PERSONAL}:
     state = {'key_alias': alias, 'models': desired(alias),
              'max_budget': 200, 'budget_duration': '7d', 'rpm_limit': 77}
     writes = []
@@ -89,7 +93,7 @@ for alias in DESIRED:
     main('apply', 'a' * 64)
     assert len(writes) == 1, 'converged settings must not be rewritten'
 
-state = {'key_alias': PERSONAL, 'models': desired(PERSONAL),
+state = {'key_alias': service, 'models': desired(service),
          'max_budget': 200, 'budget_duration': '1d'}
 reads = [0]
 def concurrent_request(path, payload=None):
@@ -108,7 +112,7 @@ else:
 main.__globals__['request'] = original_request
 
 # A revocation after the last read must survive a budget-only write.
-state = {'key_alias': PERSONAL, 'models': desired(PERSONAL),
+state = {'key_alias': service, 'models': desired(service),
          'max_budget': 200, 'budget_duration': '1d'}
 revoked = state['models'][-1]
 def revoke_during_write(path, payload=None):
@@ -128,7 +132,7 @@ assert revoked not in state['models']
 assert state['max_budget'] == 250
 main.__globals__['request'] = original_request
 
-# Personal additive grants must preserve a deliberately different budget.
+# The imported personal key has only one writer.
 state = {'key_alias': PERSONAL, 'models': ['deepseek-v4.1-flash'],
          'max_budget': 9, 'budget_duration': '7d'}
 writes = []
@@ -139,8 +143,13 @@ def grant_request(path, payload=None):
     state.update({k: v for k, v in payload.items() if k != 'key'})
     return {}
 main.__globals__['request'] = grant_request
-main('grant', 'a' * 64)
-assert set(writes[0]) == {'key', 'models'}
-assert state['max_budget'] == 9 and state['budget_duration'] == '7d'
+for action in ('apply', 'grant', 'revoke'):
+    try:
+        main(action, 'a' * 64)
+    except ValueError as error:
+        assert 'Terraform' in str(error)
+    else:
+        raise AssertionError('personal key write accepted')
+assert not writes
 main.__globals__['request'] = original_request
 print('PASS: native OAuth routes; bounded grants; daily $250 budgets; concurrent-edit guard')

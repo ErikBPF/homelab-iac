@@ -6,7 +6,7 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:8085/v1",
       "mode": "embedding",
-      "input_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.01,
       "output_cost_per_million_tokens": 0,
       "additional_litellm_params": {
         "timeout": "60"
@@ -28,7 +28,7 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:8087",
       "mode": "rerank",
-      "input_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.2,
       "output_cost_per_million_tokens": 0,
       "additional_litellm_params": {
         "timeout": "60"
@@ -144,30 +144,6 @@
       "supports_vision": true,
       "output_limit": 128000
     },
-    "deepseek-flash-local": {
-      "custom_llm_provider": "openai",
-      "base_model": "deepseek-v4.1-flash",
-      "model_api_key": "sk-no-key-required",
-      "model_api_base": "http://100.77.14.27:11542/v1",
-      "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
-      "additional_litellm_params": {
-        "timeout": "600"
-      },
-      "context_limit": 262144,
-      "output_limit": 8192,
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_reasoning": true,
-      "supports_tools": true,
-      "privacy_tier": "confidential",
-      "lifecycle": "production"
-    },
     "deepseek-v4.1-flash": {
       "custom_llm_provider": "openai",
       "base_model": "deepseek-v4.1-flash",
@@ -196,9 +172,9 @@
       "lifecycle": "production",
       "supports_vision": true
     },
-    "glm-5.3": {
+    "glm-5.4": {
       "custom_llm_provider": "openai",
-      "base_model": "glm-5.3",
+      "base_model": "glm-5.4",
       "model_api_key": "os.environ/OPENCODE_GO_KEY",
       "model_api_base": "https://opencode.ai/inference/go/openai/v1",
       "mode": "chat",
@@ -210,7 +186,9 @@
       "context_limit": 1000000,
       "output_limit": 131072,
       "input_modalities": [
-        "text"
+        "text",
+        "image",
+        "pdf"
       ],
       "output_modalities": [
         "text"
@@ -220,7 +198,8 @@
       "probe_skip": true,
       "privacy_tier": "non-confidential",
       "lifecycle": "production",
-      "cache_read_input_cost_per_million_tokens": 0.26
+      "cache_read_input_cost_per_million_tokens": 0.26,
+      "supports_vision": true
     },
     "ha-agent-qwen4b": {
       "custom_llm_provider": "openai",
@@ -228,8 +207,8 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:8088/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.2,
+      "output_cost_per_million_tokens": 0.2,
       "additional_litellm_params": {
         "timeout": "600"
       },
@@ -252,8 +231,8 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:11560/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.2,
+      "output_cost_per_million_tokens": 0.2,
       "additional_litellm_params": {
         "timeout": "600"
       },
@@ -268,13 +247,13 @@
       "lifecycle": "production",
       "probe_skip": true
     },
-    "jev-1.14": {
+    "jev-1.16": {
       "custom_llm_provider": "hosted_vllm",
-      "base_model": "jev-1.14",
+      "base_model": "jev-1.16",
       "model_api_key": "os.environ/OPENCODE_GO_KEY",
       "model_api_base": "https://opencode.ai/inference/go/systemone/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0.042,
+      "input_cost_per_million_tokens": 0.021,
       "output_cost_per_million_tokens": 0,
       "additional_litellm_params": {
         "timeout": "600"
@@ -297,6 +276,7 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:9001/v1",
       "mode": "audio_transcription",
+      "input_cost_per_second": 0.000017,
       "input_cost_per_million_tokens": 0,
       "output_cost_per_million_tokens": 0,
       "input_modalities": [
@@ -316,8 +296,8 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.77.14.27:18643/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.02,
+      "output_cost_per_million_tokens": 0.15,
       "additional_litellm_params": {
         "timeout": "600"
       },
@@ -341,8 +321,8 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.77.14.27:18643/pqnld/v1",
       "mode": "chat",
-      "input_cost_per_million_tokens": 0,
-      "output_cost_per_million_tokens": 0,
+      "input_cost_per_million_tokens": 0.02,
+      "output_cost_per_million_tokens": 0.15,
       "additional_litellm_params": {
         "timeout": "600"
       },
@@ -368,7 +348,7 @@
       "mode": "audio_speech",
       "input_cost_per_million_tokens": 0,
       "output_cost_per_million_tokens": 0,
-      "input_cost_per_character": 0,
+      "input_cost_per_character": 0.000016,
       "input_modalities": [
         "text"
       ],
@@ -388,6 +368,7 @@
       "model_api_key": "sk-no-key-required",
       "model_api_base": "http://100.72.85.73:9000/v1",
       "mode": "audio_transcription",
+      "input_cost_per_second": 0.000011111111111111112,
       "input_cost_per_million_tokens": 0,
       "output_cost_per_million_tokens": 0,
       "input_modalities": [

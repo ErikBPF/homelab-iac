@@ -99,7 +99,8 @@ Official `BerriAI/litellm` v0.2.2 must pass a canary against LiteLLM 1.91.2. It 
   and is excluded from unattended AppRole drift. Giving the writer AppRole
   permission to update its own policy would permit self-escalation. Manual
   foundation plans use the ephemeral `VAULT_TOKEN` input; normal units keep
-  AppRole authentication.
+  AppRole authentication. See the [writer policy runbook](openbao-foundation.md)
+  for the supervised plan and apply recipes.
 
 ## Initial verification commands
 
