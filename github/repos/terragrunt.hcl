@@ -42,6 +42,13 @@ inputs = {
       default_workflow_permissions = "read"
       can_approve_pull_requests    = false
     }
+    agent-key = {
+      visibility                   = "private"
+      allow_auto_merge             = false
+      protect_main                 = false # GitHub Free does not support private branch protection.
+      default_workflow_permissions = "read"
+      can_approve_pull_requests    = false
+    }
     ai-server = {
       visibility   = "private"
       protect_main = false # GitHub Free does not support private branch protection.
