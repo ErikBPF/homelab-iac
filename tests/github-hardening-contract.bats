@@ -12,7 +12,7 @@ text = pathlib.Path(sys.argv[1]).read_text()
 repos = text.split("  repos = {", 1)[1].split("\n  }\n", 1)[0]
 expected = {
     "airflow-mcp",
-    "agent-evals", "ai-server", "aster", "aster-smoke", "buzz-flake", "codex-flake", "datafoundation-support-scripts",
+    "agent-evals", "agent-key", "ai-server", "aster", "aster-smoke", "buzz-flake", "codex-flake", "datafoundation-support-scripts",
     "cognee-homelab", "cosmo-notes", "deepseek-harness-flake", "desktop-nixos", "ha-harness", "hermes-flake",
     "hermes-skills", "home-assistant-config",
     "homelab-gitops", "homelab-iac", "kindle-dash", "klipper-biqu",
@@ -31,7 +31,7 @@ private = {name for name in expected if re.search(
 for name in expected:
     block = re.search(rf"^    {re.escape(name)} = \{{(?:(?!^    \}}).)*^    \}}", repos, re.M | re.S).group()
     assert f"protect_main = {'false' if name in private else 'true'}" in re.sub(r"\s+", " ", block), name
-assert len(private) == 16
+assert len(private) == 17
 PY
   [ "$status" -eq 0 ]
 }
